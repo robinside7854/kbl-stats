@@ -22,7 +22,7 @@ import { FALLBACK_TEAM_COLOR } from "@/lib/teams";
 import type { TeamColor } from "@/lib/types";
 import { teamShortLabel } from "@/lib/images";
 import ChipRow from "./ChipRow";
-import { IconChevronDown, IconChevronRight, IconChevronUp, IconLink, IconShare } from "./icons";
+import { IconChevronDown, IconChevronUp, IconLink, IconShare } from "./icons";
 import InfoLink from "./InfoLink";
 import GradeChip from "./GameGradeChip";
 import { COURT_SPOTS, CourtLines } from "./HalfCourt";
@@ -342,13 +342,7 @@ export default function GameView({ sharedLineup }: { sharedLineup?: string } = {
         <h1 className="flex items-center gap-1 text-h1 font-bold">
           54-0 <InfoLink term="game54" className="ml-1" />
         </h1>
-        <p className="mt-0.5 text-sub text-ink-2">시즌과 팀 3개를 뽑아 역대 주전 5명을 꾸리고 54전 전승에 도전하세요.</p>
-        {enabledLoginProviders().length > 0 && (
-          <a href="#ranking" className="focus-ring link-shortcut">
-            이번 주 순위 보기
-            <IconChevronRight size={16} />
-          </a>
-        )}
+        <p className="mt-0.5 text-sub text-ink-2">역대 주전 5명을 뽑아 54전 전승에 도전하세요.</p>
       </header>
 
       {loadError ? (
@@ -383,14 +377,7 @@ export default function GameView({ sharedLineup }: { sharedLineup?: string } = {
         />
       ) : (
         <>
-          {round === 0 && <GameStatsStrip stats={stats} />}
-          <GameRules
-            open={rulesOpen}
-            onToggle={(next) => {
-              setRulesOpen(next);
-              trackFilters("game", { rules: next ? "open" : "close" });
-            }}
-          />
+          {/* 2026-12-07 사용자 "54-0 첫 화면 정리": 바로 시작하게 다섯 칸·슬롯머신을 맨 위로, 게임 방법·전체 기록은 아래로 (주간 순위는 그 아래 GameRankingFold) */}
           <LineupBoard lineup={lineup} teams={teams} />
           <p className="tabular mt-2 text-sub text-ink-2">
             라운드 {Math.min(round + 1, GAME_ROUNDS)}/{GAME_ROUNDS} · 외국 선수 {foreignCount(lineup)}/{GAME_FOREIGN_MAX}
@@ -451,6 +438,17 @@ export default function GameView({ sharedLineup }: { sharedLineup?: string } = {
               onPlace={place}
             />
           )}
+
+          <div className="mt-6">
+            <GameRules
+              open={rulesOpen}
+              onToggle={(next) => {
+                setRulesOpen(next);
+                trackFilters("game", { rules: next ? "open" : "close" });
+              }}
+            />
+          </div>
+          {round === 0 && <GameStatsStrip stats={stats} />}
         </>
       )}
     </main>
@@ -1063,7 +1061,7 @@ function ResultCard({ picked, result, playoff, colors, official }: { picked: Pic
 function GameRules({ open, onToggle }: { open: boolean; onToggle: (next: boolean) => void }) {
   const fmt = (v: number) => `+${v}`;
   return (
-    <section aria-label="게임 방법" className="surface-card mb-4 rounded-container">
+    <section aria-label="게임 방법" className="surface-card rounded-container">
       <button
         type="button"
         aria-expanded={open}

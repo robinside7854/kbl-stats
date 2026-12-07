@@ -218,7 +218,7 @@ export function GameRankingFold({ teams }: { teams: AccountTeam[] }) {
   }, []);
   if (enabledLoginProviders().length === 0) return null;
   return (
-    <section id="ranking" aria-labelledby="ranking-title" className="mx-auto max-w-5xl scroll-mt-4 px-4 pb-6 pt-2">
+    <section id="ranking" aria-labelledby="ranking-title" className="mx-auto max-w-5xl scroll-mt-4 px-4 pb-6 pt-3">
       <div className="surface-card rounded-container">
         <h2 id="ranking-title">
           <button

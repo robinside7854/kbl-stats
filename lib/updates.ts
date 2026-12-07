@@ -31,6 +31,18 @@ export const UPDATE_KIND_LABELS: Record<UpdateKind, string> = { update: "업데�
 /** 글 목록 — **새 글은 맨 위에** 더한다(같은 날짜면 위가 더 새 글) */
 export const UPDATE_POSTS: UpdatePost[] = [
   {
+    slug: "2026-12-07-game-home",
+    date: "2026-12-07",
+    kind: "update",
+    title: "54-0을 들어가자마자 시작해요",
+    summary: "54-0 바로 시작",
+    blocks: [
+      { kind: "p", text: "54-0 화면 맨 위에 다섯 칸과 슬롯머신을 올렸어요. 들어오면 바로 돌리면 돼요." },
+      { kind: "p", text: "게임 방법, 지금까지 판 수, 주간 순위는 그 아래로 내렸어요." },
+      { kind: "list", items: [{ text: "54-0 하러 가기", href: "/game" }] },
+    ],
+  },
+  {
     slug: "2026-12-07-players-home",
     date: "2026-12-07",
     kind: "update",

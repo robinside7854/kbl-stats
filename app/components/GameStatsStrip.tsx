@@ -12,7 +12,7 @@ const n = (v: number) => v.toLocaleString("ko-KR");
 export function GameStatsStrip({ stats }: { stats: GamePlayStats | null }) {
   if (!stats) return null;
   return (
-    <div className="surface-card mb-4 rounded-container px-4 py-3">
+    <div className="surface-card mt-3 rounded-container px-4 py-3">
       <dl className="tabular grid grid-cols-3 gap-2 text-center">
         <div>
           <dt className="text-caption text-ink-3">지금까지</dt>
