@@ -222,13 +222,6 @@ export default function TeamsIndexView({ teams, seasonCode, seasonShort, records
           <h1 className="text-h1 font-black">팀</h1>
           <p className="mt-0.5 text-sub text-ink-3">팀을 누르면 역대 성적·로스터·레전드가 나와요.</p>
         </div>
-        <Link
-          href="/likes"
-          className="focus-ring inline-flex h-10 shrink-0 items-center gap-1.5 rounded-control border border-line bg-surface px-3 text-sub font-semibold text-ink transition-colors duration-200 hover:bg-surface-2"
-        >
-          <IconHeart size={16} />
-          좋아요 순위
-        </Link>
       </div>
 
       <ChipRow

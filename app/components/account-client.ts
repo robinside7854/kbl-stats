@@ -4,7 +4,7 @@
 import { getCsrfToken, signIn } from "next-auth/react";
 import {
   LINK_RESULTS, mergeFavorites, parseLoginProviders, sameList,
-  type AdminMemberRow, type GameHistory, type GameRanking, type RankingWeek, type GameRecordInput, type LikeCounts, type LikeKind, type LinkResult, type LoginProvider, type MemberView,
+  type AdminMemberRow, type GameHistory, type GameRanking, type RankingWeek, type GameRecordInput, type LikeCounts, type LinkResult, type LoginProvider, type MemberView,
 } from "@/lib/account";
 import { readFavorites, replaceFavorites } from "./useFavorites";
 
@@ -166,25 +166,6 @@ export async function syncFavorites(member: MemberView, force = false): Promise<
   if (!sameList(merged, member.favorites)) await pushFavorites(merged);
   safe(() => window.sessionStorage.setItem(SYNCED_KEY, "1"), undefined);
   return merged.length;
-}
-
-/** 좋아요 켜기·끄기 → 바뀐 회원 정보 (못 하면 message) */
-export async function saveLike(kind: LikeKind, target: string, liked: boolean): Promise<{ ok: true; member: MemberView } | { ok: false; message: string }> {
-  try {
-    const r = await send("PUT", "/api/me/likes", { kind, target, liked });
-    if (!r.ok) return { ok: false, message: typeof r.data.message === "string" ? r.data.message : "좋아요를 저장하지 못했어요." };
-    let base = cachedMember();
-    if (!base) {
-      const me = await fetchMe(true);
-      base = me.status === "signed_in" ? me.member : null;
-    }
-    if (!base) return { ok: false, message: "좋아요를 저장하지 못했어요." };
-    const member = { ...base, likes: r.data.likes as MemberView["likes"] };
-    remember(member);
-    return { ok: true, member };
-  } catch {
-    return { ok: false, message: "좋아요를 저장하지 못했어요. 인터넷 연결을 확인해 주세요." };
-  }
 }
 
 const COUNTS_KEY = "kbl-stats:like-counts:v2";

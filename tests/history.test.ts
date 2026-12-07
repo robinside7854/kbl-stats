@@ -1,58 +1,9 @@
 // 기록 메뉴 리그 변화·드래프트·외국 선수 명예의 전당 규칙 검증 (2026-10-16).
 // 실행: npx tsx tests/history.test.ts
 import assert from "node:assert/strict";
-import { formatTrendValue, LEAGUE_TREND_METRICS, leagueTrendRow, teamGamesOf, trendTakeaway, type LeagueTrendRow, type TrendPlayerLine } from "../lib/trends";
 import { draftClassHonors, draftOrder, draftYearFromParam, draftYearHref, draftYears, hasDuplicatePicks, pickLabel, pickShort, type DraftPick } from "../lib/draft";
 import { hallReasons, honorChips, majorAwardCount, rankForeignSeasons, sortHall, type HallSortable } from "../lib/hall";
 import type { PlayerAward } from "../lib/types";
-
-// ── 리그 변화 ──
-// 팀 경기 = 끝난 경기 × 2, 목록이 없으면 출전 시간 ÷ 200
-assert.equal(teamGamesOf(270, 0), 540);
-assert.equal(teamGamesOf(null, 108000), 540);
-assert.equal(teamGamesOf(0, 2000), 10);
-
-const pl = (o: Partial<TrendPlayerLine>): TrendPlayerLine => ({ points: 0, fga: 0, tpm: 0, tpa: 0, fta: 0, minutes: 0, foreign: false, heightCm: null, ...o });
-const row = leagueTrendRow({
-  seasonCode: 47,
-  seasonLabel: "2025-2026",
-  endedGames: 2,
-  ongoing: false,
-  players: [
-    pl({ points: 200, fga: 100, tpa: 40, tpm: 14, fta: 20, minutes: 300, foreign: true, heightCm: 200 }),
-    pl({ points: 120, fga: 100, tpa: 20, tpm: 6, fta: 30, minutes: 100, heightCm: 180 }),
-  ],
-})!;
-assert.equal(row.short, "25-26");
-assert.equal(row.teamGames, 4);
-assert.equal(row.values.teamPoints, 80); // 320 ÷ 4
-assert.equal(row.values.threeRate, 30); // 60 ÷ 200
-assert.equal(row.values.threePct, (20 / 60) * 100);
-assert.equal(row.values.ftRate, 25); // 50 ÷ 200
-assert.equal(row.values.foreignShare, 62.5); // 200 ÷ 320
-assert.equal(row.values.height, 195); // (200×300 + 180×100) ÷ 400
-// 선수가 없으면 null, 키가 있는 출전 시간이 절반 미만이면 키는 null
-assert.equal(leagueTrendRow({ seasonCode: 1, seasonLabel: "1997", endedGames: 0, ongoing: false, players: [] }), null);
-assert.equal(
-  leagueTrendRow({ seasonCode: 1, seasonLabel: "1997", endedGames: 1, ongoing: false, players: [pl({ minutes: 10, heightCm: 190 }), pl({ minutes: 30 })] })!.values.height,
-  null,
-);
-assert.equal(formatTrendValue(39.24, LEAGUE_TREND_METRICS[1]), "39.2%");
-assert.equal(formatTrendValue(null, LEAGUE_TREND_METRICS[0]), "–");
-
-// 요약: 첫 시즌 → 마지막 끝난 시즌 (진행 중 제외), 가운데 극값이 끝점보다 2% 넘게 차이 나면 덧붙임
-const tr = (short: string, v: number, ongoing = false): LeagueTrendRow => ({
-  seasonCode: 0, short, ongoing, teamGames: 540,
-  values: { teamPoints: v, threeRate: v, threePct: v, ftRate: v, foreignShare: v, height: v },
-});
-assert.equal(trendTakeaway([tr("97-98", 18), tr("10-11", 25), tr("25-26", 39), tr("26-27", 50, true)], "threeRate"), "3점 시도 비중 97-98 18.0% → 25-26 39.0%");
-assert.equal(trendTakeaway([tr("97", 95.5), tr("13-14", 73.4), tr("25-26", 78.1)], "teamPoints"), "경기당 팀 득점 97 95.5점 → 25-26 78.1점 · 최저 13-14 73.4점");
-assert.equal(trendTakeaway([tr("97", 30), tr("07-08", 40), tr("25-26", 32)], "ftRate"), "자유투 시도율 97 30.0% → 25-26 32.0% · 최고 07-08 40.0%");
-// 작은 출렁임(2% 이하)은 말하지 않는다
-assert.equal(trendTakeaway([tr("97", 190), tr("05-06", 193.1), tr("25-26", 193)], "height"), "평균 키 (출전 시간 가중) 97 190.0cm → 25-26 193.0cm");
-assert.equal(trendTakeaway([tr("26-27", 1, true)], "height"), null);
-assert.equal(trendTakeaway([tr("97", 30), tr("25-26", 40)], "threePct", false), "97 30.0% → 25-26 40.0%");
-console.log("history: 리그 변화 통과");
 
 // ── 드래프트 ──
 const dp = (id: string, round: number | null, pick: number | null, points: number, games = 100): DraftPick => ({ id, round, pick, games, points, reb: 0, ast: 0, stl: 0, blk: 0 });

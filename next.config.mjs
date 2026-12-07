@@ -14,7 +14,7 @@ const CSP = [
   "img-src 'self' data: blob: https://kbl.or.kr https://*.google-analytics.com https://*.googletagmanager.com",
   "connect-src 'self' https://cdn.jsdelivr.net https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
   "frame-src https://www.youtube-nocookie.com",
-  // 폰 푸시 알림 받는 서비스 워커 public/sw.js (2026-10-08)
+  // 서비스 워커 public/sw.js — 폰 푸시는 2026-12-07 삭제, 남은 파일은 예전에 등록된 워커가 스스로 지워지게 하는 용도
   "worker-src 'self'",
   "object-src 'none'",
   "base-uri 'self'",
@@ -48,7 +48,7 @@ function loginProviders() {
 
 /** @type {import('next').NextConfig} */
 /** public/ 의 빌드 생성 데이터 파일 (scripts/build-*.ts) */
-const DATA_FILES = ["/records/data/:path*", "/records/draft/:file(\\d{4}\\.json)", "/similar/:path*", "/team-best/:path*", "/notifications.json", "/search-index.json", "/search-hot.json", "/game/pool.json", "/cards/:path*", "/shots/:path*", "/games/:path*"];
+const DATA_FILES = ["/records/data/:path*", "/records/draft/:file(\\d{4}\\.json)", "/similar/:path*", "/notifications.json", "/search-index.json", "/search-hot.json", "/game/pool.json", "/cards/:path*", "/shots/:path*", "/games/:path*"];
 const DATA_CACHE = [{ key: "Cache-Control", value: "public, max-age=300, stale-while-revalidate=3600" }];
 const IMAGE_CACHE = [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }];
 
@@ -106,6 +106,9 @@ const nextConfig = {
       },
       // 팬 MVP 투표(2026-10-16)는 2026-10-17 폐지 — 옛 링크는 홈으로
       { source: "/vote", destination: "/", permanent: false },
+      // 2026-12-07 정리: 좋아요 순위·리그 변화 탭 삭제 — 옛 링크는 가까운 화면으로
+      { source: "/likes", destination: "/teams", permanent: false },
+      { source: "/records/trends", destination: "/records", permanent: false },
     ];
   },
 };

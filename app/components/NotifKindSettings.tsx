@@ -28,7 +28,7 @@ export default function NotifKindSettings({ prefs }: { prefs: ReturnType<typeof 
           <span className="min-w-0 flex-1">
             <span className="block text-body font-bold text-ink">받을 소식</span>
             <span className="block text-sub text-ink-3">
-              {NOTIF_GROUPS.length}가지 중 {onCount}가지 켜짐 · 알림함과 폰 알림에 같이 적용돼요
+              {NOTIF_GROUPS.length}가지 중 {onCount}가지 켜짐
             </span>
           </span>
           <IconChevronDown size={20} className={`shrink-0 text-ink-3 ${open ? "rotate-180" : ""}`} />

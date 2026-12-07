@@ -187,7 +187,7 @@ function MemberList({ members, teams }: { members: AdminMemberRow[]; teams: Acco
                 const rows: [string, string][] = [
                   ["응원팀", teamText],
                   ["로그인", m.logins.map((p) => PROVIDER_LABELS[p]).join(" · ") || "없음"],
-                  ["즐겨찾기·좋아요", `${m.favoriteCount} · ${m.likeCount}`],
+                  ["즐겨찾기", `${m.favoriteCount}`],
                   ["가입", kstDate(m.createdAt)],
                   ["최근 방문", m.lastSeenAt ? kstDate(m.lastSeenAt) : "기록 없음"],
                 ];

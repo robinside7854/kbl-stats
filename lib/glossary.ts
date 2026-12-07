@@ -38,13 +38,11 @@ export type GlossaryKey =
   | "playoffOdds"
   | "race"
   | "eraIndex"
-  | "leagueTrends"
   | "draftClass"
   | "foreignHall"
   | "profileRanks"
   | "careerTimeline"
-  | "shotHabit"
-  | "teamBest5";
+  | "shotHabit";
 
 /** 용어 화면의 묶음 (순서 = 화면 순서) */
 export type GlossaryGroup = "stats" | "grades" | "shots" | "etc";
@@ -351,16 +349,6 @@ export const GLOSSARY: readonly GlossaryEntry[] = [
     source: null,
   },
   {
-    key: "leagueTrends",
-    group: "etc",
-    name: "리그 변화",
-    short: "시즌마다 모든 선수 기록을 더해서 리그 전체가 어떻게 바뀌었는지 본 값입니다.",
-    note: "선수 기록을 더한 값이라 KBL 공식 팀 기록과 조금 다를 수 있습니다. 평균 키는 지금 등록된 키로 셉니다.",
-    formula: "경기당 팀 득점 = 득점 합 ÷ (끝난 경기 × 2) · 3점 비중 = 3점 시도 ÷ 야투 시도 · 자유투 시도율 = 자유투 시도 ÷ 야투 시도 · 평균 키 = 출전 시간 가중",
-    brief: "득점 합 ÷ (끝난 경기 × 2) · 3점 비중 = 3점 시도 ÷ 야투 시도 · 평균 키 = 출전 시간 가중",
-    source: null,
-  },
-  {
     key: "draftClass",
     group: "etc",
     name: "드래프트 연도별",
@@ -403,14 +391,6 @@ export const GLOSSARY: readonly GlossaryEntry[] = [
     short: "시즌마다 던진 슛이 다섯 구역에 얼마씩 나뉘었는지 비중으로 보여 줍니다.",
     note: "공홈 슛 차트가 있는 06-07 시즌부터, 슛 50개 이상 던진 시즌만 넣습니다. 한 줄 요약은 첫 시즌과 마지막 시즌을 비교해 가장 많이 바뀐 묶음을 골라요.",
     formula: "구역 비중 = 그 구역 슛 시도 ÷ 그 시즌 전체 슛 시도",
-    source: null,
-  },
-  {
-    key: "teamBest5",
-    group: "etc",
-    name: "올타임 베스트 5",
-    short: "이 팀에서 30경기 이상 뛴 선수 중 다섯 명을 골라 나만의 주전을 짜 봅니다.",
-    note: "선수마다 이 팀에서 종합 점수가 가장 높았던 시즌 하나로 보여 줍니다. 자리는 54-0 게임과 같이 가드 2·포워드 2·센터 1이고 외국 선수는 2명까지예요.",
     source: null,
   },
 ];
@@ -458,13 +438,11 @@ export const GLOSSARY_ANCHORS: Record<GlossaryKey, string> = {
   playoffOdds: "playoff-odds",
   race: "race",
   eraIndex: "era-index",
-  leagueTrends: "league-trends",
   draftClass: "draft-class",
   foreignHall: "foreign-hall",
   profileRanks: "profile-ranks",
   careerTimeline: "career-timeline",
   shotHabit: "shot-habit",
-  teamBest5: "team-best-5",
 };
 
 /** 도움말 팝오버 한 개의 내용 (app/components/HelpPopover — 그 자리에서 뜨는 ⓘ 설명) */

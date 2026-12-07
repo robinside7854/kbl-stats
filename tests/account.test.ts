@@ -2,12 +2,12 @@
 import assert from "node:assert/strict";
 import { PGlite } from "@electric-sql/pglite";
 import {
-  MAX_FAVORITES, MAX_TEAMS, adjustedCount, canUnlink, normalizeTeamCodes, validLikeTarget, isAdminLogin, linkResultMessage, memberIdOf, mergeFavorites, normalizeTeamCode, parseAdminLoginIds, parseLoginProviders,
+  MAX_FAVORITES, MAX_TEAMS, adjustedCount, canUnlink, normalizeTeamCodes, isAdminLogin, linkResultMessage, memberIdOf, mergeFavorites, normalizeTeamCode, parseAdminLoginIds, parseLoginProviders,
   providerOfMemberId, sameList, sanitizeFavorites, validateNickname,
 } from "../lib/account";
 import { decodeLinkIntent, encodeLinkIntent } from "../lib/link-token";
 import {
-  deleteMember, ensureSchema, getOrCreateMember, hiddenUpdates, likeCounts, setUpdateHidden, linkLogin, setLike, listMembers, loginIdsOfLogin, resolveMemberId, setFavorites, unlinkLogin, updateProfile,
+  deleteMember, ensureSchema, getOrCreateMember, hiddenUpdates, likeCounts, setUpdateHidden, linkLogin, listMembers, loginIdsOfLogin, resolveMemberId, setFavorites, unlinkLogin, updateProfile,
   SCHEMA_SQL, type Query,
 } from "../lib/server/members";
 
@@ -52,11 +52,6 @@ assert.equal(normalizeTeamCodes(["55", "x"]), undefined);
 assert.equal(normalizeTeamCodes("55"), undefined);
 assert.equal(normalizeTeamCodes(Array.from({ length: 20 }, (_, i) => String(i)))!.length, MAX_TEAMS);
 // 좋아요 대상·수
-assert.ok(validLikeTarget("player", "291248"));
-assert.ok(validLikeTarget("team", "55"));
-assert.ok(!validLikeTarget("team", "5555"));
-assert.ok(!validLikeTarget("coach", "1"));
-assert.ok(!validLikeTarget("player", 1));
 assert.equal(adjustedCount(10, false, true), 11);
 assert.equal(adjustedCount(10, true, false), 9);
 assert.equal(adjustedCount(0, true, false), 0);
@@ -80,7 +75,7 @@ await ensureSchema(q); // 두 번 불러도 괜찮다
 const a = "google:111";
 const b = "naver:222";
 assert.deepEqual(await getOrCreateMember(q, a), {
-  provider: "google", nickname: null, teamCode: null, teamCodes: [], favorites: [], notifOff: [], likes: { players: [], teams: [] }, logins: ["google"],
+  provider: "google", nickname: null, teamCode: null, teamCodes: [], favorites: [], notifOff: [], logins: ["google"],
 });
 await getOrCreateMember(q, a); // 같은 회원 다시 — 중복 행 없음
 assert.equal((await q("SELECT count(*)::int AS n FROM members")).at(0)?.n, 1);
@@ -105,22 +100,12 @@ assert.ok(r.ok && r.member.teamCode === "60" && sameList(r.member.teamCodes, ["6
 r = await updateProfile(q, a, { teamCodes: [] });
 assert.ok(r.ok && r.member.teamCode === null);
 
-// 좋아요: 켜기·끄기·수 모으기
-assert.ok((await setLike(q, a, "player", "291248", true)).ok);
-assert.ok((await setLike(q, a, "player", "291248", true)).ok); // 두 번 눌러도 한 번
-assert.ok((await setLike(q, a, "team", "55", true)).ok);
-const lb = await setLike(q, b, "player", "291248", true);
-assert.ok(lb.ok && sameList(lb.likes.players, ["291248"]));
-assert.deepEqual(await likeCounts(q), { players: { "291248": 2 }, teams: { "55": 1 }, fans: {} });
 // 팀 팬 수: 응원팀으로 고른 회원 (여러 팀이면 팀마다)
 await updateProfile(q, a, { teamCodes: ["55", "60"] });
 await updateProfile(q, b, { teamCodes: ["55"] });
 assert.deepEqual((await likeCounts(q)).fans, { "55": 2, "60": 1 });
 await updateProfile(q, b, { teamCodes: [] });
 await updateProfile(q, a, { teamCodes: [] });
-await setLike(q, b, "player", "291248", false);
-assert.deepEqual((await likeCounts(q)).players, { "291248": 1 });
-assert.deepEqual((await getOrCreateMember(q, a)).likes, { players: ["291248"], teams: ["55"] });
 
 assert.deepEqual(await setFavorites(q, b, ["5", "5", "abc", "7"]), ["5", "7"]);
 assert.deepEqual((await getOrCreateMember(q, b)).favorites, ["5", "7"]);
@@ -189,11 +174,8 @@ console.log("account: 계정 연결·관리자 규칙 통과");
   // 이미 따로 가입한 두 계정 합치기: 즐겨찾기 합침, 닉네임은 지금 회원 것(없으면 그쪽), 응원팀도 비면 그쪽
   await updateProfile(q2, "naver:n2", { teamCode: "55" });
   await setFavorites(q2, "naver:n2", ["9", "1"]);
-  await setLike(q2, "naver:n2", "team", "55", true);
   await updateProfile(q2, "google:g2", { nickname: "구글쪽" });
   await setFavorites(q2, "google:g2", ["1", "7"]);
-  await setLike(q2, "google:g2", "team", "55", true);
-  await setLike(q2, "google:g2", "player", "7", true);
   const n2member = await resolveMemberId(q2, "naver:n2");
   assert.deepEqual(await linkLogin(q2, "naver:n2", "google:g2"), { ok: true, merged: true });
   const merged = await getOrCreateMember(q2, "google:g2");
@@ -202,9 +184,6 @@ console.log("account: 계정 연결·관리자 규칙 통과");
   assert.equal(merged.nickname, "구글쪽");
   assert.equal(merged.teamCode, "55");
   assert.deepEqual(merged.logins, ["google", "naver"]);
-  assert.deepEqual(merged.likes, { players: ["7"], teams: ["55"] }); // 좋아요도 합침(같은 팀은 한 번)
-  assert.deepEqual((await likeCounts(q2)).teams, { "55": 1 });
-  assert.deepEqual((await likeCounts(q2)).players, { "7": 1 });
   assert.equal((await q2("SELECT count(*)::int AS n FROM members")).at(0)?.n, 2);
 
   // 같은 회사가 겹치면 합치지 않는다 (구글이 이미 붙은 회원에 다른 구글)
@@ -234,7 +213,7 @@ console.log("account: 계정 연결·관리자 규칙 통과");
   const list = await listMembers(q2);
   assert.equal(list.length, (await q2("SELECT count(*)::int AS n FROM members")).at(0)?.n);
   const row = list.find((m) => m.nickname === "구글쪽");
-  assert.ok(row && row.likeCount === 2 && row.favoriteCount === 3 && sameList(row.logins, ["google"]) && row.shortId.length === 6);
+  assert.ok(row && row.favoriteCount === 3 && sameList(row.logins, ["google"]) && row.shortId.length === 6);
   assert.ok(list.every((m, i) => i === 0 || list[i - 1].createdAt >= m.createdAt));
   await db2.close();
   console.log("account: 계정 연결 SQL(옛 회원 옮기기·붙이기·합치기·겹침·해제·탈퇴·관리자 목록) 통과");
@@ -358,66 +337,12 @@ console.log("account: 계정 연결·관리자 규칙 통과");
   console.log("account: 54-0 내 기록(검사·저장·같은 라인업 한 줄·요약·지우기·상한·합치기·탈퇴)·주간 순위 통과");
 }
 
-// ── 폰 푸시 알림 구독 (2026-10-08) ──
-{
-  const { savePushSubscription, deletePushSubscription, hasPushSubscription, pushTargets, markPushSent, prunePushSent, removePushEndpoint } = await import("../lib/server/members");
-  const db4 = new PGlite();
-  const q4: Query = async (text, params) => (await db4.query(text, params ?? [])).rows as Record<string, unknown>[];
-  await ensureSchema(q4);
-  const sub = (n: number) => ({ endpoint: `https://push.example/${n}`, p256dh: "k".repeat(60), auth: "a".repeat(16) });
-  await setFavorites(q4, "google:p", ["111", "222"]);
-  await updateProfile(q4, "google:p", { teamCodes: ["55"] });
-  await savePushSubscription(q4, "google:p", sub(1));
-  await savePushSubscription(q4, "google:p", sub(2));
-  await savePushSubscription(q4, "google:p", sub(1)); // 같은 기기 다시 → 한 줄
-  assert.equal(await hasPushSubscription(q4, "google:p", sub(1).endpoint), true);
-  let ts = await pushTargets(q4);
-  assert.equal(ts.length, 1);
-  assert.deepEqual(ts[0].favorites, ["111", "222"]);
-  assert.deepEqual(ts[0].teams, ["55"]);
-  assert.equal(ts[0].subscriptions.length, 2);
-  assert.deepEqual(ts[0].off, []);
-  // 알림 종류 끄기 (2026-10-08) — 모르는 값은 버리고, 회원 정보·보낼 대상에 같이 보인다
-  const off = await updateProfile(q4, "google:p", { notifOff: ["highlight", "nope", "team"] });
-  assert.ok(off.ok && off.member.notifOff?.join() === "team,highlight");
-  assert.deepEqual((await pushTargets(q4))[0].off, ["team", "highlight"]);
-  // 보낸 알림 적기 → 다음에 읽힘
-  await markPushSent(q4, ts[0].memberId, ["r:1:55", "p:1:111"]);
-  ts = await pushTargets(q4);
-  assert.ok(ts[0].sent.has("r:1:55") && ts[0].sent.has("p:1:111"));
-  await prunePushSent(q4, 0); // 0일 → 지금보다 오래된 것 없음… 기록은 now() 라 남는다
-  // 같은 기기를 다른 계정이 켜면 그 계정으로 옮김
-  await savePushSubscription(q4, "naver:q", sub(2));
-  assert.equal(await hasPushSubscription(q4, "google:p", sub(2).endpoint), false);
-  assert.equal(await hasPushSubscription(q4, "naver:q", sub(2).endpoint), true);
-  // 남의 기기는 못 끈다, 내 기기는 끈다
-  await deletePushSubscription(q4, "naver:q", sub(1).endpoint);
-  assert.equal(await hasPushSubscription(q4, "google:p", sub(1).endpoint), true);
-  await deletePushSubscription(q4, "google:p", sub(1).endpoint);
-  assert.equal(await hasPushSubscription(q4, "google:p", sub(1).endpoint), false);
-  // 없어진 기기 지우기
-  await removePushEndpoint(q4, sub(2).endpoint);
-  assert.equal((await pushTargets(q4)).length, 0);
-  // 계정 합치기: 기기와 보낸 기록이 옮겨진다
-  await savePushSubscription(q4, "naver:q", sub(3));
-  await markPushSent(q4, await resolveMemberId(q4, "naver:q"), ["x"]);
-  assert.deepEqual(await linkLogin(q4, "google:p", "naver:q"), { ok: true, merged: true });
-  ts = await pushTargets(q4);
-  assert.equal(ts.length, 1);
-  assert.equal(ts[0].memberId, await resolveMemberId(q4, "google:p"));
-  assert.ok(ts[0].sent.has("x"));
-  // 탈퇴하면 기기도 지워진다
-  await deleteMember(q4, "google:p");
-  assert.equal((await pushTargets(q4)).length, 0);
-  await db4.close();
-  console.log("account: 폰 알림 구독(저장·옮김·끄기·보낸 기록·합치기·탈퇴) 통과");
-}
 
 
 // 관리자 회원 목록 정렬·쪽 (2026-10-17)
 {
   const { sortAdminMembers, adminPageCount } = await import("../lib/account");
-  const row = (id: string, c: string, v: string | null) => ({ shortId: id, nickname: null, teamCodes: [], favoriteCount: 0, likeCount: 0, logins: [], createdAt: c, updatedAt: c, lastSeenAt: v });
+  const row = (id: string, c: string, v: string | null) => ({ shortId: id, nickname: null, teamCodes: [], favoriteCount: 0, logins: [], createdAt: c, updatedAt: c, lastSeenAt: v });
   const list = [row("a", "2026-10-01T00:00:00Z", "2026-10-17T00:00:00Z"), row("b", "2026-10-05T00:00:00Z", null), row("c", "2026-10-03T00:00:00Z", "2026-10-10T00:00:00Z")];
   const joined = sortAdminMembers(list, "joined").map((m) => m.shortId).join("");
   const visited = sortAdminMembers(list, "visited").map((m) => m.shortId).join("");

@@ -582,47 +582,6 @@ export function resetLeaderFilters(s: LeadersState): LeadersState {
 }
 
 // ─────────────────────────────────────────────
-// CSV 내려받기 (Basketball-Reference "Share & Export" 참고, 2026-10-01)
-// ─────────────────────────────────────────────
-
-const csvCell = (v: string | number) => {
-  const t = String(v);
-  return /[",\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t;
-};
-
-/**
- * 지금 화면의 순위표(필터·정렬·단위 그대로) → CSV 문자열. 엑셀에서 한글이 깨지지 않게 앞에 BOM 을 붙인다.
- * 열: 순위 · 선수 · 팀 · 포지션 · columns (표기는 화면과 같은 formatStat), 성공률은 성공/시도 열을 하나 더.
- */
-export function leadersCsv(
-  rows: readonly LeaderPlayer[],
-  columns: readonly LeaderStatKey[],
-  mode: StatMode,
-  ranks: ReadonlyMap<string, number>,
-  teamName: (p: LeaderPlayer) => string,
-): string {
-  const head = ["순위", "선수", "팀", "포지션"];
-  for (const k of columns) {
-    head.push(statTitle(k, mode));
-    if (attemptName(k)) head.push(`${LEADER_STATS[k].short} 성공/시도`);
-  }
-  const lines = [head.map(csvCell).join(",")];
-  for (const p of rows) {
-    const cells: (string | number)[] = [ranks.get(p.id) ?? "", p.nameKo, teamName(p), p.position ?? ""];
-    for (const k of columns) {
-      const v = statValue(p, k, mode);
-      cells.push(Number.isFinite(v) ? formatStat(v, k, mode).replace(/,/g, "") : "");
-      if (attemptName(k)) {
-        const ma = madeAttempts(p, k);
-        cells.push(ma ? `${ma.made}/${ma.att}` : "");
-      }
-    }
-    lines.push(cells.map(csvCell).join(","));
-  }
-  return "\uFEFF" + lines.join("\r\n");
-}
-
-// ─────────────────────────────────────────────
 // 시즌 리그 1위 표시 (Basketball-Reference 기록표의 굵은 숫자, 2026-10-01)
 // ─────────────────────────────────────────────
 

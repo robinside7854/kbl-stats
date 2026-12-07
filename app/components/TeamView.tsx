@@ -23,7 +23,6 @@ import FanButton from "./FanButton";
 import PlayerAvatar from "./PlayerAvatar";
 import TeamLogo from "./TeamLogo";
 import TeamGameStrip, { type TeamStripData } from "./TeamGameStrip";
-import TeamBestFive from "./TeamBestFive";
 import TeamRosterTable from "./TeamRosterTable";
 import { IconArrowRight, IconChevronDown, IconChevronLeft, IconChevronRight, IconTrophy } from "./icons";
 import { trackEvent, trackFilters } from "./track";
@@ -475,8 +474,6 @@ export default function TeamView({
             ))}
           </ul>
         </Card>
-
-        <TeamBestFive brand={brand} />
 
         <Card title="팀 통산 기록">
           <p className="mt-1 text-sub text-ink-3">이 팀 소속으로 남긴 정규시즌 기록의 합계</p>

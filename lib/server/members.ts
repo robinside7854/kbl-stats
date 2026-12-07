@@ -7,8 +7,8 @@
 // 연결 기능 이전 회원은 회원 번호 = 로그인 번호였다(표 준비 때 member_logins 에 옮겨 적음). 새 회원 번호는 "m:무작위".
 import {
   GAME_BONUS_KEYS, GAME_HISTORY_LIMIT, MAX_GAME_RECORDS, type GameHistory, type GameRecord, type GameRecordInput,
-  LOGIN_PROVIDERS, MAX_FAVORITES, MAX_LIKES, MAX_TEAMS, mergeFavorites, normalizeTeamCodes, providerOfMemberId, sanitizeFavorites,
-  type AdminMemberRow, GAME_PEOPLE_KEEP_WEEKS, GAME_PLAYS_BASELINE, type GamePlayStats, kstWeekDate, type GameRanking, type GameRankRow, type LikeCounts, type RankingWeek, GAME_RANKING_LIMIT, kstWeekStart, type LikeKind, type LoginProvider, type MemberView, type MyLikes,
+  LOGIN_PROVIDERS, MAX_FAVORITES, MAX_TEAMS, mergeFavorites, normalizeTeamCodes, providerOfMemberId, sanitizeFavorites,
+  type AdminMemberRow, GAME_PEOPLE_KEEP_WEEKS, GAME_PLAYS_BASELINE, type GamePlayStats, kstWeekDate, type GameRanking, type GameRankRow, type LikeCounts, type RankingWeek, GAME_RANKING_LIMIT, kstWeekStart, type LoginProvider, type MemberView,
 } from "../account";
 import { parseNotifOff } from "../notifications";
 
@@ -38,14 +38,8 @@ export const SCHEMA_SQL = [
   // 응원팀 여러 팀 (옛 회원은 대표 팀 하나를 옮겨 적음)
   `ALTER TABLE members ADD COLUMN IF NOT EXISTS team_codes text[] NOT NULL DEFAULT '{}'`,
   `UPDATE members SET team_codes = ARRAY[team_code] WHERE team_code IS NOT NULL AND cardinality(team_codes) = 0`,
-  `CREATE TABLE IF NOT EXISTS member_likes (
-    member_id text NOT NULL REFERENCES members(id) ON DELETE CASCADE,
-    kind text NOT NULL,
-    target text NOT NULL,
-    created_at timestamptz NOT NULL DEFAULT now(),
-    PRIMARY KEY (member_id, kind, target)
-  )`,
-  `CREATE INDEX IF NOT EXISTS member_likes_target ON member_likes (kind, target)`,
+  // 좋아요(2026-10-04)는 2026-12-07 사용자 결정으로 없앴다(4주간 3회) — 표도 지운다
+  `DROP TABLE IF EXISTS member_likes`,
   // 54-0 내 기록 (2026-10-04) — 라인업 하나에 한 줄(같은 라인업 = 같은 성적), 회원마다 최근 MAX_GAME_RECORDS 개
   `CREATE TABLE IF NOT EXISTS member_games (
     member_id text NOT NULL REFERENCES members(id) ON DELETE CASCADE,
@@ -66,23 +60,9 @@ export const SCHEMA_SQL = [
     slug text PRIMARY KEY,
     hidden_at timestamptz NOT NULL DEFAULT now()
   )`,
-  // 폰 푸시 알림 (2026-10-08) — 기기(브라우저)마다 한 줄, 회원을 지우면 같이 지워진다. 주소·키는 브라우저 푸시 서비스가 준 값
-  `CREATE TABLE IF NOT EXISTS push_subscriptions (
-    endpoint text PRIMARY KEY,
-    member_id text NOT NULL REFERENCES members(id) ON DELETE CASCADE,
-    p256dh text NOT NULL,
-    auth text NOT NULL,
-    created_at timestamptz NOT NULL DEFAULT now(),
-    last_sent_at timestamptz
-  )`,
-  `CREATE INDEX IF NOT EXISTS push_subscriptions_member ON push_subscriptions (member_id)`,
-  // 이미 보낸 알림 번호 (같은 소식을 두 번 보내지 않게, 3주 지나면 지움)
-  `CREATE TABLE IF NOT EXISTS push_sent (
-    member_id text NOT NULL REFERENCES members(id) ON DELETE CASCADE,
-    notif_id text NOT NULL,
-    sent_at timestamptz NOT NULL DEFAULT now(),
-    PRIMARY KEY (member_id, notif_id)
-  )`,
+  // 폰 푸시 알림(2026-10-08)은 2026-12-07 사용자 결정으로 없앴다(4주간 켠 사람 1명) — 기기·보낸 기록 표도 지운다
+  `DROP TABLE IF EXISTS push_sent`,
+  `DROP TABLE IF EXISTS push_subscriptions`,
   // 알림 종류별 끄기 (2026-10-08) — 끈 묶음 키(lib/notifications NOTIF_GROUPS)
   `ALTER TABLE members ADD COLUMN IF NOT EXISTS notif_off text[] NOT NULL DEFAULT '{}'`,
   // 최근 방문 (2026-10-17 관리자 회원 목록 정렬) — /api/me GET 때 1시간에 한 번만 적는다(touchLastSeen)
@@ -164,14 +144,6 @@ function teamsOf(v: unknown): string[] {
   return normalizeTeamCodes(Array.isArray(v) ? v : []) ?? [];
 }
 
-async function likesOf(q: Query, memberId: string): Promise<MyLikes> {
-  const rows = await q(`SELECT kind, target FROM member_likes WHERE member_id = $1 ORDER BY created_at`, [memberId]);
-  return {
-    players: rows.filter((r) => r.kind === "player").map((r) => String(r.target)),
-    teams: rows.filter((r) => r.kind === "team").map((r) => String(r.target)),
-  };
-}
-
 async function viewOf(q: Query, memberId: string, loginId: string): Promise<MemberView> {
   const rows = await q(`SELECT nickname, team_codes, favorites, notif_off FROM members WHERE id = $1`, [memberId]);
   const row = rows[0];
@@ -183,7 +155,6 @@ async function viewOf(q: Query, memberId: string, loginId: string): Promise<Memb
     teamCode: teamCodes[0] ?? null,
     teamCodes,
     favorites: sanitizeFavorites(row?.favorites ?? []),
-    likes: await likesOf(q, memberId),
     logins: asProviders((await loginsOf(q, memberId)).map((l) => l.provider)),
   };
 }
@@ -263,23 +234,14 @@ export async function linkLogin(q: Query, currentLoginId: string, newLoginId: st
   const favorites = mergeFavorites(sanitizeFavorites(a?.favorites ?? []), sanitizeFavorites(b?.favorites ?? []));
   const myTeams = teamsOf(a?.team_codes);
   const teams = myTeams.length > 0 ? myTeams : teamsOf(b?.team_codes);
-  // 순서: 즐겨찾기·응원팀·좋아요 → 로그인 수단 옮기기 → 그 회원 지우기 → 닉네임(유일 인덱스라 그 회원을 지운 뒤에)
+  // 순서: 즐겨찾기·응원팀 → 로그인 수단 옮기기 → 그 회원 지우기 → 닉네임(유일 인덱스라 그 회원을 지운 뒤에)
   await q(`UPDATE members SET favorites = $2::text[], team_codes = $3::text[], team_code = $4, updated_at = now() WHERE id = $1`, [
     me, favorites, teams, teams[0] ?? null,
   ]);
-  // 좋아요는 합친다 (같은 대상은 한 번)
-  await q(`INSERT INTO member_likes (member_id, kind, target, created_at)
-    SELECT $1, kind, target, created_at FROM member_likes WHERE member_id = $2
-    ON CONFLICT (member_id, kind, target) DO NOTHING`, [me, owner]);
   // 54-0 기록도 합친다 (같은 라인업은 지금 회원 것)
   await q(`INSERT INTO member_games (member_id, lineup, wins, rating, bonuses, names, played_at, verified)
     SELECT $1, lineup, wins, rating, bonuses, names, played_at, verified FROM member_games WHERE member_id = $2
     ON CONFLICT (member_id, lineup) DO NOTHING`, [me, owner]);
-  // 폰 알림 기기·보낸 알림도 옮긴다
-  await q(`UPDATE push_subscriptions SET member_id = $1 WHERE member_id = $2`, [me, owner]);
-  await q(`INSERT INTO push_sent (member_id, notif_id, sent_at)
-    SELECT $1, notif_id, sent_at FROM push_sent WHERE member_id = $2
-    ON CONFLICT (member_id, notif_id) DO NOTHING`, [me, owner]);
   await q(`UPDATE member_logins SET member_id = $1, linked_at = now() WHERE member_id = $2`, [me, owner]);
   await q(`DELETE FROM members WHERE id = $1`, [owner]);
   if (!a?.nickname && b?.nickname) await q(`UPDATE members SET nickname = $2 WHERE id = $1 AND nickname IS NULL`, [me, b.nickname]);
@@ -303,7 +265,6 @@ export async function unlinkLogin(q: Query, currentLoginId: string, provider: Lo
 /** 관리자 화면: 전체 회원 (새로 가입한 순) */
 export async function listMembers(q: Query): Promise<AdminMemberRow[]> {
   const rows = await q(`SELECT m.id, m.nickname, m.team_codes, cardinality(m.favorites) AS fav,
-      (SELECT count(*) FROM member_likes k WHERE k.member_id = m.id) AS likes,
       m.created_at, m.updated_at, m.last_seen_at, array_remove(array_agg(l.provider), NULL) AS logins
     FROM members m LEFT JOIN member_logins l ON l.member_id = m.id
     GROUP BY m.id ORDER BY m.created_at DESC`);
@@ -313,7 +274,6 @@ export async function listMembers(q: Query): Promise<AdminMemberRow[]> {
     nickname: (r.nickname as string | null) ?? null,
     teamCodes: teamsOf(r.team_codes),
     favoriteCount: Number(r.fav ?? 0),
-    likeCount: Number(r.likes ?? 0),
     logins: asProviders(r.logins),
     createdAt: new Date(r.created_at as string).toISOString(),
     updatedAt: new Date(r.updated_at as string).toISOString(),
@@ -328,31 +288,9 @@ export async function touchLastSeen(q: Query, loginId: string): Promise<void> {
   await q(`UPDATE members SET last_seen_at = now() WHERE id = $1 AND (last_seen_at IS NULL OR last_seen_at < now() - interval '1 hour')`, [id]);
 }
 
-export type LikeOutcome = { ok: true; likes: MyLikes } | { ok: false; error: "limit" };
-
-/** 좋아요 켜기·끄기 (대상 검사는 부르는 쪽 — lib/account validLikeTarget) */
-export async function setLike(q: Query, loginId: string, kind: LikeKind, target: string, liked: boolean): Promise<LikeOutcome> {
-  const id = await resolveMemberId(q, loginId);
-  if (liked) {
-    const [c] = await q(`SELECT count(*)::int AS n FROM member_likes WHERE member_id = $1`, [id]);
-    const exists = await q(`SELECT 1 FROM member_likes WHERE member_id = $1 AND kind = $2 AND target = $3`, [id, kind, target]);
-    if (exists.length === 0 && Number(c?.n ?? 0) >= MAX_LIKES) return { ok: false, error: "limit" };
-    await q(`INSERT INTO member_likes (member_id, kind, target) VALUES ($1, $2, $3) ON CONFLICT DO NOTHING`, [id, kind, target]);
-  } else {
-    await q(`DELETE FROM member_likes WHERE member_id = $1 AND kind = $2 AND target = $3`, [id, kind, target]);
-  }
-  return { ok: true, likes: await likesOf(q, id) };
-}
-
-/** 좋아요 수 전부 (공개 — 선수·팀별 회원 수) */
+/** 팀 팬 수 (공개) — 옛 좋아요 수 자리는 빈 채로 둔다(응답 모양 유지) */
 export async function likeCounts(q: Query): Promise<LikeCounts> {
-  const rows = await q(`SELECT kind, target, count(*)::int AS n FROM member_likes GROUP BY kind, target`);
   const out: LikeCounts = { players: {}, teams: {}, fans: {} };
-  for (const r of rows) {
-    const n = Number(r.n ?? 0);
-    if (r.kind === "player") out.players[String(r.target)] = n;
-    else if (r.kind === "team") out.teams[String(r.target)] = n;
-  }
   // 팀 팬 수: 응원팀으로 고른 회원 (여러 팀이면 팀마다)
   const fans = await q(`SELECT code, count(DISTINCT id)::int AS n FROM members, unnest(team_codes) AS code GROUP BY code`);
   for (const r of fans) out.fans[String(r.code)] = Number(r.n ?? 0);
@@ -511,118 +449,3 @@ export async function setUpdateHidden(q: Query, slug: string, hidden: boolean): 
   return hiddenUpdates(q);
 }
 
-// ─────────────────────────────────────────────
-// 폰 푸시 알림 (2026-10-08) — 구독은 화면(/api/me/push), 보내기는 매일 수집 뒤 scripts/send-push.ts
-// ─────────────────────────────────────────────
-
-export interface PushSubscriptionRow {
-  endpoint: string;
-  p256dh: string;
-  auth: string;
-}
-
-/** 이 기기 구독 저장 (같은 기기가 다른 계정으로 바꿔 켜면 그 계정으로 옮긴다) */
-export async function savePushSubscription(q: Query, loginId: string, sub: PushSubscriptionRow): Promise<void> {
-  const id = await resolveMemberId(q, loginId);
-  await q(
-    `INSERT INTO push_subscriptions (endpoint, member_id, p256dh, auth) VALUES ($1, $2, $3, $4)
-     ON CONFLICT (endpoint) DO UPDATE SET member_id = EXCLUDED.member_id, p256dh = EXCLUDED.p256dh, auth = EXCLUDED.auth`,
-    [sub.endpoint, id, sub.p256dh, sub.auth],
-  );
-}
-
-/** 이 기기 구독 끄기 (내 계정 것만) */
-export async function deletePushSubscription(q: Query, loginId: string, endpoint: string): Promise<void> {
-  const id = await memberOfLogin(q, loginId);
-  if (id) await q(`DELETE FROM push_subscriptions WHERE endpoint = $1 AND member_id = $2`, [endpoint, id]);
-}
-
-/** 이 기기가 내 계정으로 알림을 받고 있나 */
-export async function hasPushSubscription(q: Query, loginId: string, endpoint: string): Promise<boolean> {
-  const id = await memberOfLogin(q, loginId);
-  if (!id) return false;
-  const rows = await q(`SELECT 1 FROM push_subscriptions WHERE endpoint = $1 AND member_id = $2`, [endpoint, id]);
-  return rows.length > 0;
-}
-
-export interface PushTarget {
-  memberId: string;
-  favorites: string[];
-  teams: string[];
-  subscriptions: PushSubscriptionRow[];
-  /** 이미 보낸 알림 번호 */
-  sent: Set<string>;
-  /** 끈 알림 묶음 */
-  off: string[];
-}
-
-/** 보낼 대상: 구독 기기가 있는 회원마다 즐겨찾기·응원팀·기기·보낸 알림 */
-export async function pushTargets(q: Query): Promise<PushTarget[]> {
-  const rows = await q(`SELECT m.id, m.favorites, m.team_codes, m.notif_off,
-      json_agg(json_build_object('endpoint', s.endpoint, 'p256dh', s.p256dh, 'auth', s.auth)) AS subs
-    FROM push_subscriptions s JOIN members m ON m.id = s.member_id
-    GROUP BY m.id, m.favorites, m.team_codes, m.notif_off`);
-  const sentRows = await q(`SELECT member_id, notif_id FROM push_sent`);
-  const sent = new Map<string, Set<string>>();
-  for (const r of sentRows) {
-    const k = String(r.member_id);
-    if (!sent.has(k)) sent.set(k, new Set());
-    sent.get(k)!.add(String(r.notif_id));
-  }
-  return rows.map((r) => {
-    const subs = (typeof r.subs === "string" ? JSON.parse(r.subs) : r.subs) as PushSubscriptionRow[];
-    return {
-      memberId: String(r.id),
-      favorites: sanitizeFavorites(r.favorites ?? []),
-      teams: teamsOf(r.team_codes),
-      subscriptions: subs,
-      sent: sent.get(String(r.id)) ?? new Set(),
-      off: parseNotifOff(r.notif_off),
-    };
-  });
-}
-
-/** 보낸 알림 적기 + 3주 넘은 기록 지우기 */
-export async function markPushSent(q: Query, memberId: string, ids: readonly string[]): Promise<void> {
-  if (ids.length > 0) {
-    await q(
-      `INSERT INTO push_sent (member_id, notif_id) SELECT $1, unnest($2::text[]) ON CONFLICT (member_id, notif_id) DO NOTHING`,
-      [memberId, [...ids]],
-    );
-  }
-  await q(`UPDATE push_subscriptions SET last_sent_at = now() WHERE member_id = $1`, [memberId]);
-}
-
-export async function prunePushSent(q: Query, days = 21): Promise<void> {
-  await q(`DELETE FROM push_sent WHERE sent_at < now() - make_interval(days => $1)`, [days]);
-}
-
-/** 푸시 서비스가 "없는 기기"(404·410)라고 하면 지운다 */
-export async function removePushEndpoint(q: Query, endpoint: string): Promise<void> {
-  await q(`DELETE FROM push_subscriptions WHERE endpoint = $1`, [endpoint]);
-}
-
-// ─────────────────────────────────────────────
-// 신규 가입 관리자 알림 (2026-10-17 사용자 요청)
-
-/** 이 로그인 번호가 이미 회원에 붙어 있나 (처음 로그인 판정) */
-export async function loginExists(q: Query, loginId: string): Promise<boolean> {
-  return (await memberOfLogin(q, loginId)) !== null;
-}
-
-/** 전체 회원 수 */
-export async function memberCount(q: Query): Promise<number> {
-  const rows = await q(`SELECT count(*)::int AS n FROM members`);
-  return Number(rows[0]?.n ?? 0);
-}
-
-/** 관리자 로그인 번호가 붙은 회원들의 폰 알림 기기 */
-export async function adminPushSubscriptions(q: Query, adminLoginIds: readonly string[]): Promise<PushSubscriptionRow[]> {
-  if (adminLoginIds.length === 0) return [];
-  const rows = await q(
-    `SELECT DISTINCT s.endpoint, s.p256dh, s.auth FROM push_subscriptions s
-     JOIN member_logins l ON l.member_id = s.member_id WHERE l.login_id = ANY($1::text[])`,
-    [[...adminLoginIds]],
-  );
-  return rows.map((r) => ({ endpoint: String(r.endpoint), p256dh: String(r.p256dh), auth: String(r.auth) }));
-}

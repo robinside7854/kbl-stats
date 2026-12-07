@@ -77,45 +77,14 @@ assert.deepEqual(mergeSeen(["a"], ["a", "b"]), ["a", "b"]);
 
 console.log("notifications: 통과");
 
-// ── 폰 푸시 (lib/push) ──
+// ── 알림 종류 끄기 (2026-10-08 B-7) ──
 {
-  const { composePush, isQuietHour, parsePushSubscription, pickPushItems, PUSH_OPEN_URL } = await import("../lib/push");
-  // 조용한 시간 = 한국 자정~아침 8시 (UTC 15시~23시)
-  assert.equal(isQuietHour(new Date("2026-10-08T14:50:00Z")), false); // 23:50 KST — 늦은 수집은 보냄
-  assert.equal(isQuietHour(new Date("2026-10-08T15:00:00Z")), true); // 00:00
-  assert.equal(isQuietHour(new Date("2026-10-08T17:45:00Z")), true); // 02:45 하이라이트 알람
-  assert.equal(isQuietHour(new Date("2026-10-08T22:59:00Z")), true); // 07:59
-  assert.equal(isQuietHour(new Date("2026-10-08T23:10:00Z")), false); // 08:10 아침 보내기
-  // 마지막 경기일(10-09)과 전날만, 안 보낸 것만
-  const picked = pickPushItems(items, { favorites: ["A"], teams: ["55"], sent: new Set() });
-  assert.ok(picked.length > 0 && picked.every((i) => i.date >= "2026-10-08"));
-  const sentAll = new Set(picked.map((i) => i.id));
-  assert.equal(pickPushItems(items, { favorites: ["A"], teams: ["55"], sent: sentAll }).length, 0);
-  assert.equal(pickPushItems(items, { favorites: [], teams: [], sent: new Set() }).length, 0);
-  // 끈 종류는 빼고 (2026-10-08 B-7)
   const { notifGroupOf, parseNotifOff, withoutOffGroups } = await import("../lib/notifications");
   assert.deepEqual(parseNotifOff(["record", "x", "team", "team"]), ["team", "record"]);
   assert.deepEqual(parseNotifOff("team"), []);
   assert.equal(notifGroupOf("milestone"), "record");
   assert.equal(notifGroupOf("team_result"), "team");
-  const noTeam = pickPushItems(items, { favorites: ["A"], teams: ["55"], sent: new Set(), off: ["team"] });
-  assert.ok(noTeam.every((i) => i.kind !== "team_result"));
   assert.equal(withoutOffGroups(items, ["team", "player", "highlight", "record"]).length, 0);
-  // 하나로 묶기
-  const one = composePush(picked.slice(0, 1))!;
-  assert.equal(one.title, picked[0].title);
-  assert.equal(one.url, PUSH_OPEN_URL);
-  const many = composePush(picked)!;
-  assert.equal(many.title, picked[0].title);
-  if (picked.length > 2) assert.ok(many.body.includes(`외 ${picked.length - 2}개`));
-  assert.equal(composePush([]), null);
-  // 구독 검사
-  const ok = { endpoint: "https://fcm.googleapis.com/fcm/send/abc", keys: { p256dh: "B".repeat(87), auth: "x".repeat(22) } };
-  assert.ok(parsePushSubscription(ok));
-  assert.equal(parsePushSubscription({ ...ok, endpoint: "http://insecure" }), null);
-  assert.equal(parsePushSubscription({ ...ok, keys: { p256dh: "short", auth: "x".repeat(22) } }), null);
-  assert.equal(parsePushSubscription(null), null);
-  console.log("notifications: 폰 푸시 고르기·묶기·구독 검사 통과");
 }
 
 // 홈 "새로 나온 기록" (2026-10-11): 대기록만, 선수-경기로 묶기, 단계 높은 것 먼저

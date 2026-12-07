@@ -14,7 +14,6 @@ import {
 } from "./data";
 import { seasonRangeLabel, seasonShortLabel, teamStints } from "./career";
 import { FALLBACK_TEAM_COLOR } from "./teams";
-import { leagueTrendRow, type LeagueTrendRow } from "./trends";
 import { draftClassHonors, draftOrder, draftYears, hasDuplicatePicks, pickShort, type DraftHonorRow } from "./draft";
 import { hallReasons, honorChips, rankForeignSeasons, type HallReason, type HonorChip } from "./hall";
 import { isActiveCareer, seasonBestMinGames, type CareerTotal } from "./records";
@@ -48,38 +47,6 @@ function careerTotalOf(id: string): CareerTotal | null {
 
 const latestCode = () => listSeasonsWithPlayers()[0]?.seasonCode ?? 0;
 const per = (v: number, g: number) => (g > 0 ? Math.round((v / g) * 10) / 10 : 0);
-
-// ─────────────────────────────────────────────
-// 리그 변화 (lib/trends)
-// ─────────────────────────────────────────────
-
-/** 시즌 오름차순 리그 지표 (선수 있는 시즌만) */
-export function loadLeagueTrends(): LeagueTrendRow[] {
-  const out: LeagueTrendRow[] = [];
-  for (const s of [...listSeasonsWithPlayers()].reverse()) {
-    const season = loadSeasonData(s.seasonCode);
-    if (!season) continue;
-    const games = loadSeasonGames(s.seasonCode);
-    const row = leagueTrendRow({
-      seasonCode: season.seasonCode,
-      seasonLabel: season.seasonLabel,
-      endedGames: games.length > 0 ? games.filter((g) => g.ended).length : null,
-      ongoing: isSeasonOngoing(season.seasonCode),
-      players: season.players.map((p) => ({
-        points: p.points,
-        fga: p.fga,
-        tpm: p.tpm,
-        tpa: p.tpa,
-        fta: p.fta,
-        minutes: p.minutes,
-        foreign: p.isForeign,
-        heightCm: p.heightCm ?? findPlayerIndexEntry(p.playerNo)?.heightCm ?? null,
-      })),
-    });
-    if (row) out.push(row);
-  }
-  return out;
-}
 
 // ─────────────────────────────────────────────
 // 드래프트 (lib/draft)

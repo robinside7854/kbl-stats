@@ -6,7 +6,6 @@ import type { PlayerCareer } from "./types";
 import { listSeasonsWithPlayers, loadPrimeSeason, loadSeasonCards, loadSeasonData, teamNameInSeason } from "./data";
 import { careerTimeline, type TimelineSeason } from "./timeline";
 import { shotHabitRows, type ShotHabitRow } from "./shot-habit";
-import { buildTeamBest, type BestCandidate, type TeamBestSeasonRow } from "./team-best";
 import { seasonContext } from "./cardview";
 import { DEFAULT_QUALIFY, buildCardEntry, gradeScore, isQualified } from "./metrics";
 import { nationalityOf } from "./roster";
@@ -52,36 +51,3 @@ export function loadShotHabits(career: PlayerCareer): ShotHabitRow[] {
   );
 }
 
-let teamBestCache: Map<string, BestCandidate[]> | null = null;
-
-/** 팀 코드 → 올타임 베스트 5 후보 (전 시즌을 한 번 훑는다 — 점수는 카드와 같은 계산) */
-export function loadTeamBest(teamCode: string): BestCandidate[] {
-  if (!teamBestCache) {
-    const rows: TeamBestSeasonRow[] = [];
-    for (const s of listSeasonsWithPlayers()) {
-      const cards = loadSeasonCards(s.seasonCode);
-      if (!cards) continue;
-      const ctx = seasonContext(cards, "all");
-      for (const p of cards.players) {
-        const score = isQualified(p, DEFAULT_QUALIFY) ? gradeScore(buildCardEntry(p, ctx).overallPct) : null;
-        rows.push({
-          teamCode: p.teamCode,
-          id: p.id,
-          name: p.nameKo,
-          photoUrl: p.photoUrl,
-          position: p.position,
-          foreign: nationalityOf(p) === "foreign",
-          seasonCode: cards.seasonCode,
-          seasonLabel: cards.seasonLabel,
-          games: p.games,
-          points: p.points,
-          reb: p.reb,
-          ast: p.ast,
-          score,
-        });
-      }
-    }
-    teamBestCache = buildTeamBest(rows);
-  }
-  return teamBestCache.get(teamCode) ?? [];
-}

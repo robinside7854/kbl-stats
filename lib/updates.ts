@@ -31,6 +31,29 @@ export const UPDATE_KIND_LABELS: Record<UpdateKind, string> = { update: "업데�
 /** 글 목록 — **새 글은 맨 위에** 더한다(같은 날짜면 위가 더 새 글) */
 export const UPDATE_POSTS: UpdatePost[] = [
   {
+    slug: "2026-12-07-cleanup",
+    date: "2026-12-07",
+    kind: "update",
+    title: "잘 안 쓰이던 기능을 정리했어요",
+    summary: "안 쓰이던 기능 정리",
+    blocks: [
+      { kind: "p", text: "한 달 동안 거의 안 쓰인 기능을 뺐어요. 자주 보는 화면을 더 가볍게 만들려고요." },
+      {
+        kind: "list",
+        items: [
+          "선수 좋아요와 좋아요 순위",
+          "폰 푸시 알림 (사이트 안 알림함은 그대로 있어요)",
+          "팀 페이지 올타임 베스트 5",
+          "리더보드 CSV 받기",
+          "기록 메뉴의 리그 변화 탭",
+          "박스스코어를 닫을 때 뜨던 안내 카드",
+        ],
+      },
+      { kind: "p", text: "즐겨찾기, 응원팀, 알림함은 그대로예요." },
+      { kind: "list", items: [{ text: "알림함 보기", href: "/notifications" }] },
+    ],
+  },
+  {
     slug: "2026-11-09-game-playoff-stars",
     date: "2026-11-09",
     kind: "update",
@@ -189,7 +212,7 @@ export const UPDATE_POSTS: UpdatePost[] = [
     summary: "링크 복사·사진 저장",
     blocks: [
       { kind: "p", text: "54-0 결과 화면에 링크 복사 버튼을 공유 버튼 옆에 따로 뒀어요. 누르면 글이랑 결과 링크가 같이 복사돼요." },
-      { kind: "p", text: "이미지 저장을 누르면 이제 선수 사진이랑 팀 로고까지 같이 저장돼요. 선수 카드 저장, 팀 베스트 5 저장도 똑같아요." },
+      { kind: "p", text: "이미지 저장을 누르면 이제 선수 사진이랑 팀 로고까지 같이 저장돼요. 선수 카드 저장도 똑같아요." },
       { kind: "list", items: [{ text: "54-0 하러 가기", href: "/game" }] },
     ],
   },
@@ -216,18 +239,6 @@ export const UPDATE_POSTS: UpdatePost[] = [
       { kind: "p", text: "남은 2분 안, 6점 차 이내에서 넣은 점수는 클러치 기록으로 모았어요. 경기 카드랑 박스스코어엔 위닝샷 넣은 선수 이름 옆에 표시가 붙고, 선수 페이지엔 클러치 칸이 생겼어요." },
       { kind: "p", text: "공홈 문자중계로 세서 2006-07 시즌부터 있어요. 지난 시즌들 기록은 차례로 채우는 중이에요." },
       { kind: "list", items: [{ text: "역대 위닝샷 순위 보기", href: "/records/clutch" }, { text: "오늘 경기 보러 가기", href: "/" }] },
-    ],
-  },
-  {
-    slug: "2026-10-27-next-game-alert",
-    date: "2026-10-27",
-    kind: "update",
-    title: "다음 경기 결과, 폰으로 받아 보세요",
-    summary: "경기 결과 폰 알림 안내",
-    blocks: [
-      { kind: "p", text: "박스스코어를 다 보고 닫으면 아래에 작은 안내가 한 번 떠요. 폰 알림 켜기나 앱 설치 중 지금 할 수 있는 것 하나만 보여 줘요." },
-      { kind: "p", text: "기록은 경기 끝나고 1시간쯤 뒤에 올라와요. 알림을 켜 두면 응원팀이랑 즐겨찾기 선수 소식이 그때 폰으로 와요." },
-      { kind: "list", items: [{ text: "알림함에서 켜기", href: "/notifications" }, { text: "오늘 경기 보러 가기", href: "/" }] },
     ],
   },
   {
@@ -352,8 +363,8 @@ export const UPDATE_POSTS: UpdatePost[] = [
     slug: "2026-10-16-records-draft-foreign-trends",
     date: "2026-10-16",
     kind: "update",
-    title: "드래프트·외국 선수 전당·리그 변화",
-    summary: "드래프트·리그 변화 탭",
+    title: "드래프트·외국 선수 전당",
+    summary: "드래프트·외국 선수 전당 탭",
     blocks: [
       { kind: "p", text: "기록 메뉴에 탭이 세 개 늘었어요." },
       {
@@ -361,7 +372,6 @@ export const UPDATE_POSTS: UpdatePost[] = [
         items: [
           { text: "드래프트: 해마다 뽑힌 선수와 그 해 선수들이 받은 우승·상을 모아 봐요. 양동근이 뽑힌 2004년은 우승 12번, 정규리그 MVP 4번이에요", href: "/records/draft" },
           { text: "외국 선수 전당: MVP·베스트5·오래 뛴 외국 선수 30명, 맨 위는 통산 12,243점 라건아. 거쳐 간 팀은 로고로 보여 줘요", href: "/records/foreign" },
-          { text: "리그 변화: 30년 동안 경기당 팀 득점은 95.5점에서 78.1점으로, 3점 시도 비중은 29.5%에서 40.3%로", href: "/records/trends" },
         ],
       },
       { kind: "p", text: "선수 페이지의 드래프트 글자를 누르면 그해 드래프트로 가요." },
@@ -371,13 +381,12 @@ export const UPDATE_POSTS: UpdatePost[] = [
     slug: "2026-10-16-career-timeline",
     date: "2026-10-16",
     kind: "update",
-    title: "선수 타임라인이랑 우리 팀 베스트 5",
+    title: "선수 타임라인과 슛 습관의 변화",
     summary: "커리어 타임라인 생겼어요",
     blocks: [
       { kind: "p", text: "선수 페이지에 커리어 타임라인이 생겼어요. 데뷔·이적·우승·수상·커리어 하이·통산 이정표를 시즌별로 한 줄씩 봐요." },
       { kind: "p", text: "슛 습관이 어떻게 바뀌었는지도 나와요. 워니는 골밑·페인트 비중이 86%에서 52%로 줄었고, 이정현은 3점 비중이 40%에서 67%로 늘었어요." },
-      { kind: "p", text: "팀 페이지에서는 그 팀 올타임 베스트 5를 직접 짤 수 있어요. 고르면 코트 그림으로 보여 주고 이미지 저장이랑 링크 공유도 돼요." },
-      { kind: "list", items: [{ text: "양동근 타임라인 보기", href: "/player/210074" }, { text: "DB 베스트 5 짜기", href: "/team/16" }] },
+      { kind: "list", items: [{ text: "양동근 타임라인 보기", href: "/player/210074" }] },
     ],
   },
   {
@@ -570,7 +579,7 @@ export const UPDATE_POSTS: UpdatePost[] = [
           "선수 페이지를 내리면 맨 위에 이름이 작게 붙고, 카드·추이·슛 차트·기록·커리어 하이로 바로 가는 탭이 생겨요",
           "선수 페이지에 이번 시즌 경기별 득점·리바·어시 최저~최고 막대가 생겼어요. 파란 점이 평균, 빈 동그라미가 최근 경기예요",
           "박스스코어를 열면 맨 위에 이 경기 포인트가 두세 줄 나와요",
-          "알림함에서 받을 소식을 종류별로 끄고 켤 수 있어요. 폰 알림에도 똑같이 적용돼요",
+          "알림함에서 받을 소식을 종류별로 끄고 켤 수 있어요.",
           "선수 페이지 맨 위가 PC 에서 덜 비어 보이게 통산 기록을 옆에 붙였어요",
           { text: "기록 보러 가기", href: "/records" },
           { text: "알림함 가기", href: "/notifications" },
@@ -590,31 +599,10 @@ export const UPDATE_POSTS: UpdatePost[] = [
         kind: "list",
         items: [
           "홈·기록·팀 화면 위에 \"10월 7일 경기까지 반영\"처럼 언제 기록인지 적어 뒀어요",
-          "폰 알림은 밤 12시부터 아침 8시까지 쉬고, 그 사이 소식은 아침에 모아서 보내요",
           "기록 화면에서 필터 때문에 아무도 안 나오면 \"필터 초기화\" 버튼이 나와요",
           { text: "기록 보러 가기", href: "/records" },
         ],
       },
-    ],
-  },
-  {
-    slug: "2026-10-08-push",
-    date: "2026-10-08",
-    kind: "update",
-    title: "폰으로 알림을 받을 수 있어요",
-    summary: "폰 알림 켜기",
-    blocks: [
-      { kind: "p", text: "알림함 맨 위 \"켜기\"를 누르면 즐겨찾기 선수랑 응원팀 소식이 폰으로 와요. 사이트를 안 열어도 돼요." },
-      {
-        kind: "list",
-        items: [
-          "로그인한 상태에서 켤 수 있어요",
-          "아이폰은 사파리 공유 버튼에서 \"홈 화면에 추가\"로 설치한 앱에서 켜요",
-          "기록이 들어오고 몇 분 뒤 하루 한 번, 소식을 하나로 묶어서 보내요",
-          { text: "알림 켜러 가기", href: "/notifications" },
-        ],
-      },
-      { kind: "p", text: "업데이트 소식도 10개씩 쪽으로 나눴어요." },
     ],
   },
   {
@@ -635,7 +623,7 @@ export const UPDATE_POSTS: UpdatePost[] = [
           { text: "선수 즐겨찾기하러 가기", href: "/players" },
         ],
       },
-      { kind: "p", text: "기록은 경기 끝나고 한두 시간 뒤에 들어와요. 응원팀 소식은 로그인하고 응원팀을 골라야 와요. 폰 알림은 다음에 붙일게요." },
+      { kind: "p", text: "기록은 경기 끝나고 한두 시간 뒤에 들어와요. 응원팀 소식은 로그인하고 응원팀을 골라야 와요." },
     ],
   },
   {
@@ -783,7 +771,7 @@ export const UPDATE_POSTS: UpdatePost[] = [
         kind: "list",
         items: [
           { text: "54-0 주간 순위 보기", href: "/game/ranking" },
-          { text: "팀 팬 수 순위 보기", href: "/likes" },
+          { text: "팀 화면에서 팬 수 보기", href: "/teams" },
           { text: "내 응원팀 고르러 가기", href: "/teams" },
         ],
       },
@@ -850,7 +838,7 @@ export const UPDATE_POSTS: UpdatePost[] = [
         kind: "list",
         items: [
           { text: "일정이랑 박스스코어, 경기 하이라이트 영상", href: "/" },
-          "리더보드: 부문별 1~3위, 전체 순위, CSV 받기",
+          "리더보드: 부문별 1~3위, 전체 순위",
           "팀 순위, 시즌이 얼마나 지났는지 진행률",
           "끝난 시즌은 MVP·베스트5 같은 어워즈까지",
         ],
@@ -877,7 +865,7 @@ export const UPDATE_POSTS: UpdatePost[] = [
       {
         kind: "list",
         items: [
-          "구글·네이버 로그인하면 닉네임, 응원팀, 즐겨찾기, 좋아요, 54-0 기록이 저장돼요",
+          "구글·네이버 로그인하면 닉네임, 응원팀, 즐겨찾기, 54-0 기록이 저장돼요",
           { text: "자세한 건 로그인 가이드에서", href: "/updates/2026-10-05-login-guide" },
         ],
       },
@@ -905,7 +893,6 @@ export const UPDATE_POSTS: UpdatePost[] = [
         items: [
           "닉네임이랑 응원팀 배지",
           "즐겨찾기한 선수 (폰이든 PC든 같이 보여요)",
-          "선수·팀 좋아요",
           "54-0 결과 기록",
         ],
       },

@@ -7,7 +7,6 @@ import {
   formatStat,
   isRankEligible,
   leaderFilterChips,
-  leadersCsv,
   madeAttempts,
   parseLeadersQuery,
   rankMap,
@@ -75,13 +74,7 @@ assert.ok(isRankEligible(now[0], "rimPct", t));
 assert.ok(!isRankEligible(now[1], "rimPct", t));
 assert.deepEqual([...rankMap(now, "rimPct", "perGame", t).entries()], [["n1", 1]]);
 
-// ── CSV: BOM·머리글·성공/시도 열, 쉼표는 따옴표로 ──
-const csv = leadersCsv([now[0], mk({ id: "쉼,표" })], ["points", "fgPct"], "perGame", new Map([["n1", 1]]), () => "SK");
-assert.ok(csv.startsWith("﻿순위,선수,팀,포지션,경기당 득점,야투율,야투% 성공/시도"));
-assert.ok(csv.includes("\r\n1,n1,SK,,10.0,45.0,72/160"));
-assert.ok(csv.includes(',"쉼,표",SK,'));
 assert.equal(formatStat(1234, "points", "total"), "1,234");
-assert.ok(!leadersCsv([mk({ id: "x", points: 1234 })], ["points"], "total", new Map(), () => "").includes('"1,234"')); // 숫자 쉼표 제거
 
 // ── 시즌 리그 1위 표시: 기본 표본 기준, 성공률은 시도 기준, 단위별로 다르다 ──
 const season = [

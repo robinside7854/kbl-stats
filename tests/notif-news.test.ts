@@ -13,7 +13,6 @@ import {
   teamStreakItems,
 } from "../lib/notif-news";
 import { buildNotifItems, doubleOf, kstDate, visibleNotifs, type NotifContext } from "../lib/notifications";
-import { pickPushItems } from "../lib/push";
 import { awardSeenKey, updateAwardSeen } from "../scripts/award-seen";
 import type { GameBoxRow, SeasonGame } from "../lib/types";
 
@@ -93,10 +92,6 @@ assert.equal(kstDate(new Date("2026-10-11T16:00:00Z")), "2026-10-12");
 // 하루 전에는 안 보이고, 그날 보인다
 assert.equal(visibleNotifs(preview, new Date("2026-10-11T03:00:00Z")).length, 0);
 assert.equal(visibleNotifs(preview, new Date("2026-10-12T00:00:00Z")).length, 1);
-// 폰 알림: 아침 8시엔 보내고, 경기가 시작한 뒤(오후 3시)엔 안 보낸다
-const target = { favorites: [], teams: ["60"], sent: new Set<string>() };
-assert.equal(pickPushItems(preview, target, new Date("2026-10-11T23:10:00Z")).length, 1);
-assert.equal(pickPushItems(preview, target, new Date("2026-10-12T06:00:00Z")).length, 0);
 
 // ⑬ 생일: 오늘 앞뒤로 미리 넣고, 화면은 오늘까지만
 const bd = birthdayItems([{ id: "P", nameKo: "피선수", birthday: "1995-10-14", teamShort: "SK" }], "2026-10-12", 49);

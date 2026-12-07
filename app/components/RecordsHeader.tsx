@@ -11,7 +11,7 @@ import type { GlossaryKey } from "@/lib/glossary";
 import InfoLink from "./InfoLink";
 import { trackFilters } from "./track";
 
-export type RecordsTab = "leaders" | "race" | "career" | "game" | "season" | "clutch" | "awards" | "trends" | "draft" | "foreign" | "profile";
+export type RecordsTab = "leaders" | "race" | "career" | "game" | "season" | "clutch" | "awards" | "draft" | "foreign" | "profile";
 
 // short: 폰(640px 미만)에서 줄인 이름 (탭이 많아 폰에서는 줄이 옆으로 밀린다)
 const TABS: { key: RecordsTab; label: string; short?: string; href: (leadersSeason: number) => string }[] = [
@@ -25,11 +25,10 @@ const TABS: { key: RecordsTab; label: string; short?: string; href: (leadersSeas
   { key: "draft", label: "드래프트", href: () => "/records/draft" },
   { key: "foreign", label: "외국 선수 전당", short: "외국 선수", href: () => "/records/foreign" },
   { key: "profile", label: "프로필", href: () => "/records/profile" },
-  { key: "trends", label: "리그 변화", href: () => "/records/trends" },
 ];
 
 /** 제목 옆 ⓘ 가 풀이하는 용어 (없는 탭은 "역대 통산 순위") */
-const HEADER_TERM: Partial<Record<RecordsTab, GlossaryKey>> = { trends: "leagueTrends", draft: "draftClass", foreign: "foreignHall", clutch: "clutch", profile: "profileRanks" };
+const HEADER_TERM: Partial<Record<RecordsTab, GlossaryKey>> = { draft: "draftClass", foreign: "foreignHall", clutch: "clutch", profile: "profileRanks" };
 
 /**
  * scope: 제목 위 범위 한 줄(예: "25-26 KBL 정규시즌"). 없으면 안 그린다.

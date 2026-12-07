@@ -34,7 +34,6 @@ import {
   LEADER_STATS,
   LEADERS_PAGE_SIZE,
   leaderFilterChips,
-  leadersCsv,
   leadersQueryString,
   madeAttempts,
   parseLeadersQuery,
@@ -296,22 +295,6 @@ export default function LeadersView({ seasonCode, seasonLabel, players, teams, s
   );
   const note = attemptsNote(thresholds);
   const teamName = (code: string) => teamShortLabel(teamByCode.get(code)?.shortName ?? code);
-
-  /** 지금 순위표를 CSV 로 (lib/leaders leadersCsv — 엑셀에서 바로 열린다) */
-  function downloadCsv() {
-    trackEvent("csv_download", { season: seasonShortLabel(seasonLabel), category: sortKey, mode });
-    const csv = leadersCsv(rows, columns, mode, ranks, (p) => teamName(p.teamCode));
-    const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `kbl-${seasonLabel}-${LEADER_STATS[sortKey].label}-${mode}.csv`.replace(/\s+/g, "");
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    // 바로 지우면 일부 브라우저가 파일 이름을 잃는다 — 다운로드가 시작된 뒤에 정리
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  }
 
   function chooseCategory(key: LeaderStatKey) {
     update({ category: key });
@@ -608,14 +591,6 @@ export default function LeadersView({ seasonCode, seasonLabel, players, teams, s
           <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
             <h2 id="all-ranks" className="flex items-center gap-2 text-h2 font-bold">
               전체 순위
-              <button
-                type="button"
-                onClick={downloadCsv}
-                className="focus-ring inline-flex h-10 items-center rounded-control border border-line bg-surface px-3 text-sub font-semibold text-ink-2 transition-colors duration-200 hover:bg-surface-2 hover:text-ink"
-                title="지금 보이는 리더보드(필터·정렬·단위 그대로)를 CSV 파일로 받기"
-              >
-                CSV 내려받기
-              </button>
             </h2>
             {/* 모바일 정렬: 드롭다운 하나 (PC 는 열 제목을 누른다) */}
             <label className="flex items-center gap-2 text-sub font-medium text-ink-2 lg:hidden">

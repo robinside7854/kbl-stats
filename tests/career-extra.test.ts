@@ -1,12 +1,8 @@
-// 2026-10-16 "우리만의 기능" 규칙 검증: 커리어 타임라인(lib/timeline) · 슛 습관의 변화(lib/shot-habit) · 팀 올타임 베스트 5(lib/team-best)
+// 2026-10-16 "우리만의 기능" 규칙 검증: 커리어 타임라인(lib/timeline) · 슛 습관의 변화(lib/shot-habit)
 // 실행: npx tsx tests/career-extra.test.ts
 import assert from "node:assert/strict";
 import { careerTimeline, draftText, withRo, TIMELINE_MILESTONE_STEPS, type TimelineSeasonInput } from "../lib/timeline";
 import { shotHabitRows, shotHabitTakeaway, SHOT_HABIT_MIN_ATTEMPTS } from "../lib/shot-habit";
-import {
-  bestBlockReason, bestOpenSlots, bestTotals, buildTeamBest, decodeBestParam, emptyBestLineup, encodeBestParam, filterBestByPos, isBestFull,
-  placeBest, TEAM_BEST_MIN_GAMES, type BestCandidate, type TeamBestSeasonRow,
-} from "../lib/team-best";
 import type { HighRecord, HighsSet } from "../lib/types";
 import type { ShotZoneSummary } from "../lib/shots";
 
@@ -114,67 +110,4 @@ const zones = (rim: number, paint: number, mid: number, c3: number, a3: number):
   assert.equal(SHOT_HABIT_MIN_ATTEMPTS, 50);
 }
 
-// ── 팀 올타임 베스트 5 ──
-const srow = (p: Partial<TeamBestSeasonRow>): TeamBestSeasonRow => ({
-  teamCode: "10", id: "1", name: "가", photoUrl: null, position: "G", foreign: false, seasonCode: 1, seasonLabel: "1997",
-  games: 40, points: 400, reb: 100, ast: 200, score: 50, ...p,
-});
-{
-  const map = buildTeamBest([
-    srow({ id: "1", seasonCode: 1, score: 80 }),
-    srow({ id: "1", seasonCode: 3, seasonLabel: "1998-1999", score: 90, points: 800 }),
-    srow({ id: "1", seasonCode: 5, seasonLabel: "1999-2000", score: 90, points: 600 }), // 같은 점수면 최근
-    srow({ id: "2", games: 20, score: 99 }), // 30경기 미만 — 빠짐
-    srow({ id: "3", position: null, score: 99 }), // 포지션 없음 — 빠짐
-    srow({ id: "4", games: 35, score: null }), // 점수 있는 시즌 없음 — 빠짐
-    srow({ id: "5", teamCode: "16", games: 40, score: 70 }),
-    srow({ id: "1", teamCode: "16", games: 40, score: 95 }), // 다른 팀 기록은 따로
-  ]);
-  const t10 = map.get("10")!;
-  assert.deepEqual(t10.map((c) => c.id), ["1"]);
-  assert.equal(t10[0].seasonCode, 5);
-  assert.equal(t10[0].season, "99-00");
-  assert.equal(t10[0].games, 120);
-  assert.equal(t10[0].seasons, 3);
-  assert.equal(t10[0].span, "97-00");
-  assert.equal(t10[0].ppg, 15);
-  assert.deepEqual(map.get("16")!.map((c) => c.id), ["1", "5"]); // 점수 높은 순
-  assert.equal(TEAM_BEST_MIN_GAMES, 30);
-}
-const cand = (id: string, position: BestCandidate["position"], foreign = false, score = 80): BestCandidate => ({
-  id, name: `선수${id}`, photoUrl: null, position, foreign, seasonCode: 47, season: "25-26", score, ppg: 10, rpg: 5, apg: 3, games: 100, seasons: 2, span: "24-26",
-});
-{
-  const g1 = cand("g1", "G"), g2 = cand("g2", "GF"), f1 = cand("f1", "F", true), f2 = cand("f2", "FC", true), c1 = cand("c1", "C"), c2 = cand("c2", "C", true);
-  let l = emptyBestLineup();
-  assert.deepEqual(bestOpenSlots(l, g2), [0, 1, 2, 3]); // GF 는 가드·포워드 칸
-  l = placeBest(l, g1);
-  l = placeBest(l, g2); // 두 번째 가드 칸
-  assert.equal(l[1]?.id, "g2");
-  assert.equal(bestBlockReason(l, g1), "이미 뽑음");
-  l = placeBest(l, f1);
-  l = placeBest(l, f2); // FC → 포워드 칸이 먼저
-  assert.equal(l[3]?.id, "f2");
-  assert.equal(bestBlockReason(l, c2), "외국 선수 2명 다 참");
-  assert.equal(placeBest(l, c2), l); // 못 넣으면 그대로
-  assert.equal(encodeBestParam(l), ""); // 아직 4명
-  l = placeBest(l, c1);
-  assert.ok(isBestFull(l));
-  assert.equal(bestBlockReason(l, cand("x", "G")), "자리 다 참");
-  const param = encodeBestParam(l);
-  assert.equal(param, "g1:47,g2:47,f1:47,f2:47,c1:47");
-  const all = [g1, g2, f1, f2, c1, c2];
-  assert.deepEqual(decodeBestParam(all, param)?.map((p) => p?.id), ["g1", "g2", "f1", "f2", "c1"]);
-  assert.deepEqual(decodeBestParam(all, "g1:1,g2:1,f1:1,f2:1,c1:1")?.map((p) => p?.id), ["g1", "g2", "f1", "f2", "c1"]); // 시즌이 달라도 번호로
-  assert.equal(decodeBestParam(all, "g1:47,g2:47,f1:47,f2:47"), null); // 4명
-  assert.equal(decodeBestParam(all, "c1:47,g2:47,f1:47,f2:47,g1:47"), null); // 센터를 가드 칸에
-  assert.equal(decodeBestParam(all, "g1:47,g1:47,f1:47,f2:47,c1:47"), null); // 같은 선수 두 번
-  assert.equal(decodeBestParam(all, "g1:47,g2:47,f1:47,f2:47,c2:47"), null); // 외국 선수 3명
-  assert.equal(decodeBestParam(all, "g1:47,g2:47,f1:47,f2:47,zz:47"), null); // 없는 선수
-  assert.equal(decodeBestParam(all, null), null);
-  assert.deepEqual(filterBestByPos(all, "F").map((c) => c.id), ["g2", "f1", "f2"]);
-  assert.deepEqual(filterBestByPos(all, "C").map((c) => c.id), ["f2", "c1", "c2"]);
-  assert.deepEqual(bestTotals([g1, g2, f1, f2, c1]), { ppg: 50, rpg: 25, apg: 15, avgScore: 80 });
-}
-
-console.log("career-extra: 커리어 타임라인·슛 습관의 변화·팀 올타임 베스트 5 통과");
+console.log("career-extra: 커리어 타임라인·슛 습관의 변화 통과");
