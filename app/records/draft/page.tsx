@@ -1,4 +1,4 @@
-// 기록 메뉴 · 드래프트 (/records/draft?year=2015, 2026-10-16): 연도별 지명 선수와 KBL 통산 기록, 그 해 선수들의 우승·수상 합계(lib/draft).
+// 레전드 메뉴 · 드래프트 (/records/draft?year=2015, 2026-10-16): 연도별 지명 선수와 KBL 통산 기록, 그 해 선수들의 우승·수상 합계(lib/draft).
 // 재료는 선수 색인 draft(선수 마스터)·수상·우승 + 통산 합계 → lib/data-history loadDraftYear. 처음 연도만 HTML, 나머지는 /records/draft/{연도}.json.
 import type { Metadata } from "next";
 import { ogImagePath, shareMetadata } from "@/lib/share";
@@ -25,7 +25,7 @@ export default function RecordsDraftPage() {
     <>
       <SiteNav seasons={seasons} seasonCode={latest?.seasonCode ?? 0} view="records" wide />
       <main className="mx-auto max-w-page px-4 pt-5">
-        <RecordsHeader tab="draft" leadersSeason={latest?.seasonCode ?? 0} />
+        <RecordsHeader tab="draft" />
         {first ? (
           <DraftView years={years} initial={first} />
         ) : (

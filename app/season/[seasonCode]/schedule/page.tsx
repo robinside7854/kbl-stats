@@ -55,6 +55,7 @@ export default async function SchedulePage({ params }: { params: Params }) {
       <ScheduleView
         seasonCode={code}
         seasonShort={seasonShortLabel(season.seasonLabel)}
+        current={listSeasonsWithPlayers()[0]?.seasonCode === code}
         games={games}
         progress={seasonProgress(all)}
         teams={gameTeamInfos(code)}

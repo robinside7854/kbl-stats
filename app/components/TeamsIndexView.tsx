@@ -5,11 +5,11 @@
 // 2026-10-06: 지금 팀 탭에 "카드 / 표" 전환 — 표는 시즌을 골라 보는 팀 순위(따로 있던 /season/코드/teams 화면을 합침, 주소 ?view=table&season=).
 // 2026-10-14: 표 보기 순위 표 아래에 팀 간 상대 전적 표(HeadToHeadMatrix, 같은 시즌 고르기를 따름).
 // 2026-10-21: 카드 개편 — 팀 색 띠·순위 큰 숫자·득실·플레이오프 막대·득점 1위 사진.
+// 2026-12-07 사용자: 메뉴를 "이번 시즌 / 레전드"로 나눔 — 지금 팀은 /teams("이번 시즌" 순위 탭), 추억의 팀은 /records/teams("레전드" 탭). 같은 카드라 mode 로 나눠 그린다, 머리말은 header 로 받는다.
 // GA4: 카드 누르기 team_select {team_code, place:"teams"}, 탭 filter_change screen=teams filter=tab value=now|past · view card|table · season 코드
-import { useEffect, useMemo, useState } from "react";
+import { type ReactNode, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import type { TeamIndexEntry } from "@/lib/franchise";
-import ChipRow from "./ChipRow";
 import Segmented from "./Segmented";
 import StandingsTable, { type StandingsSeason } from "./StandingsTable";
 import HeadToHeadMatrix from "./HeadToHeadMatrix";
@@ -23,7 +23,6 @@ import { IconHeart, IconMegaphone, IconTrophy } from "./icons";
 import { trackEvent, trackFilters } from "./track";
 import { useLikeCounts } from "./useLikes";
 
-type Tab = "now" | "past";
 type View = "card" | "table";
 const VIEW_OPTIONS: { value: View; label: string }[] = [
   { value: "card", label: "카드" },
@@ -37,7 +36,10 @@ export interface TeamsOdds {
   remaining: number;
 }
 
-export default function TeamsIndexView({ teams, seasonCode, seasonShort, records, standings, asOf = null, odds = null, leaders = {} }: {
+export default function TeamsIndexView({ mode, header, teams, seasonCode, seasonShort, records, standings, asOf = null, odds = null, leaders = {} }: {
+  /** now = 지금 팀(순위 카드·표), past = 추억의 팀 */
+  mode: "now" | "past";
+  header: ReactNode;
   teams: TeamIndexEntry[];
   seasonCode: number;
   seasonShort: string;
@@ -53,14 +55,12 @@ export default function TeamsIndexView({ teams, seasonCode, seasonShort, records
   leaders?: Record<string, TeamScoringLeader>;
 }) {
   const counts = useLikeCounts();
-  const [tab, setTab] = useState<Tab>("now");
   const [view, setView] = useState<View>("card");
   // 표로 볼 시즌: 경기 결과가 있는 시즌만 (최신 시즌은 개막 전이어도 둔다)
   const tableSeasons = useMemo(() => standings.filter((s, i) => i === 0 || s.rows.length > 0), [standings]);
   const [tableSeason, setTableSeason] = useState(seasonCode);
   useEffect(() => {
     const qs = new URLSearchParams(window.location.search);
-    if (qs.get("tab") === "past") setTab("past");
     if (qs.get("view") === "table") setView("table");
     const sc = Number(qs.get("season"));
     if (tableSeasons.some((s) => s.seasonCode === sc)) setTableSeason(sc);
@@ -76,31 +76,25 @@ export default function TeamsIndexView({ teams, seasonCode, seasonShort, records
   );
   const memories = useMemo(() => teams.filter((t) => !t.active), [teams]);
 
-  // 주소: ?tab=past / ?view=table&season= (기본값은 뺀다)
-  function writeUrl(next: { tab: Tab; view: View; season: number }) {
+  // 주소: ?view=table&season= (기본값은 뺀다)
+  function writeUrl(next: { view: View; season: number }) {
     const qs = new URLSearchParams();
-    if (next.tab === "past") qs.set("tab", "past");
-    else if (next.view === "table") {
+    if (next.view === "table") {
       qs.set("view", "table");
       if (next.season !== seasonCode) qs.set("season", String(next.season));
     }
     const q = qs.toString();
     window.history.replaceState(null, "", `${window.location.pathname}${q ? `?${q}` : ""}`);
   }
-  function changeTab(v: Tab) {
-    setTab(v);
-    trackFilters("teams", { tab: v });
-    writeUrl({ tab: v, view, season: tableSeason });
-  }
   function changeView(v: View) {
     setView(v);
     trackFilters("teams", { view: v });
-    writeUrl({ tab, view: v, season: tableSeason });
+    writeUrl({ view: v, season: tableSeason });
   }
   function changeTableSeason(v: number) {
     setTableSeason(v);
     trackFilters("teams", { season: v });
-    writeUrl({ tab, view, season: v });
+    writeUrl({ view, season: v });
   }
   const shownStandings = tableSeasons.find((s) => s.seasonCode === tableSeason) ?? tableSeasons[0];
 
@@ -217,27 +211,11 @@ export default function TeamsIndexView({ teams, seasonCode, seasonShort, records
 
   return (
     <main className="mx-auto max-w-page px-4 pb-6 pt-5">
-      <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0">
-          <h1 className="text-h1 font-black">팀</h1>
-          <p className="mt-0.5 text-sub text-ink-3">팀을 누르면 역대 성적·로스터·레전드가 나와요.</p>
-        </div>
-      </div>
+      {header}
 
-      <ChipRow
-        label="팀 보기"
-        className="mt-4"
-        chips={[
-          { value: "now", label: `지금 팀 ${active.length}` },
-          { value: "past", label: `추억의 팀 ${memories.length}` },
-        ]}
-        value={tab}
-        onChange={changeTab}
-      />
-
-      {tab === "now" ? (
+      {mode === "now" ? (
         <>
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
             {view === "card" || !shownStandings ? (
               <p className="text-sub text-ink-2">
                 {seasonShort} 시즌 순위 · 승률 순{asOf && <span className="text-ink-3"> · {asOf}</span>}
@@ -279,7 +257,7 @@ export default function TeamsIndexView({ teams, seasonCode, seasonShort, records
         </>
       ) : (
         <>
-          <p className="mt-3 text-sub text-ink-2">구단이 팔리거나 사라져 지금은 없는 팀이에요. 기록은 그 시절 이름 그대로 남아 있어요.</p>
+          <p className="text-sub text-ink-2">구단이 팔리거나 사라져 지금은 없는 팀 {memories.length}개예요. 기록은 그 시절 이름 그대로 남아 있어요.</p>
           <ul className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">{memories.map(card)}</ul>
         </>
       )}

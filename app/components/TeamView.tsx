@@ -566,8 +566,8 @@ export default function TeamView({
         )}
 
         <p className="text-sub">
-          <Link href="/teams" className="focus-ring inline-flex h-10 items-center gap-1 rounded-control font-semibold text-ink underline underline-offset-2">
-            모든 팀 보기
+          <Link href={data.active ? "/teams" : "/records/teams"} className="focus-ring inline-flex h-10 items-center gap-1 rounded-control font-semibold text-ink underline underline-offset-2">
+            {data.active ? "팀 순위 보기" : "추억의 팀 모두 보기"}
           </Link>
         </p>
       </div>

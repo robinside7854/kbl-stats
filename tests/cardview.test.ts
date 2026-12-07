@@ -104,7 +104,7 @@ assert.deepEqual(all.coverage, coverage);
 assert.deepEqual(cardFootStats({ games: 20, minutes: 500, fouls: 40 }), { fouls: 2, minutes: 25 });
 assert.deepEqual(cardFootStats({ games: 0, minutes: 0, fouls: 0 }), { fouls: 0, minutes: 0 });
 
-// ── 선수 탭 그리드: 종합 등급 → PER, 표본 미달은 맨 뒤 ──
+// ── 선수 탭 그리드: 종합 등급 → 종합 점수 → PER, 표본 미달은 맨 뒤 ──
 const grid = sortGridEntries(buildGridEntries(cards));
 assert.equal(grid[grid.length - 1].player.id, "108"); // PER 30 이지만 표본 미달 → 맨 뒤, 등급 "-"
 assert.equal(grid[grid.length - 1].overall, "-");
@@ -112,7 +112,7 @@ const order = ["S", "A", "B", "C", "D", "F", "-"];
 for (let i = 1; i < grid.length; i++) {
   const [a, b] = [grid[i - 1], grid[i]];
   const d = order.indexOf(a.overall) - order.indexOf(b.overall);
-  assert.ok(d < 0 || (d === 0 && a.player.per >= b.player.per), `정렬 ${a.player.id} → ${b.player.id}`);
+  assert.ok(d < 0 || (d === 0 && ((a.score ?? -1) > (b.score ?? -1) || (a.score === b.score && a.player.per >= b.player.per))), `정렬 ${a.player.id} → ${b.player.id}`);
 }
 assert.equal(grid.find((e) => e.player.id === "101")!.ppg, 20);
 // 필터: 포지션·국적·팀
@@ -440,18 +440,21 @@ import { scoreBandOf, sortGridBy } from "../lib/cardview";
   const e0 = grid[0];
   const band = scoreBandOf(e0.score)!;
   assert.ok(filterGridEntries(grid, { ...base, scoreBand: band }).some((e) => e.player.id === e0.player.id));
-  // 점수순: 점수 내림차순, 표본 미달 맨 뒤
-  const byScore = sortGridBy(grid, "score");
+  // 등급순(2026-12-07 점수순과 합침): 점수 내림차순과 같은 줄 — 표본 미달 맨 뒤
+  const byScore = sortGridBy(grid, "grade");
   assert.equal(byScore[byScore.length - 1].player.id, "108");
   for (let i = 1; i < byScore.length; i++) if (byScore[i].qualified) assert.ok((byScore[i - 1].score ?? 0) >= byScore[i].score!);
+  // 옛 주소 ?sort=score·height 는 등급순
+  assert.equal(parsePlayersQuery("?sort=score", { seasons: [47], latest: 47 }).sort, "grade");
+  assert.equal(parsePlayersQuery("?sort=height", { seasons: [47], latest: 47 }).sort, "grade");
   // 득점순: 표본 충족 선수끼리 경기당 득점 내림차순
   const byPpg = sortGridBy(grid, "ppg").filter((e) => e.qualified);
   for (let i = 1; i < byPpg.length; i++) assert.ok(byPpg[i - 1].ppg >= byPpg[i].ppg);
   assert.equal(sortGridBy(grid, "grade").map((e) => e.player.id).join(), grid.map((e) => e.player.id).join());
   // 주소
-  const ps4 = { season: 47, ...base, badge: null, school: null, grade: "A" as const, scoreBand: "80" as const, sort: "score" as const, asc: false };
-  assert.equal(playersQueryString(ps4, 47), "?grade=a&score=80&sort=score");
-  assert.deepEqual(parsePlayersQuery("?grade=a&score=80&sort=score", { seasons: [47], latest: 47 }), ps4);
+  const ps4 = { season: 47, ...base, badge: null, school: null, grade: "A" as const, scoreBand: "80" as const, sort: "ppg" as const, asc: false };
+  assert.equal(playersQueryString(ps4, 47), "?grade=a&score=80&sort=ppg");
+  assert.deepEqual(parsePlayersQuery("?grade=a&score=80&sort=ppg", { seasons: [47], latest: 47 }), ps4);
   assert.deepEqual(gridFilterChips(ps4, String).map((c) => c.label), ["A등급", "80점대"]);
   assert.equal(clearGridFilter(ps4, "grade").grade, null);
   assert.equal(clearGridFilter(ps4, "scoreBand").scoreBand, null);
@@ -475,36 +478,32 @@ import { teamScoringLeaders } from "../lib/cardview";
   console.log("cardview: 팀 득점 1위·기록 세 칸 통과");
 }
 
-// ── 키순·나이순 (2026-10-30) ──
+// ── 나이순 (2026-10-30, 키순은 2026-12-07 삭제) ──
 {
   const withProfile = grid.map((e, i) => ({ ...e, player: { ...e.player, heightCm: i === 0 ? null : 180 + (i % 7) * 4, birthday: i === 1 ? null : `19${90 + (i % 9)}-0${1 + (i % 8)}-15` } }));
-  const byH = sortGridBy(withProfile, "height");
-  assert.equal(byH[byH.length - 1].player.id, withProfile[0].player.id, "키 없는 선수는 맨 뒤");
-  for (let i = 1; i < byH.length - 1; i++) assert.ok((byH[i - 1].player.heightCm ?? 0) >= (byH[i].player.heightCm ?? 0));
   const byA = sortGridBy(withProfile, "age");
   assert.equal(byA[byA.length - 1].player.id, withProfile[1].player.id, "생년월일 없는 선수는 맨 뒤");
   for (let i = 1; i < byA.length - 1; i++) assert.ok(byA[i - 1].player.birthday! <= byA[i].player.birthday!, "나이 많은 순");
-  assert.equal(parsePlayersQuery("?sort=height", { seasons: [47], latest: 47 }).sort, "height");
   assert.equal(parsePlayersQuery("?sort=age", { seasons: [47], latest: 47 }).sort, "age");
-  console.log("cardview: 키순·나이순 통과");
+  console.log("cardview: 나이순 통과");
 }
 
 // ── 나열 순서 반대 방향 (2026-10-30: 같은 버튼을 한 번 더) ──
 {
   const ids = (l: GridEntry[]) => l.map((e) => e.player.id);
-  for (const by of ["grade", "score", "ppg"] as const) {
+  for (const by of ["grade", "ppg"] as const) {
     const down = sortGridBy(grid, by);
     const up = sortGridBy(grid, by, true);
     // 표본 미달은 어느 방향이든 맨 뒤, 나머지는 값 순서가 뒤집힌다
     assert.equal(up[up.length - 1].player.id, "108", `${by} 반대도 표본 미달 맨 뒤`);
-    const val = (e: GridEntry) => (by === "ppg" ? e.ppg : by === "score" ? e.score! : GRADE_ORDER.indexOf(e.overall));
+    const val = (e: GridEntry) => (by === "ppg" ? e.ppg : GRADE_ORDER.indexOf(e.overall));
     const q = up.filter((e) => e.qualified);
     for (let i = 1; i < q.length; i++) assert.ok(by === "grade" ? val(q[i - 1]) >= val(q[i]) : val(q[i - 1]) <= val(q[i]), `${by} 오름차순`);
     assert.equal(down.length, up.length);
   }
   assert.equal(ids(sortGridBy(grid, "grade")).join(), ids(sortGridEntries(grid)).join(), "기본 방향 등급순은 그대로");
-  const st = { ...parsePlayersQuery("", { seasons: [47], latest: 47 }), sort: "height" as const, asc: true };
-  assert.equal(playersQueryString(st, 47), "?sort=height&dir=asc");
-  assert.deepEqual(parsePlayersQuery("?sort=height&dir=asc", { seasons: [47], latest: 47 }), st);
+  const st = { ...parsePlayersQuery("", { seasons: [47], latest: 47 }), sort: "age" as const, asc: true };
+  assert.equal(playersQueryString(st, 47), "?sort=age&dir=asc");
+  assert.deepEqual(parsePlayersQuery("?sort=age&dir=asc", { seasons: [47], latest: 47 }), st);
   console.log("cardview: 나열 순서 반대 방향 통과");
 }

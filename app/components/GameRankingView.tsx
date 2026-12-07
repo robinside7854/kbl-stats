@@ -53,15 +53,16 @@ function LineupCards({ picks, colors, wide }: { picks: Pick[]; colors: ThemeColo
             >
               <span className="relative flex h-[72px] items-end justify-center overflow-hidden sm:h-[104px]" style={{ background: color.primary }}>
                 <PlayerAvatar photoUrl={c.photoUrl} nameKo={c.nameKo} color={color} variant="portrait" size={wide ? 100 : 68} />
-                <span className="absolute left-1 top-1">
-                  <GradeChip score={c.score} color={color} colors={colors} />
-                </span>
               </span>
               <span className="block px-1 pb-1 pt-0.5 text-center">
                 <span className="block truncate text-caption font-bold text-ink">{c.nameKo}</span>
-                <span className="block truncate text-caption text-ink-3 tabular">
-                  {c.season}
-                  {wide && team?.name ? ` · ${team.name}` : ""}
+                {/* 등급은 사진 위가 아니라 시즌 줄 앞에 (2026-12-07 사용자: 사진 모서리 칩이 얼굴을 가림) */}
+                <span className="flex min-w-0 items-center justify-center gap-1 text-caption text-ink-3 tabular">
+                  <GradeChip score={c.score} color={color} colors={colors} />
+                  <span className="truncate">
+                    {c.season}
+                    {wide && team?.name ? ` · ${team.name}` : ""}
+                  </span>
                 </span>
               </span>
             </Link>

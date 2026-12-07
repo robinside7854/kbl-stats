@@ -23,7 +23,7 @@ export default function RecordsGamePage() {
     <>
       <SiteNav seasons={seasons} seasonCode={latest?.seasonCode ?? 0} view="records" wide />
       <main className="mx-auto max-w-page px-4 pt-5">
-        <RecordsHeader tab="game" leadersSeason={latest?.seasonCode ?? 0} asOf={dataAsOfLabel()} />
+        <RecordsHeader tab="game" asOf={dataAsOfLabel()} />
         {/* 처음 보이는 목록 하나만 — 나머지는 고를 때 /records/data/game/… (2026-10-12) */}
         <GameHighsView data={pickRecordList(loadGameHighLists(), gameHighListKey("regular", SEASON_HIGH_LEADER_KEYS[0]))} />
       </main>

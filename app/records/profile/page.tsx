@@ -1,4 +1,4 @@
-// 기록 메뉴 · 프로필 (/records/profile, 2026-10-30): 키·몸무게·체격·나이·뛴 시즌·거친 구단 순위와 키 대비 기록(단신 리바운드·장신 3점% 등).
+// 레전드 메뉴 · 프로필 (/records/profile, 2026-10-30): 키·몸무게·체격·나이·뛴 시즌·거친 구단 순위와 키 대비 기록(단신 리바운드·장신 3점% 등).
 // 기간 = 시즌(처음은 최신 시즌) 또는 역대 전체. 페이지에는 처음 목록 하나만, 나머지는 고를 때 /records/data/profile/… (규칙 lib/profile-ranks, 재료 lib/data loadProfileRankLists).
 import type { Metadata } from "next";
 import { ogImagePath, shareMetadata } from "@/lib/share";
@@ -25,7 +25,7 @@ export default function RecordsProfilePage() {
     <>
       <SiteNav seasons={seasons} seasonCode={latest?.seasonCode ?? 0} view="records" wide />
       <main className="mx-auto max-w-page px-4 pt-5">
-        <RecordsHeader tab="profile" leadersSeason={latest?.seasonCode ?? 0} />
+        <RecordsHeader tab="profile" />
         <ProfileRecordsView
           data={pickRecordList(loadProfileRankLists(), profileListKey(scope, PROFILE_RANK_DEFS[0].key))}
           seasons={seasons.map((s) => ({ seasonCode: s.seasonCode, seasonShort: seasonShortLabel(s.seasonLabel) }))}

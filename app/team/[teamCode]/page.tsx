@@ -38,7 +38,7 @@ export default async function TeamPage({ params }: { params: Params }) {
   const pred = data.active && strip ? loadSeasonPredictions(strip.seasonCode) : null;
   return (
     <>
-      <SiteNav seasons={seasons} seasonCode={seasons[0]?.seasonCode ?? 0} view="team" />
+      <SiteNav seasons={seasons} seasonCode={seasons[0]?.seasonCode ?? 0} view={data.active ? "team" : "records"} />
       <TeamView
         data={data}
         strip={strip}

@@ -5,7 +5,7 @@
 // - 다른 시즌을 고르면 우리 정적 파일 /cards/{코드}.json 을 받아 같은 계산으로 다시 그린다 (useSeasonCards —
 //   KBL 서버가 아니라 우리 public/ 파일이므로 원칙 1 위반 아님).
 // - 종합 등급·정렬·필터는 lib/cardview(buildGridEntries·sortGridEntries·filterGridEntries) — 여기서는 계산하지 않는다.
-// - 상태는 주소 ?season=&pos=&origin=&team=&badge=&school=&grade=&score=&sort=&dir=asc 에 남긴다. 나열 순서 버튼을 한 번 더 누르면 반대 순서(2026-10-30). 등급·점수대 칩과 등급순/점수순/득점순(2026-10-21). 칭호(badge)는 통산 칭호로 거르기(2026-10-01). 시즌은 상단 SiteNav 의 시즌 선택이 onSeasonChange 로 바꾼다.
+// - 상태는 주소 ?season=&pos=&origin=&team=&badge=&school=&grade=&score=&sort=&dir=asc 에 남긴다. 나열 순서 버튼을 한 번 더 누르면 반대 순서(2026-10-30). 등급·점수대 칩과 등급순/득점순/나이순(2026-10-21, 2026-12-07 점수순·키순 삭제). 칭호(badge)는 통산 칭호로 거르기(2026-10-01). 시즌은 상단 SiteNav 의 시즌 선택이 onSeasonChange 로 바꾼다.
 // - 카드에 칭호 배지 1개(통산 기준 우선순위 1번, 서버가 넘긴 topBadges — lib/badges).
 // - 카드를 누르면 그 선수 상세의 그 시즌 카드로 (/player/번호?season=코드).
 import { useEffect, useMemo, useState } from "react";
@@ -155,8 +155,7 @@ function GridCard({ e, team, seasonCode, colors, badge, sort }: { e: GridEntry; 
         <span className="mt-0.5 truncate text-caption text-ink-2">
           {teamShortLabel(team?.shortName ?? p.teamShort)}
           {nat ? ` · ${nat}` : ""}
-          {/* 키순·나이순이면 그 값 (2026-10-30) */}
-          {sort === "height" && p.heightCm ? ` · ${p.heightCm}cm` : ""}
+          {/* 나이순이면 그 값 (2026-10-30) */}
           {sort === "age" && p.birthday ? ` · ${p.birthday.slice(0, 4)}년생` : ""}
         </span>
         {badge && (
@@ -391,7 +390,7 @@ export default function PlayersView({ seasons, latest, initialFile, topBadges, b
             <h2 id="grid-title" className="text-h2 font-bold">
               {seasonShortLabel(seasonLabel)} 시즌 선수 {status !== "loading" && <span className="font-normal text-ink-3">{filtered.length}명</span>}
             </h2>
-            {/* 나열 순서가 다섯 개라(2026-10-30 키순·나이순) 폰에서는 제목 아래 한 줄 — 넘치면 이 줄만 옆으로 민다 */}
+            {/* 나열 순서 세 개(등급·득점·나이). 폰에서는 제목 아래 한 줄 — 넘치면 이 줄만 옆으로 민다 */}
             <div className="-mx-4 flex w-[calc(100%+2rem)] items-center gap-1 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:w-auto sm:px-0 [&_button]:shrink-0 [&_button]:whitespace-nowrap">
               <Segmented label="나열 순서" options={sortOptions} value={state.sort} onChange={pickSort} />
               <InfoLink term="percentileGrade" />

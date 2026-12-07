@@ -50,6 +50,7 @@ export default async function LeadersPage({ params }: { params: Params }) {
         teams={teams}
         seasonHighs={loadSeasonHighCards(season)}
         ongoing={ongoing}
+        current={listSeasonsWithPlayers()[0]?.seasonCode === season.seasonCode}
         asOf={asOfDate ? asOfLabel(asOfDate) : null}
         previous={loadLeaderPrevious(season.seasonCode)}
         race={loadScoringRaces(season.seasonCode)}

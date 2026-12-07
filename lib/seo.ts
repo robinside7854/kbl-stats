@@ -19,6 +19,7 @@ const FIXED_PAGES: [string, number][] = [
   ["/records/clutch", 0.6],
   ["/records/draft", 0.6],
   ["/records/foreign", 0.5],
+  ["/records/teams", 0.5],
   ["/records/profile", 0.5],
   ["/game", 0.8],
   ["/compare", 0.5],

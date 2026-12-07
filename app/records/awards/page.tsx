@@ -1,4 +1,4 @@
-// "기록" 메뉴 · 수상 탭 (/records/awards): 위 = 시즌을 골라 그 시즌 어워즈(2026-10-06 리더보드 맨 위에서 옮김, SeasonAwardsPicker),
+// "레전드" 메뉴 · 수상 탭 (/records/awards): 위 = 시즌을 골라 그 시즌 어워즈(2026-10-06 리더보드 맨 위에서 옮김, SeasonAwardsPicker),
 // 아래 = 우승·MVP·베스트5 등 받은 횟수 순위 (2026-10-03).
 // 재료는 선수 색인 awards(KBL 역대수상현황)·championships(챔프전 4승 팀) → lib/data loadAwardLists.
 import type { Metadata } from "next";
@@ -32,7 +32,7 @@ export default function RecordsAwardsPage() {
     <>
       <SiteNav seasons={seasons} seasonCode={latest?.seasonCode ?? 0} view="records" wide />
       <main className="mx-auto max-w-page px-4 pt-5">
-        <RecordsHeader tab="awards" leadersSeason={latest?.seasonCode ?? 0} asOf={dataAsOfLabel()} />
+        <RecordsHeader tab="awards" asOf={dataAsOfLabel()} />
         <SeasonAwardsPicker seasons={awardSeasons} />
         <h2 className="mb-3 mt-8 text-h2 font-bold">역대 수상 횟수</h2>
         <AwardRecordsView data={loadAwardLists()} categories={AWARD_RANK_DEFS.map((d) => ({ value: d.key, label: d.label }))} />

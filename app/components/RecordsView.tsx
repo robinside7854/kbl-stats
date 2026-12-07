@@ -85,7 +85,7 @@ export default function RecordsView({ totals, spanLabel, latestSeasonCode, asOf 
 
   return (
     <main className="mx-auto max-w-page px-4 pt-5">
-      <RecordsHeader tab="career" leadersSeason={latestSeasonCode} scope={`KBL 정규시즌 · ${spanLabel}`} asOf={asOf} />
+      <RecordsHeader tab="career" scope={`KBL 정규시즌 · ${spanLabel}`} asOf={asOf} />
 
       <ChipRow label="부문 선택" scroll chips={RECORD_STATS.map((d) => ({ value: d.key, label: d.label }))} value={cat} onChange={(v) => { trackFilters("records", { category: v }); setCat(v); }} />
       {/* 합계/경기당·국적·현역만은 필터 버튼 안 (2026-10-06 사용자: 누르는 단계 최대 2번) */}

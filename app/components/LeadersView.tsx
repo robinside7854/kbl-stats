@@ -2,7 +2,7 @@
 // 시즌 순위표 화면 (PLAN.md §2-1, §5-4): 부문 1~3위 "표지" 카드 + 전체 순위.
 // 전체 순위는 RowList — 모바일(<1024px)은 행 카드(누르면 전 항목 펼침, 정렬은 "정렬 기준" 드롭다운), PC는 표(열 제목 정렬).
 // 1차 컨트롤은 많이 보는 부문 칩 한 줄 + "다른 부문" 펼침(2026-10-06 — 묶음 단계 없앰, 표 머리글을 눌러도 부문이 바뀜), 나머지(경기당/합계·포지션·국적·팀·표본 기준)는 FilterSheet.
-// 머리말·탭은 "기록" 메뉴 공용 RecordsHeader(시즌별 탭). 시즌 어워즈는 수상 탭으로 옮김(2026-10-06).
+// 머리말·탭은 "이번 시즌" 메뉴 공용 SeasonHubHeader(기록 탭, 2026-12-07 — 전엔 "기록" 메뉴 RecordsHeader 시즌별 탭). 시즌 어워즈는 수상 탭으로 옮김(2026-10-06).
 // 정렬·필터·순위·표기는 전부 lib/leaders.ts 순수 함수 — 이 파일은 상태와 배치만 맡는다.
 // 포지션(전체/가드/포워드/센터)·국적(전체/국내/외국/아시아쿼터) 칩으로 집단을 좁히면 1~3위·순위도 그 집단 안 순위다
 // (lib/leaders filterLeaders → rankMap). 성공률 시도 기준은 집단과 관계없이 리그 전체 값.
@@ -80,7 +80,7 @@ import FilterSheet, { FilterGroup } from "./FilterSheet";
 import { IconArrowUp, IconChevronDown, IconChevronRight, IconChevronUp } from "./icons";
 import InfoLink from "./InfoLink";
 import PlayerAvatar from "./PlayerAvatar";
-import RecordsHeader from "./RecordsHeader";
+import SeasonHubHeader from "./SeasonHubHeader";
 import RowList, { type RowColumn } from "./RowList";
 import SeasonHighStrip from "./SeasonHighStrip";
 import ScoringRace from "./ScoringRace";
@@ -98,6 +98,8 @@ interface Props {
   seasonHighs?: SeasonHighCard[];
   /** 진행 중 시즌이면 기본 표본 기준이 "팀 경기 절반 이상" (lib/metrics qualifyPresetsFor, 2026-10-14) */
   ongoing?: boolean;
+  /** 선수가 있는 최신 시즌인지 — 머리말 제목 "이번 시즌" / "25-26 시즌" (2026-12-07) */
+  current?: boolean;
   /** 진행 중 시즌의 기준 한 줄 ("10월 7일 경기까지 반영") — 마감 시즌은 null */
   asOf?: string | null;
   /** 순위 변동 재료 — 그 전 경기일까지 합계 (lib/data loadLeaderPrevious, 진행 중 시즌만) */
@@ -220,7 +222,7 @@ function CoverItem({
   );
 }
 
-export default function LeadersView({ seasonCode, seasonLabel, players, teams, seasonHighs = [], ongoing = false, asOf = null, previous = null, race = null }: Props) {
+export default function LeadersView({ seasonCode, seasonLabel, players, teams, seasonHighs = [], ongoing = false, current = true, asOf = null, previous = null, race = null }: Props) {
   const presets = useMemo(() => qualifyPresetsFor(ongoing, players), [ongoing, players]);
   const [state, setState] = useState<LeadersState>(DEFAULT_LEADERS_STATE);
   // 표 정렬 (null 이면 선택한 부문의 "상위" 방향 — 턴오버는 적은 순)
@@ -413,7 +415,7 @@ export default function LeadersView({ seasonCode, seasonLabel, players, teams, s
 
   return (
     <main className="mx-auto max-w-page px-4 pt-5">
-      <RecordsHeader tab="leaders" leadersSeason={seasonCode} scope={`${seasonShortLabel(seasonLabel)} KBL 정규시즌`} asOf={asOf} />
+      <SeasonHubHeader tab="leaders" seasonCode={seasonCode} seasonShort={seasonShortLabel(seasonLabel)} current={current} scope={`${seasonShortLabel(seasonLabel)} KBL 정규시즌`} asOf={asOf} />
 
       {/* 1차 컨트롤: 많이 보는 부문 칩 한 줄 + "다른 부문" (슈팅·슛 구역·고급·허슬은 펼쳐서). 표 머리글을 눌러도 부문이 바뀐다 */}
       <div className="flex flex-wrap items-center gap-2">

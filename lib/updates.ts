@@ -31,6 +31,26 @@ export const UPDATE_KIND_LABELS: Record<UpdateKind, string> = { update: "업데�
 /** 글 목록 — **새 글은 맨 위에** 더한다(같은 날짜면 위가 더 새 글) */
 export const UPDATE_POSTS: UpdatePost[] = [
   {
+    slug: "2026-12-07-season-and-legends",
+    date: "2026-12-07",
+    kind: "update",
+    title: "메뉴를 이번 시즌과 레전드로 나눴어요",
+    summary: "이번 시즌·레전드 메뉴",
+    blocks: [
+      { kind: "p", text: "아래 메뉴가 홈, 이번 시즌, 선수, 레전드, 54-0 다섯 칸이 됐어요." },
+      {
+        kind: "list",
+        items: [
+          "이번 시즌: 일정, 팀 순위, 시즌 기록, 시상 레이스를 한곳에서 봐요",
+          "레전드: 통산 기록, 한 경기·한 시즌 최다, 수상, 외국 선수 전당, 추억의 팀, 드래프트",
+          "선수 탭 나열 순서는 등급순, 득점순, 나이순 세 가지예요. 같은 등급 안에서는 점수 높은 순이에요",
+          "54-0 주간 순위 카드에서 등급이 얼굴을 가리지 않게 이름 아래로 내렸어요",
+        ],
+      },
+      { kind: "list", items: [{ text: "팀 순위 보기", href: "/teams" }, { text: "추억의 팀 보기", href: "/records/teams" }] },
+    ],
+  },
+  {
     slug: "2026-12-07-simpler-menus",
     date: "2026-12-07",
     kind: "update",
@@ -45,7 +65,7 @@ export const UPDATE_POSTS: UpdatePost[] = [
           "선수 페이지 탭 순서를 시즌, 커리어, 명장면, 슛, 능력치로 바꿨어요",
           "공유 버튼은 선수 페이지 이름 아래로, 랜덤 카드는 선수 메뉴로 옮겼어요",
           "54-0 주간 순위는 54-0 화면 맨 아래에서 펼쳐 봐요",
-          "기록 메뉴에서 클러치, 외국 선수 전당, 프로필은 더 보기 안에 있어요",
+          "레전드 메뉴에서 클러치, 프로필은 더 보기 안에 있어요",
         ],
       },
       { kind: "list", items: [{ text: "내 소식 보기", href: "/notifications" }, { text: "자밀 워니 선수 페이지", href: "/player/291248" }] },

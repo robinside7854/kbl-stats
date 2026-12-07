@@ -238,52 +238,47 @@ export function buildGridEntries(cards: SeasonCards): GridEntry[] {
 }
 
 /**
- * 그리드 정렬: 종합 등급(S → F, 표본 미달 "-" 은 맨 뒤) → PER 높은 순 → 한글 이름순 → 선수 번호순.
- * 같은 등급 안에서는 PER(전 시즌에 있는 생산성 지수)로 줄 세운다.
+ * 그리드 정렬: 종합 등급(S → F, 표본 미달 "-" 은 맨 뒤) → 종합 점수 높은 순 → PER 높은 순 → 한글 이름순 → 선수 번호순.
+ * 2026-12-07 사용자: 등급순과 점수순을 하나로 — 같은 등급 안에서는 점수로 줄 세운다.
  */
 export function sortGridEntries(list: readonly GridEntry[]): GridEntry[] {
   const g = (e: GridEntry) => GRADE_ORDER.indexOf(e.overall);
   return [...list].sort(
     (a, b) =>
       g(a) - g(b) ||
+      (b.score ?? -1) - (a.score ?? -1) ||
       b.player.per - a.player.per ||
       a.player.nameKo.localeCompare(b.player.nameKo, "ko") ||
       a.player.id.localeCompare(b.player.id),
   );
 }
 
-/** 선수 탭 나열 순서 (2026-10-21): 등급순(기본 — 등급 → PER) · 점수순(종합 점수 1~99) · 득점순(경기당 득점)
- *  + 2026-10-30 키순(큰 순) · 나이순(많은 순, 생년월일) */
-export type GridSort = "grade" | "score" | "ppg" | "height" | "age";
+/** 선수 탭 나열 순서 (2026-10-21): 등급순(기본 — 등급 → 종합 점수 → PER) · 득점순(경기당 득점) · 나이순(많은 순, 생년월일 — 2026-10-30)
+ *  2026-12-07 사용자: 점수순은 등급순에 합치고 키순은 삭제 — 옛 주소 ?sort=score·height 는 등급순으로 읽는다 */
+export type GridSort = "grade" | "ppg" | "age";
 export const GRID_SORTS: readonly { value: GridSort; label: string }[] = [
   { value: "grade", label: "등급순" },
-  { value: "score", label: "점수순" },
   { value: "ppg", label: "득점순" },
-  { value: "height", label: "키순" },
   { value: "age", label: "나이순" },
 ];
 
 /**
- * 나열 순서대로 다시 줄 세운다. 값이 없는 선수(등급·점수·득점순은 표본 미달, 키순·나이순은 키·생년월일 없음)는 방향과 상관없이 늘 맨 뒤.
- * 기본(asc false) = 등급 S 먼저(같으면 PER) · 점수 높은 순(같으면 PER) · 경기당 득점 많은 순(같으면 점수) · 키 큰 순 · 나이 많은 순(생년월일 이른 순, 키·나이는 같으면 점수).
+ * 나열 순서대로 다시 줄 세운다. 값이 없는 선수(등급·득점순은 표본 미달, 나이순은 생년월일 없음)는 방향과 상관없이 늘 맨 뒤.
+ * 기본(asc false) = 등급 S 먼저(같으면 점수 → PER) · 경기당 득점 많은 순(같으면 점수) · 나이 많은 순(생년월일 이른 순, 같으면 점수).
  * asc = 같은 버튼을 한 번 더 누른 반대 순서 (2026-10-30). 같으면 이름순·선수 번호순은 방향과 상관없이 그대로.
  */
 export function sortGridBy(list: readonly GridEntry[], by: GridSort, asc = false): GridEntry[] {
   const sc = (e: GridEntry) => e.score ?? -1;
   const g = (e: GridEntry) => GRADE_ORDER.indexOf(e.overall);
   const missing = (e: GridEntry) =>
-    by === "height" ? !e.player.heightCm : by === "age" ? !e.player.birthday : by === "grade" ? e.overall === "-" : !e.qualified;
+    by === "age" ? !e.player.birthday : by === "grade" ? e.overall === "-" : !e.qualified;
   // 기본 방향 기준 비교 (음수 = a 가 위)
   const main = (a: GridEntry, b: GridEntry): number => {
     switch (by) {
       case "grade":
-        return g(a) - g(b) || b.player.per - a.player.per;
-      case "score":
-        return sc(b) - sc(a) || b.player.per - a.player.per;
+        return g(a) - g(b) || sc(b) - sc(a) || b.player.per - a.player.per;
       case "ppg":
         return b.ppg - a.ppg || sc(b) - sc(a);
-      case "height":
-        return (b.player.heightCm ?? 0) - (a.player.heightCm ?? 0) || sc(b) - sc(a);
       case "age":
         return (a.player.birthday ?? "").localeCompare(b.player.birthday ?? "") || sc(b) - sc(a);
     }

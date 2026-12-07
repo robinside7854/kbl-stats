@@ -1,6 +1,6 @@
 "use client";
 // 모든 화면 상단 내비게이션: 사이트 이름 · 선수 검색 · (시즌 화면에서만) 시즌 선택 · 화면 메뉴.
-// 메뉴 = 홈 / 선수 / 팀 / 리더보드 / 일정 / 역대 기록 / 54-0 (팀 순위·모바일 하단 홈 가운데는 2026-10-03) (2026-09-30 재구성, 역대 기록은 2026-10-01, 54-0 게임은 2026-10-02, 플레이스타일은 2026-10-02 폐지).
+// 메뉴 = 홈 / 이번 시즌 / 선수 / 레전드 / 54-0 (2026-12-07). 예전: 홈 / 선수 / 팀 / 리더보드 / 일정 / 역대 기록 / 54-0 (팀 순위·모바일 하단 홈 가운데는 2026-10-03) (2026-09-30 재구성, 역대 기록은 2026-10-01, 54-0 게임은 2026-10-02, 플레이스타일은 2026-10-02 폐지).
 // "용어"는 메뉴에서 뺐다(피드백 5차, PLAN.md §13) — 설명은 각 화면 ⓘ 팝오버(HelpPopover)에서, /glossary 페이지는 "자세히" 링크로만.
 // 시즌 선택은 시즌이 있는 화면(순위표·팀 분포·선수 탭)에서만 보인다.
 // - 순위표·팀 분포: 시즌을 바꾸면 지금 화면 종류와 주소 쿼리(선택 상태)를 그대로 둔 채 시즌 주소로 이동.
@@ -16,27 +16,25 @@ import PlayerSearch from "./PlayerSearch";
 import AccountButton from "./AccountButton";
 import NotificationBell from "./NotificationBell";
 import UpdateBanner from "./UpdateBanner";
-import { IconBall, IconCalendar, IconHome, IconLeaders, IconPlayer, IconTeam } from "./icons";
+import { IconBall, IconCalendar, IconHome, IconPlayer, IconTrophy } from "./icons";
 import SiteLogo, { SITE_HEADER_NAME } from "./SiteLogo";
 import { trackEvent, trackFilters } from "./track";
 
-export type SiteView = "home" | "players" | "player" | "teams" | "team" | "leaders" | "schedule" | "compare" | "glossary" | "records" | "game" | "privacy" | "me" | "updates" | "notifications" | "favorites";
+export type SiteView = "home" | "players" | "player" | "teams" | "team" | "standings" | "race" | "leaders" | "schedule" | "compare" | "glossary" | "records" | "game" | "privacy" | "me" | "updates" | "notifications" | "favorites";
 
 type MenuItem = { views: SiteView[]; label: string; short?: string; icon: (p: { size: 24 }) => React.ReactNode; href: (seasonCode: number) => string };
 const HOME: MenuItem = { views: ["home"], label: "홈", icon: IconHome, href: () => "/" };
-/** 홈 다음 메뉴 (2026-10-03: 비교는 메뉴에서 빼고 선수 상세 "비교" 버튼으로. 2026-10-11 모바일 하단도 홈 맨 왼쪽).
- *  2026-10-06 사용자 결정: 리더보드 + 역대 기록 → "기록" 하나(탭 한 줄은 RecordsHeader), 팀 순위는 "팀" 화면 안 표로 보기 */
-const LEFT: MenuItem[] = [
+/** 2026-12-07 사용자: 메뉴 5칸 — 홈 · 이번 시즌 · 선수 · 레전드 · 54-0.
+ *  이번 시즌 = 일정·순위(/teams)·시즌 기록(리더보드)·시상 레이스(SeasonHubHeader), 레전드 = 통산·한 경기·한 시즌 최다·수상·외국 선수 전당·추억의 팀·드래프트(RecordsHeader).
+ *  팀 페이지(/team/코드)는 지금 팀이면 이번 시즌, 추억의 팀이면 레전드에 불이 들어온다(페이지가 view 를 고름).
+ *  (예전: 2026-10-03 비교는 메뉴에서 빼고 선수 상세 버튼으로, 2026-10-06 리더보드 + 역대 기록 → "기록", 2026-10-11 모바일 하단도 홈 맨 왼쪽) */
+const MENU: MenuItem[] = [
+  HOME,
+  { views: ["schedule", "standings", "leaders", "race", "teams", "team"], label: "이번 시즌", icon: IconCalendar, href: (c) => `/season/${c}/schedule` },
   { views: ["players", "player", "compare"], label: "선수", icon: IconPlayer, href: () => "/players" },
-  { views: ["teams", "team"], label: "팀", icon: IconTeam, href: () => "/teams" },
-  { views: ["leaders", "records"], label: "기록", icon: IconLeaders, href: (c) => `/season/${c}/leaders` },
-];
-const RIGHT: MenuItem[] = [
-  { views: ["schedule"], label: "일정", icon: IconCalendar, href: (c) => `/season/${c}/schedule` },
+  { views: ["records"], label: "레전드", icon: IconTrophy, href: () => "/records" },
   { views: ["game"], label: "54-0", icon: IconBall, href: () => "/game" },
 ];
-/** PC 상단 메뉴 순서 (홈 먼저) */
-const MENU: MenuItem[] = [HOME, ...LEFT, ...RIGHT];
 /** 모바일 하단 탭 순서 — PC 와 같은 순서, 홈 맨 왼쪽 (2026-10-11 사용자: 홈을 가운데 두면 3 | 홈 | 2 로 비대칭이라 6칸을 같은 모양으로) */
 const BOTTOM_MENU: MenuItem[] = MENU;
 
@@ -136,7 +134,7 @@ export default function SiteNav({ seasons, seasonCode, view, onSeasonChange, wid
       {/* 모바일 하단 탭 바 (앱처럼, 2026-10-01). 본문 아래 여백은 globals.css --bottom-nav-h */}
       <nav
         aria-label="화면 메뉴"
-        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-6 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)] md:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)] md:hidden"
       >
         {BOTTOM_MENU.map((m) => {
           const active = m.views.includes(view);
