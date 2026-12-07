@@ -11,6 +11,7 @@ const FIXED_PAGES: [string, number][] = [
   ["/", 1],
   ["/players", 0.9],
   ["/teams", 0.8],
+  ["/legends", 0.8],
   ["/records", 0.8],
   ["/records/game", 0.7],
   ["/records/season", 0.7],

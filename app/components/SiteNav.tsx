@@ -32,7 +32,7 @@ const MENU: MenuItem[] = [
   HOME,
   { views: ["schedule", "standings", "leaders", "race", "teams", "team"], label: "이번 시즌", icon: IconCalendar, href: (c) => `/season/${c}/schedule` },
   { views: ["players", "player", "compare"], label: "선수", icon: IconPlayer, href: () => "/players" },
-  { views: ["records"], label: "레전드", icon: IconTrophy, href: () => "/records" },
+  { views: ["records"], label: "레전드", icon: IconTrophy, href: () => "/legends" },
   { views: ["game"], label: "54-0", icon: IconBall, href: () => "/game" },
 ];
 /** 모바일 하단 탭 순서 — PC 와 같은 순서, 홈 맨 왼쪽 (2026-10-11 사용자: 홈을 가운데 두면 3 | 홈 | 2 로 비대칭이라 6칸을 같은 모양으로) */

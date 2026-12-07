@@ -31,6 +31,26 @@ export const UPDATE_KIND_LABELS: Record<UpdateKind, string> = { update: "업데�
 /** 글 목록 — **새 글은 맨 위에** 더한다(같은 날짜면 위가 더 새 글) */
 export const UPDATE_POSTS: UpdatePost[] = [
   {
+    slug: "2026-12-07-legends-home",
+    date: "2026-12-07",
+    kind: "update",
+    title: "레전드 첫 화면에서 대표 기록을 한눈에 봐요",
+    summary: "레전드 한눈에 보기",
+    blocks: [
+      { kind: "p", text: "레전드 메뉴를 누르면 이제 \"한눈에\" 화면이 먼저 나와요." },
+      {
+        kind: "list",
+        items: [
+          "통산 득점·리바운드·어시스트·스틸·블록·3점 1~3위",
+          "한 경기 최다 기록과 우승·MVP를 가장 많이 한 선수",
+          "외국 선수 명예의 전당과 추억의 팀",
+        ],
+      },
+      { kind: "p", text: "칸을 누르면 그 탭의 전체 순위로 넘어가요." },
+      { kind: "list", items: [{ text: "레전드 한눈에 보기", href: "/legends" }] },
+    ],
+  },
+  {
     slug: "2026-12-07-home-this-season",
     date: "2026-12-07",
     kind: "update",
