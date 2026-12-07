@@ -365,6 +365,7 @@ kbl-stats/
   | update_post_delete | post_slug | 관리자가 업데이트 글 영구 삭제 (되돌리기는 2026-10-08 없앰) |
   | highlight_open | game_key(gmkey), season_code, place(home/schedule) | 경기 카드 "하이라이트" (유튜브 영상 팝업) |
   | boxscore_open | game_key(gmkey), season_code, place(home/schedule) | 홈 "오늘의 경기"·일정 화면 선수 기록 펼치기 (정렬·보기 전환은 filter_change screen=boxscore sort·view, 일정 달은 screen=schedule month) |
+  | players_shortcut | place(hot·favorite·recent), player_no | 선수 메뉴 검색창 아래 바로 가기 누르기 (2026-12-07) |
   | legends_click | place(career·game·awards·foreign·teams), player_no(선수를 누르면) | 레전드 첫 화면 /legends 의 묶음 링크·선수 누르기 (2026-12-07) |
   | next_player_click | player_no, place(teammates/similar) | 선수 페이지 맨 아래 "다음에 볼 선수" 누르기 (2026-12-07) |
   | compare_open | player_no | 선수 상세 "비교" 버튼 (고른 선수는 search_select mode=compare) |
@@ -428,6 +429,7 @@ kbl-stats/
 - 요청 간격 없이 반복 호출
 
 ## 세션 로그
+- 2026-12-07 (선수 메뉴 첫 화면): 사용자 "선수 메뉴 첫 화면도 정리". 큰 검색창 아래 `PlayerShortcuts`(최근 경기 활약 = /search-hot.json, 즐겨찾기, 최근 본 선수 — 줄마다 최대 8명, 없는 줄은 숨김, 이름·사진은 검색 색인) → 팀 로고 줄(필터 시트 안에 있던 팀 고르기를 밖으로, 시트에서는 뺌) → 필터 → 그리드. 그리드 아래 종합 등급 설명 글은 삭제(나열 순서 옆 ⓘ). `PlayerSearch loadHot` export. GA4 새 이벤트 `players_shortcut`(place hot·favorite·recent, player_no — 이미 등록된 매개변수). 업데이트 소식 글. main 배포.
 - 2026-12-07 (레전드 첫 화면): 사용자 "레전드 메뉴 첫 화면도 정리". 새 쪽 **/legends "한눈에"**(`app/legends/page.tsx` 빌드 때 계산 → `LegendsView`): 통산 1~3위 6부문(합계, rankCareerTotals) → 한 경기 최다 6부문 1위(정규시즌, loadGameHighLists, 동률이면 2명까지) → 우승·MVP·챔프전 MVP 1~3위(loadAwardLists) → 외국 선수 명예의 전당 앞 6명 → 추억의 팀(카드 → 팀 페이지). 카드 줄은 폰 옆으로 밀기·PC 3칸. 메뉴 "레전드" → /legends, `RecordsHeader` 첫 탭 "한눈에". 통산은 /records 그대로. GA4 새 이벤트 `legends_click`(place career·game·awards·foreign·teams, player_no — 이미 등록된 매개변수), team_select place=legends. 업데이트 소식 글. main 배포.
 - 2026-12-07 (홈 이번 시즌 중심): 사용자 "홈 화면도 이번 시즌 중심으로". 홈 순서 = 경기(GameDayBoard) → **팀 순위** `HomeStandings`(새로: 10팀 순위·승-패·승차·연승/연패·플레이오프 확률 — 폰은 확률이 있으면 승차 대신 확률, 6위 아래 점선, 팀 이름 → 팀 페이지 team_select place=home_standings, "전체 순위" → /teams) → 새로 나온 기록 → 부문별 1~5위("전체 기록" 링크 → 시즌 리더보드) → 시상 레이스 → 오늘 생일. 부문 1위 큰 띠 `HomeHero` 삭제(1~5위와 겹침, lib/home nextHeroIndex·heroStatLine·HOME_HERO_STORAGE_KEY·테스트도). 재료 app/page.tsx computeStandings + loadSeasonPredictions(진행 중 시즌만). GA4 새 값 place=home_standings(새 매개변수 없음). 업데이트 소식 글. main 배포.
 - 2026-12-07 (메뉴 이번 시즌·레전드): 사용자 5가지. ① 향수 콘텐츠 = **레전드** 메뉴(`RecordsHeader`: 통산·한 경기 최다·한 시즌 최다·수상·외국 선수 전당·**추억의 팀 /records/teams**(새 쪽, `TeamsIndexView mode="past"`, 옛 /teams?tab=past redirect)·드래프트 + 더 보기 클러치·프로필) ② **이번 시즌** 메뉴(`SeasonHubHeader`: 일정 /season/코드/schedule · 순위 /teams(지금 팀만, mode now) · 기록 /season/코드/leaders · 시상 레이스 /records/race, 지난 시즌 화면이면 제목 "25-26 시즌") → 메뉴 5칸 홈·이번 시즌·선수·레전드·54-0(하단 grid-cols-5, "팀"·"기록"·"일정" 메뉴 없어짐, 팀 페이지는 지금 팀 = 이번 시즌·추억의 팀 = 레전드 불) ③ 54-0 주간 순위 카드 등급 칩을 사진 위 → 시즌 줄 앞으로 ④ 선수 탭 등급순·점수순 합침(등급 → 점수 → PER, `sortGridEntries` 도) ⑤ 키순 삭제(옛 ?sort=score·height 는 등급순). GA4 새 값 filter_change screen=season_hub filter=tab, records tab=teams(새 매개변수 없음). 같은 날 이어서 **랜덤 카드 삭제**(RandomCardButton·lib/search pickRandomCard·IconDice, GA random_card 없어짐). 업데이트 소식 글. main 배포.

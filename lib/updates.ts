@@ -31,6 +31,24 @@ export const UPDATE_KIND_LABELS: Record<UpdateKind, string> = { update: "업데�
 /** 글 목록 — **새 글은 맨 위에** 더한다(같은 날짜면 위가 더 새 글) */
 export const UPDATE_POSTS: UpdatePost[] = [
   {
+    slug: "2026-12-07-players-home",
+    date: "2026-12-07",
+    kind: "update",
+    title: "선수 메뉴에서 바로 누를 선수가 보여요",
+    summary: "선수 메뉴 바로 가기",
+    blocks: [
+      { kind: "p", text: "선수 메뉴 검색창 아래에 바로 가기를 넣었어요." },
+      {
+        kind: "list",
+        items: [
+          "최근 경기에서 잘한 선수, 즐겨찾기한 선수, 최근 본 선수가 줄로 나와요",
+          "팀 로고 줄을 필터 밖으로 꺼냈어요. 누르면 그 팀 선수만 봐요",
+        ],
+      },
+      { kind: "list", items: [{ text: "선수 메뉴 보기", href: "/players" }] },
+    ],
+  },
+  {
     slug: "2026-12-07-legends-home",
     date: "2026-12-07",
     kind: "update",

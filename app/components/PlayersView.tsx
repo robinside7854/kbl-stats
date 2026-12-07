@@ -1,5 +1,5 @@
 "use client";
-// 선수 탭 (/players): 큰 검색창 → 필터 버튼(등급·점수대·포지션·국적·팀·출신교·칭호, FilterSheet) → 그 시즌 선수 그리드(작은 카드, 20장씩 "더 보기").
+// 선수 탭 (/players): 큰 검색창 → 바로 가기(최근 경기 활약·즐겨찾기·최근 본 선수, PlayerShortcuts — 2026-12-07) → 팀 로고 줄(2026-12-07 필터 안에서 밖으로) → 필터 버튼(등급·점수대·포지션·국적·팀·출신교·칭호, FilterSheet) → 그 시즌 선수 그리드(작은 카드, 20장씩 "더 보기").
 // 시즌은 상단 SiteNav 시즌 선택만(본문 시즌 칩 없음), 상단 검색은 숨긴다 — 디자인 점검 A2~A5.
 // - 정적 HTML은 최신 시즌으로 그린다(서버가 넣어 준 시즌 카드 파일 initialFile).
 // - 다른 시즌을 고르면 우리 정적 파일 /cards/{코드}.json 을 받아 같은 계산으로 다시 그린다 (useSeasonCards —
@@ -54,6 +54,7 @@ import MoreChipRow from "./MoreChipRow";
 import FilterSheet, { FilterGroup } from "./FilterSheet";
 import { IconChevronDown, IconChevronUp } from "./icons";
 import InfoLink from "./InfoLink";
+import PlayerShortcuts from "./PlayerShortcuts";
 import PlayerAvatar from "./PlayerAvatar";
 import PlayerSearch from "./PlayerSearch";
 import Skeleton from "./Skeleton";
@@ -287,7 +288,32 @@ export default function PlayersView({ seasons, latest, initialFile, topBadges, b
 
         <PlayerSearch size="lg" label="선수 이름으로 찾기" placeholder="선수 이름 (한글·영문, 예: 워니)" className="w-full" />
 
-        <section aria-label="필터" className="mt-4">
+        <PlayerShortcuts />
+
+        {/* 팀으로 보기 (2026-12-07: 많이 쓰는 팀 고르기를 필터 시트 밖으로 — 다시 누르면 전체) */}
+        <section aria-label="팀으로 보기" className="mt-5">
+          <ChipRow
+            label="팀으로 보기"
+            scroll
+            chips={[
+              { value: "", label: "전체 팀" },
+              ...teams.map((t) => ({
+                value: t.teamCode,
+                label: (
+                  <>
+                    <TeamLogo logoUrl={t.logoUrl} shortName={t.shortName} color={t.color} size={20} />
+                    {teamShortLabel(t.shortName)}
+                  </>
+                ),
+                aria: t.shortName,
+              })),
+            ]}
+            value={teamCode ?? ""}
+            onChange={(v) => update({ teamCode: v || null })}
+          />
+        </section>
+
+        <section aria-label="필터" className="mt-3">
           <FilterSheet
             chips={chips}
             onReset={() => update({ position: "all", origin: "all", teamCode: null, badge: null, school: null, grade: null, scoreBand: null })}
@@ -330,26 +356,6 @@ export default function PlayersView({ seasons, latest, initialFile, topBadges, b
                 options={NATIONALITY_FILTERS.map((f) => ({ value: f, label: nationalityFilterLabel(f) }))}
                 value={state.origin}
                 onChange={(v) => update({ origin: v })}
-              />
-            </FilterGroup>
-            <FilterGroup label="팀">
-              <ChipRow
-                label="팀"
-                chips={[
-                  { value: "", label: "전체" },
-                  ...teams.map((t) => ({
-                    value: t.teamCode,
-                    label: (
-                      <>
-                        <TeamLogo logoUrl={t.logoUrl} shortName={t.shortName} color={t.color} size={20} />
-                        {teamShortLabel(t.shortName)}
-                      </>
-                    ),
-                    aria: t.shortName,
-                  })),
-                ]}
-                value={teamCode ?? ""}
-                onChange={(v) => update({ teamCode: v || null })}
               />
             </FilterGroup>
             {schoolOptions.length > 0 && (
@@ -445,10 +451,6 @@ export default function PlayersView({ seasons, latest, initialFile, topBadges, b
               <IconChevronDown size={16} />
             </button>
           )}
-          <p className="mt-3 text-sub leading-relaxed text-ink-3">
-            종합 등급은 그 시즌 {cards ? qualifyLabel(cards.defaults.rule) : "표본 기준"} 선수 중 같은 국적 집단(국내·아시아쿼터 / 외국) 안에서
-            레이더 6축(공격·수비·리바운드·슈팅·리딩·효율)을 포지션별 가중치로 종합한 위치입니다 <InfoLink term="radarAxes" />. 기준에 못 미친 선수는 맨 뒤에 둡니다.
-          </p>
         </section>
       </main>
     </>

@@ -32,7 +32,7 @@ interface Suggestion {
 
 // 마지막 경기일 활약 3명 — 우리 정적 파일(scripts/build-search-index.ts), 한 번만 받는다
 let hotPromise: Promise<HotFile> | null = null;
-function loadHot(): Promise<HotFile> {
+export function loadHot(): Promise<HotFile> {
   if (!hotPromise) {
     hotPromise = fetch("/search-hot.json")
       .then((r) => (r.ok ? (r.json() as Promise<HotFile>) : { date: null, players: [] }))
