@@ -3,8 +3,9 @@
 import type { Metadata } from "next";
 import { shareMetadata } from "@/lib/share";
 import { notFound } from "next/navigation";
-import { findPlayerIndexEntry, loadAwardRace, loadRecentFeats, listAllSeasons, listSeasonsWithPlayers, loadSeasonData, loadSeasonGames, gameTeamInfos, seasonQualify, toCardTeams, toLeaderPlayers } from "@/lib/data";
+import { findPlayerIndexEntry, loadAwardRace, loadSeasonPredictions, loadRecentFeats, listAllSeasons, listSeasonsWithPlayers, loadSeasonData, loadSeasonGames, gameTeamInfos, seasonQualify, toCardTeams, toLeaderPlayers } from "@/lib/data";
 import { latestGameDay, nextGameDay, seasonProgress, asOfLabel, computeStandings, notableStreak } from "@/lib/games";
+import type { HomeStandingRow } from "./components/HomeStandings";
 import { FALLBACK_TEAM_COLOR } from "@/lib/teams";
 import type { BirthdayPlayer } from "./components/BirthdayStrip";
 import { filterLeaders, topLeaders } from "@/lib/leaders";
@@ -49,12 +50,26 @@ export default function HomePage() {
   const seasonProgressNow = upcoming ? null : seasonProgress(games);
   // 새로 나온 기록(최근 7일 대기록)·다음 경기 팀 연승/연패 — 2026-10-11 (개막 전 직전 시즌을 보일 땐 안 보임)
   const feats = upcoming ? [] : loadRecentFeats(shown.seasonCode);
-  const streaks = upcoming
-    ? {}
-    : Object.fromEntries(computeStandings(games).flatMap((r) => {
-        const s = notableStreak(r);
-        return s ? [[r.teamCode, s]] : [];
-      }));
+  const standingRows = upcoming ? [] : computeStandings(games);
+  const streaks = Object.fromEntries(standingRows.flatMap((r) => {
+    const s = notableStreak(r);
+    return s ? [[r.teamCode, s]] : [];
+  }));
+  // 팀 순위 한눈 보기 (2026-12-07 — 홈을 이번 시즌 중심으로). 플레이오프 확률은 진행 중 시즌만 (lib/predict)
+  const odds = upcoming ? null : loadSeasonPredictions(shown.seasonCode);
+  const oddsBy = new Map((odds?.odds ?? []).map((o) => [o.teamCode, o]));
+  const standings: HomeStandingRow[] = standingRows.map((r) => {
+    const o = oddsBy.get(r.teamCode);
+    return {
+      teamCode: r.teamCode,
+      rank: r.rank,
+      wins: r.wins,
+      losses: r.losses,
+      gamesBehind: r.gamesBehind,
+      streak: notableStreak(r),
+      odds: o ? { top6: o.top6, sure: o.playoff } : null,
+    };
+  });
 
   return (
     <>
@@ -73,6 +88,7 @@ export default function HomePage() {
         gameTeams={gameTeams}
         feats={feats}
         streaks={streaks}
+        standings={standings}
         race={upcoming ? null : loadAwardRace()}
         qualifyText={qualifyLabel(rule)}
       />

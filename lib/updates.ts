@@ -31,6 +31,25 @@ export const UPDATE_KIND_LABELS: Record<UpdateKind, string> = { update: "업데�
 /** 글 목록 — **새 글은 맨 위에** 더한다(같은 날짜면 위가 더 새 글) */
 export const UPDATE_POSTS: UpdatePost[] = [
   {
+    slug: "2026-12-07-home-this-season",
+    date: "2026-12-07",
+    kind: "update",
+    title: "홈에서 팀 순위를 바로 봐요",
+    summary: "홈에 팀 순위",
+    blocks: [
+      { kind: "p", text: "홈을 이번 시즌 위주로 다시 짰어요. 경기 결과 바로 아래에 10팀 순위가 나와요." },
+      {
+        kind: "list",
+        items: [
+          "순위 옆에 승차, 연승·연패, 플레이오프 확률이 같이 나와요",
+          "순서는 경기, 팀 순위, 새로 나온 기록, 부문별 1~5위, 시상 레이스예요",
+          "부문 1위 큰 띠는 1~5위 카드와 겹쳐서 뺐어요",
+        ],
+      },
+      { kind: "list", items: [{ text: "홈 보기", href: "/" }, { text: "전체 순위 보기", href: "/teams" }] },
+    ],
+  },
+  {
     slug: "2026-12-07-season-and-legends",
     date: "2026-12-07",
     kind: "update",

@@ -1,20 +1,19 @@
 // 홈 "KBL 2026-2027 시즌" (옛 제목 "이번 시즌 한눈에") (PLAN.md §2-4, §3 ⑤, §5-4). 서버 컴포넌트 — 계산은 app/page.tsx 가 lib/ 함수로 끝내고 결과만 받는다.
-// 구성(모바일 우선): 개막 전 안내 → 오늘의 경기(GameDayBoard, 2026-10-03 — 응원팀 경기 먼저, 다음 경기 팀 연승·연패) → 새로 나온 기록(RecentFeats, 2026-10-11) → 부문 1위 표지(새로고침마다 부문이 바뀜 — HomeHero, 2026-10-17 큰 띠로 되돌림) → 오늘 생일 → 부문별 1~5위 카드 줄(2026-10-16 사용자: 5위까지·경기당 기록 옆에 뛴 경기 수).
+// 구성(모바일 우선, 2026-12-07 사용자 "홈도 이번 시즌 중심으로"): 개막 전 안내 → 오늘의 경기(GameDayBoard — 응원팀 경기 먼저, 다음 경기 팀 연승·연패)
+//   → 팀 순위(HomeStandings — 10팀·승차·PO 확률, 새로) → 새로 나온 기록(RecentFeats) → 부문별 1~5위(2026-10-16 5위까지·뛴 경기 수) → 시상 레이스 → 오늘 생일.
+//   부문 1위 큰 띠(HomeHero)는 1~5위 카드와 겹쳐서 뺐다. 섹션마다 "이번 시즌" 메뉴 탭(일정·순위·기록·시상 레이스)으로 가는 링크.
 // 바로가기·시즌별 목록은 2026-10-01 사용자 요청으로 뺐다(상단 메뉴·시즌 선택과 겹침).
 import Link from "next/link";
-import { FALLBACK_TEAM_COLOR } from "@/lib/teams";
-import type { CardTeam, LeaderPlayer, SeasonOption, TeamColor } from "@/lib/types";
+import type { CardTeam, LeaderPlayer, SeasonOption } from "@/lib/types";
 import { formatStat, LEADER_STATS, type LeaderEntry, type LeaderStatKey } from "@/lib/leaders";
 import { HOME_UNITS } from "@/lib/home";
 import { seasonShortLabel } from "@/lib/career";
-import { mixHex, teamShortLabel } from "@/lib/images";
-import { playerHref } from "@/lib/cardview";
-import { nationalityOf, NATIONALITY_LABELS, positionLabel } from "@/lib/roster";
+import { teamShortLabel } from "@/lib/images";
+import { positionLabel } from "@/lib/roster";
 import { IconArrowRight, IconChevronRight } from "./icons";
 import PlayerAvatar from "./PlayerAvatar";
-import TeamLogo from "./TeamLogo";
 import BirthdayStrip, { type BirthdayPlayer } from "./BirthdayStrip";
-import HomeHero, { type HeroItem } from "./HomeHero";
+import HomeStandings, { type HomeStandingRow } from "./HomeStandings";
 import GameDayBoard, { type GameTeamInfo } from "./GameDayBoard";
 import { seasonTitle, type GameDay, type SeasonProgress } from "@/lib/games";
 import SeasonProgressBar from "./SeasonProgressBar";
@@ -22,8 +21,6 @@ import RecentFeats from "./RecentFeats";
 import AwardRaceStrip from "./AwardRaceStrip";
 import type { AwardRace } from "@/lib/award-race";
 import type { RecentFeat } from "@/lib/notifications";
-
-const GRAY: TeamColor = FALLBACK_TEAM_COLOR;
 
 export interface HomeCategory {
   key: LeaderStatKey;
@@ -54,18 +51,17 @@ interface Props {
   streaks?: Record<string, { label: string; kind: "W" | "L" }>;
   /** 이번 시즌 시상 레이스 (lib/data loadAwardRace — 진행 중 시즌만, 아니면 null) */
   race?: AwardRace | null;
+  /** 이번 시즌 팀 순위 (진행 중 시즌만 — 개막 전이면 빈 배열) */
+  standings?: HomeStandingRow[];
 }
 
 /** 순위표 부문 링크 (득점은 기본 부문이라 쿼리 없음 — lib/leaders DEFAULT_CATEGORY) */
 const leadersHref = (code: number, key: LeaderStatKey) => `/season/${code}/leaders${key === "points" ? "" : `?cat=${key}`}`;
 
-export default function HomeView({ season, fetchedLabel, asOf = null, upcoming, categories, teams, qualifyText, birthdays, gameDay = null, nextGameDay = null, gameTeams = {}, progress = null, feats = [], streaks = {}, race = null }: Props) {
+export default function HomeView({ season, fetchedLabel, asOf = null, upcoming, categories, teams, qualifyText, birthdays, gameDay = null, nextGameDay = null, gameTeams = {}, progress = null, feats = [], streaks = {}, race = null, standings = [] }: Props) {
   const teamByCode = new Map(teams.map((t) => [t.teamCode, t]));
   const code = season.seasonCode;
   const short = seasonShortLabel(season.seasonLabel);
-  const heroItems: HeroItem[] = categories.flatMap((c) =>
-    c.entries[0] ? [{ key: c.key, entry: c.entries[0], team: teamByCode.get(c.entries[0].player.teamCode) }] : [],
-  );
 
   return (
     <main className="pb-2">
@@ -85,13 +81,9 @@ export default function HomeView({ season, fetchedLabel, asOf = null, upcoming, 
 
       {gameDay && <GameDayBoard day={gameDay} next={nextGameDay} seasonCode={code} teams={gameTeams} streaks={streaks} />}
 
+      <HomeStandings rows={standings} teams={gameTeams} seasonCode={code} />
+
       {gameDay && <RecentFeats feats={feats} latestDate={gameDay.date} />}
-
-      {race && !upcoming && <AwardRaceStrip race={race} />}
-
-      {heroItems.length > 0 && <HomeHero items={heroItems} seasonCode={code} />}
-
-      <BirthdayStrip players={birthdays} seasonCode={code} />
 
       {/* 부문별 1~5위 */}
       <section aria-labelledby="leaders-title" className="mx-auto mt-8 max-w-page px-4">
@@ -99,8 +91,11 @@ export default function HomeView({ season, fetchedLabel, asOf = null, upcoming, 
           <h2 id="leaders-title" className="whitespace-nowrap text-h2 font-bold">
             부문별 1~5위
           </h2>
-          <p className="text-sub text-ink-3">경기당 · {qualifyText}</p>
+          <Link href={`/season/${code}/leaders`} className="focus-ring link-shortcut shrink-0 px-1 text-sub">
+            전체 기록 <IconChevronRight size={16} />
+          </Link>
         </div>
+        <p className="text-sub text-ink-3">경기당 · {qualifyText}</p>
         <ul className="-mx-4 mt-3 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0">
           {categories.map((c) => (
             <li key={c.key} className="w-[15.5rem] shrink-0 snap-start md:w-auto">
@@ -113,6 +108,9 @@ export default function HomeView({ season, fetchedLabel, asOf = null, upcoming, 
         </p>
       </section>
 
+      {race && !upcoming && <AwardRaceStrip race={race} />}
+
+      <BirthdayStrip players={birthdays} seasonCode={code} />
     </main>
   );
 }
