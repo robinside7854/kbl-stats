@@ -85,7 +85,7 @@ export default function SiteNav({ seasons, seasonCode, view, onSeasonChange, wid
               ))}
             </span>
           </Link>
-          {/* 2026-12-07 정리: 다섯 개(랜덤·공유·즐겨찾기·알림·계정) → 둘(내 소식·계정). 랜덤 카드는 선수 탭, 공유는 선수 페이지, 즐겨찾기는 내 소식 안으로 */}
+          {/* 2026-12-07 정리: 다섯 개(랜덤·공유·즐겨찾기·알림·계정) → 둘(내 소식·계정). 랜덤 카드는 2026-12-07 삭제, 공유는 선수 페이지, 즐겨찾기는 내 소식 안으로 */}
           <div className="order-2 flex shrink-0 items-center gap-2 sm:order-4">
             <NotificationBell active={view === "notifications" || view === "favorites"} />
             <AccountButton active={view === "me"} />
