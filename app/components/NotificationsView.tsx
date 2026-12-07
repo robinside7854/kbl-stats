@@ -2,6 +2,7 @@
 // 알림함 화면 (2026-10-08): 날짜별 소식 목록, 새 소식은 파란 점. 화면을 열면 모두 읽은 것으로(파란 점은 이번에 본 동안 유지).
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import FavoritesView from "./FavoritesView";
 import { enabledLoginProviders } from "@/lib/account";
 import { gameDayLabel } from "@/lib/games";
 import { NOTIF_KIND_LABEL, NOTIF_WINDOW_DAYS, type NotifItem } from "@/lib/notifications";
@@ -34,7 +35,11 @@ export default function NotificationsView() {
 
   return (
     <>
-      <h1 className="text-h1 font-black">알림</h1>
+      <h1 className="text-h1 font-black">내 소식</h1>
+      <section aria-labelledby="favorites-title" className="mt-4">
+        <FavoritesView />
+      </section>
+      <h2 className="mt-7 text-h2 font-bold">알림</h2>
       <p className="mt-1 text-sub text-ink-3">
         즐겨찾기한 선수 {favorites.length}명 · 응원팀 {teams.length}팀의 최근 {NOTIF_WINDOW_DAYS}일 소식이에요. 기록은 경기가 끝나고 한두 시간 뒤에 들어와요.
       </p>

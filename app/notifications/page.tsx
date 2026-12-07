@@ -7,7 +7,7 @@ import SiteNav from "@/app/components/SiteNav";
 import SourceFooter from "@/app/components/SourceFooter";
 
 export const metadata: Metadata = {
-  title: "알림 · KBL - Stats Reference",
+  title: "내 소식 · KBL - Stats Reference",
   robots: { index: false, follow: false },
 };
 

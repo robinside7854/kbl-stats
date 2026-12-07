@@ -108,6 +108,8 @@ const nextConfig = {
       { source: "/vote", destination: "/", permanent: false },
       // 2026-12-07 정리: 좋아요 순위·리그 변화 탭 삭제 — 옛 링크는 가까운 화면으로
       { source: "/likes", destination: "/teams", permanent: false },
+      { source: "/game/ranking", destination: "/game#ranking", permanent: false },
+      { source: "/favorites", destination: "/notifications", permanent: false },
       { source: "/records/trends", destination: "/records", permanent: false },
     ];
   },

@@ -8,7 +8,8 @@ import { sharePageOf } from "@/lib/share";
 import { IconShare } from "./icons";
 import { trackEvent } from "./track";
 
-export default function ShareButton({ className = "" }: { className?: string }) {
+/** hero: 선수 머리말(팀 색 띠) 안 — 즐겨찾기·비교 버튼과 같은 모양 */
+export default function ShareButton({ className = "", hero = false }: { className?: string; hero?: boolean }) {
   const [copied, setCopied] = useState(false);
   useEffect(() => {
     if (!copied) return;
@@ -44,14 +45,19 @@ export default function ShareButton({ className = "" }: { className?: string }) 
         onClick={share}
         aria-label="이 화면 공유하기"
         title="공유"
-        className={`focus-ring inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-control border border-line bg-surface text-ink-2 transition-colors duration-200 hover:bg-surface-2 hover:text-ink ${className}`}
+        className={
+          hero
+            ? `focus-ring inline-flex h-10 shrink-0 cursor-pointer items-center gap-1.5 rounded-control bg-black/25 px-3 text-sub font-bold transition-colors duration-200 hover:bg-black/40 ${className}`
+            : `focus-ring inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-control border border-line bg-surface text-ink-2 transition-colors duration-200 hover:bg-surface-2 hover:text-ink ${className}`
+        }
       >
-        <IconShare size={20} />
+        <IconShare size={hero ? 16 : 20} />
+        {hero && <span className="sr-only sm:not-sr-only">공유</span>}
       </button>
       <span
         role="status"
         aria-live="polite"
-        className={`pointer-events-none absolute right-0 top-full z-50 mt-1 whitespace-nowrap rounded-control bg-ink px-2.5 py-1.5 text-caption font-semibold text-bg ${copied ? "" : "hidden"}`}
+        className={`pointer-events-none absolute left-0 top-full z-50 mt-1 whitespace-nowrap rounded-control bg-ink px-2.5 py-1.5 text-caption font-semibold text-bg ${copied ? "" : "hidden"}`}
       >
         {copied ? "링크를 복사했습니다" : ""}
       </span>

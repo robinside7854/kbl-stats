@@ -3,28 +3,29 @@
 // 시즌별(시즌 리더보드 /season/{코드}/leaders) · 통산(/records) · 한 경기 최다 · 한 시즌 최다 · 수상(/records/awards, 시즌 어워즈 + 수상 횟수).
 // 2026-10-16 탭 셋 추가: 리그 변화(/records/trends) · 드래프트(/records/draft) · 외국 선수 명예의 전당(/records/foreign). 2026-10-28 클러치(/records/clutch). 2026-10-30 프로필(/records/profile — 키·몸무게·나이 순위, 키 대비 기록).
 // 2026-11-05 시상 레이스(/records/race — 이번 시즌 MVP·MIP 후보, 시즌별 바로 옆).
-// 탭이 열 개라 폰에서는 이 줄만 옆으로 밀린다(페이지는 밀리지 않음) — 지금 탭이 처음부터 보이게 줄을 그 탭까지 옮겨 둔다.
+// 2026-12-07: 자주 쓰는 일곱 탭만 보이고 나머지 셋(클러치·외국 선수 전당·프로필)은 "더 보기". 탭이 많아 폰에서는 이 줄만 옆으로 밀린다(페이지는 밀리지 않음) — 지금 탭이 처음부터 보이게 줄을 그 탭까지 옮겨 둔다.
 // 탭은 각자 주소라 링크로 옮긴다. GA4: filter_change screen=records filter=tab.
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { GlossaryKey } from "@/lib/glossary";
 import InfoLink from "./InfoLink";
 import { trackFilters } from "./track";
 
 export type RecordsTab = "leaders" | "race" | "career" | "game" | "season" | "clutch" | "awards" | "draft" | "foreign" | "profile";
 
-// short: 폰(640px 미만)에서 줄인 이름 (탭이 많아 폰에서는 줄이 옆으로 밀린다)
-const TABS: { key: RecordsTab; label: string; short?: string; href: (leadersSeason: number) => string }[] = [
+// short: 폰(640px 미만)에서 줄인 이름
+// more: "더 보기" 안에 접어 두는 탭 (2026-12-07 GA4 4주 조회가 적은 탭 — 클러치 51·프로필 47·외국 선수 전당 25). 지금 보고 있는 탭이면 줄에 그대로 보인다
+const TABS: { key: RecordsTab; label: string; short?: string; more?: boolean; href: (leadersSeason: number) => string }[] = [
   { key: "leaders", label: "시즌별", href: (c) => `/season/${c}/leaders` },
-  { key: "race", label: "시상 레이스", href: () => "/records/race" },
   { key: "career", label: "통산", href: () => "/records" },
   { key: "game", label: "한 경기 최다", short: "한 경기", href: () => "/records/game" },
   { key: "season", label: "한 시즌 최다", short: "한 시즌", href: () => "/records/season" },
-  { key: "clutch", label: "클러치", href: () => "/records/clutch" },
-  { key: "awards", label: "수상", href: () => "/records/awards" },
   { key: "draft", label: "드래프트", href: () => "/records/draft" },
-  { key: "foreign", label: "외국 선수 전당", short: "외국 선수", href: () => "/records/foreign" },
-  { key: "profile", label: "프로필", href: () => "/records/profile" },
+  { key: "awards", label: "수상", href: () => "/records/awards" },
+  { key: "race", label: "시상 레이스", href: () => "/records/race" },
+  { key: "clutch", label: "클러치", more: true, href: () => "/records/clutch" },
+  { key: "foreign", label: "외국 선수 전당", short: "외국 선수", more: true, href: () => "/records/foreign" },
+  { key: "profile", label: "프로필", more: true, href: () => "/records/profile" },
 ];
 
 /** 제목 옆 ⓘ 가 풀이하는 용어 (없는 탭은 "역대 통산 순위") */
@@ -37,6 +38,9 @@ const HEADER_TERM: Partial<Record<RecordsTab, GlossaryKey>> = { draft: "draftCla
  */
 export default function RecordsHeader({ tab, scope, leadersSeason, asOf }: { tab: RecordsTab; scope?: string; leadersSeason: number; asOf?: string | null }) {
   const listRef = useRef<HTMLUListElement>(null);
+  const [more, setMore] = useState(false);
+  const hidden = TABS.filter((t) => t.more && t.key !== tab);
+  const shown = more ? TABS : TABS.filter((t) => !t.more || t.key === tab);
   useEffect(() => {
     // 지금 탭이 줄 밖(오른쪽)에 있으면 줄만 옆으로 옮긴다 (scrollIntoView 는 페이지 세로 위치까지 건드려서 쓰지 않는다)
     const ul = listRef.current;
@@ -59,7 +63,7 @@ export default function RecordsHeader({ tab, scope, leadersSeason, asOf }: { tab
       </h1>
       <nav aria-label="기록 종류" className="mt-3 border-b border-line">
         <ul ref={listRef} className="relative -mb-px flex overflow-x-auto [scrollbar-width:none]">
-          {TABS.map((t) => {
+          {shown.map((t) => {
             const on = t.key === tab;
             return (
               <li key={t.key} className="shrink-0">
@@ -83,6 +87,21 @@ export default function RecordsHeader({ tab, scope, leadersSeason, asOf }: { tab
               </li>
             );
           })}
+          {!more && hidden.length > 0 && (
+            <li className="shrink-0">
+              <button
+                type="button"
+                aria-expanded={false}
+                onClick={() => {
+                  setMore(true);
+                  trackFilters("records", { more_tabs: "open" });
+                }}
+                className="focus-ring-inset flex h-11 cursor-pointer items-center whitespace-nowrap border-b-2 border-transparent px-2.5 text-body font-medium text-ink-3 transition-colors duration-200 hover:text-ink sm:px-3 lg:px-4"
+              >
+                더 보기 +{hidden.length}
+              </button>
+            </li>
+          )}
         </ul>
       </nav>
     </header>

@@ -46,6 +46,8 @@ import RecentPlayerMark from "@/app/components/RecentPlayerMark";
 import PlayerSectionNav from "@/app/components/PlayerSectionNav";
 import PlayerSeasonCards from "@/app/components/PlayerSeasonCards";
 import SiteNav from "@/app/components/SiteNav";
+import PlayerNextLinks, { type NextPlayer } from "@/app/components/PlayerNextLinks";
+import { POSITION_LABELS } from "@/lib/roster";
 import SourceFooter from "@/app/components/SourceFooter";
 import CareerTimeline from "@/app/components/CareerTimeline";
 import ShotHabit from "@/app/components/ShotHabit";
@@ -111,6 +113,28 @@ export default async function PlayerPage({ params }: { params: Params }) {
 
   const shotSeasons = playerShotSeasons(playerNo, seasons.map((s) => s.seasonCode));
   const habit = shotHabits.length >= 2 ? <ShotHabit rows={shotHabits} /> : null;
+  // 다음에 볼 선수 (2026-12-07): 최근 시즌 같은 팀 득점 순 6명 + 그 시즌 비슷한 선수 6명
+  const teamColorOf = (code: string) => latestCards?.teams.find((t) => t.teamCode === code)?.color ?? FALLBACK_TEAM_COLOR;
+  const mine = latestCards?.players.find((p) => p.id === playerNo);
+  const teammates: NextPlayer[] = (latestCards?.players ?? [])
+    .filter((p) => mine && p.teamCode === mine.teamCode && p.id !== playerNo && p.games > 0)
+    .sort((x, y) => y.points / y.games - x.points / x.games)
+    .slice(0, 6)
+    .map((p) => ({
+      id: p.id,
+      nameKo: p.nameKo,
+      photoUrl: p.photoUrl,
+      color: teamColorOf(p.teamCode),
+      sub: `${p.position ? `${POSITION_LABELS[p.position]} · ` : ""}${(p.points / p.games).toFixed(1)}점`,
+    }));
+  const similarNext: NextPlayer[] = (card ? similarAll[card.seasonCode] ?? [] : []).slice(0, 6).map((e) => ({
+    id: e.id,
+    nameKo: e.nameKo,
+    photoUrl: e.photoUrl,
+    color: { primary: e.teamColor, secondary: e.teamColor, text: "#ffffff" },
+    sub: `${seasonShortLabel(e.seasonLabel)} ${teamShortLabel(e.teamShort)}`,
+    seasonCode: e.seasonCode,
+  }));
   const tabs = availablePlayerTabs({ card: !!card, shots: shotSeasons.length > 0 || !!habit, moments: achievements.length > 0 || !!clutch });
 
   return (
@@ -159,6 +183,7 @@ export default async function PlayerPage({ params }: { params: Params }) {
             </TabPanel>
           </div>
         </PlayerTabsProvider>
+        <PlayerNextLinks teamLabel={`${seasonShortLabel(latest.seasonLabel)} ${teamShortLabel(latest.team?.shortName ?? latest.teamShort)}`} teammates={teammates} similar={similarNext} />
       </main>
       {/* 수집일은 이 선수의 가장 최근 시즌 파일 기준 */}
       <SourceFooter fetchedAt={loadSeasonData(latest.seasonCode)?.fetchedAt} wide />

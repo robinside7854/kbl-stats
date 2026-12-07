@@ -3,8 +3,9 @@
 // 공유 주소 ?l=번호:시즌,… 이면 그 라인업 결과를 바로 보여 준다 (같은 라인업 = 같은 성적).
 import type { Metadata } from "next";
 import { ogImagePath, shareMetadata } from "@/lib/share";
-import { listSeasonsWithPlayers, loadSeasonData } from "@/lib/data";
+import { listSeasonsWithPlayers, loadAccountTeams, loadSeasonData } from "@/lib/data";
 import GameView from "@/app/components/GameView";
+import { GameRankingFold } from "@/app/components/GameRankingView";
 import SiteNav from "@/app/components/SiteNav";
 import SourceFooter from "@/app/components/SourceFooter";
 
@@ -20,6 +21,7 @@ export default function GamePage() {
     <>
       <SiteNav seasons={seasons} seasonCode={seasons[0]?.seasonCode ?? 0} view="game" />
       <GameView />
+      <GameRankingFold teams={loadAccountTeams()} />
       <SourceFooter fetchedAt={seasons[0] ? loadSeasonData(seasons[0].seasonCode)?.fetchedAt : undefined} />
     </>
   );

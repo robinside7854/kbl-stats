@@ -13,6 +13,7 @@ import { mixHex, teamShortLabel } from "@/lib/images";
 import PlayerAvatar from "./PlayerAvatar";
 import FavoriteButton from "./FavoriteButton";
 import CompareButton from "./CompareButton";
+import ShareButton from "./ShareButton";
 import TeamLogo from "./TeamLogo";
 import { TeamLink } from "./EntityLinks";
 import TeamJersey from "./TeamJersey";
@@ -142,6 +143,7 @@ export default function PlayerHero({ entry, seasons, today, badges, raceTags = [
             <div className="mt-3 flex flex-wrap gap-2">
               <FavoriteButton playerId={entry.id} nameKo={entry.nameKo} compact />
               <CompareButton playerId={entry.id} nameKo={entry.nameKo} seasonCodes={seasons.map((s) => s.seasonCode)} compact />
+              <ShareButton hero />
             </div>
           </div>
           <div className="relative -mr-2 self-end sm:mr-4 lg:mr-0">

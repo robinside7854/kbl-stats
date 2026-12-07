@@ -13,11 +13,12 @@ export interface PlayerTabDef {
 
 /** 탭 순서 = 화면 순서 */
 export const PLAYER_TABS: PlayerTabDef[] = [
+  // 순서는 2026-12-07 GA4 4주 누른 횟수대로(커리어 1,180 · 명장면 488 · 슛 335 · 능력치 249)
   { key: "season", label: "시즌", seasonal: true }, // 시즌 카드 · 하이라이트 · 최근 경기
-  { key: "ability", label: "능력치", seasonal: true }, // 세부 능력치 · 경기별 기록 범위 · 비슷한 시즌
-  { key: "shots", label: "슛", seasonal: true }, // 슛 차트 · 슛 습관의 변화
-  { key: "career", label: "커리어", seasonal: false }, // 시즌별 추이 · 기록표 · 타임라인
+  { key: "career", label: "커리어", seasonal: false }, // 수상·이정표·소속 팀 · 시즌별 추이 · 기록표 · 타임라인
   { key: "moments", label: "명장면", seasonal: false }, // 커리어 하이 · 클러치
+  { key: "shots", label: "슛", seasonal: true }, // 슛 차트 · 슛 습관의 변화
+  { key: "ability", label: "능력치", seasonal: true }, // 세부 능력치 · 경기별 기록 범위 · 비슷한 시즌
 ];
 
 export const DEFAULT_PLAYER_TAB: PlayerTabKey = "season";

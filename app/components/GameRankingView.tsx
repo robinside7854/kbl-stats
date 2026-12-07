@@ -1,5 +1,5 @@
 "use client";
-// 54-0 주간 순위 화면 (/game/ranking, 2026-10-05): 이번 주 / 지난주 칩 → 순위 줄(순위·닉네임 배지·승패·다섯 명·라인업 보기).
+// 54-0 주간 순위 (2026-10-05 /game/ranking 화면 → 2026-12-07 54-0 화면 아래 접힌 줄 GameRankingFold): 이번 주 / 지난주 칩 → 순위 줄(순위·닉네임 배지·승패·다섯 명·라인업 보기).
 // 순위 = 회원마다 그 주 가장 좋은 판 하나, 닉네임을 정한 회원만, 서버가 다시 계산해 맞춘 기록만 (lib/server/members weeklyGameRanking).
 // 줄마다 다섯 명 미니 카드(사진·종합 등급·이름·시즌·팀, 2026-10-07 사용자 요청) — 라인업 주소를 54-0 후보 풀(/game/pool.json, 게임과 같은 파일)로 풀어서.
 // 풀을 받기 전·못 받으면 이름 글자만. 카드를 누르면 그 선수 그 시즌 페이지.
@@ -110,8 +110,7 @@ export default function GameRankingView({ teams }: { teams: AccountTeam[] }) {
   };
 
   return (
-    <main className="mx-auto max-w-5xl px-4 pb-6 pt-5">
-      <h1 className="text-h1 font-black">54-0 주간 순위</h1>
+    <div>
       <p className="mt-0.5 text-sub text-ink-3">
         한 주는 월요일 0시부터 일요일 밤까지예요{cur && cur !== "error" ? ` (${weekRangeLabel(new Date(cur.from))})` : ""}.
       </p>
@@ -199,6 +198,47 @@ export default function GameRankingView({ teams }: { teams: AccountTeam[] }) {
         <li>로그인하고 닉네임을 정한 회원만 순위에 올라요. 회원마다 그 주 가장 좋은 판 하나만 세요.</li>
         <li>승수가 같으면 팀 전력이 높은 쪽, 그것도 같으면 먼저 달성한 쪽이 위예요. 순위는 1분마다 새로 세요.</li>
       </ul>
-    </main>
+    </div>
+  );
+}
+
+/** 54-0 화면 아래 접힌 주간 순위 (2026-12-07: 따로 있던 /game/ranking 화면을 합침). 펼칠 때 순위를 받는다. 주소 #ranking 이면 펼친 채로 */
+export function GameRankingFold({ teams }: { teams: AccountTeam[] }) {
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    const sync = () => {
+      if (window.location.hash !== "#ranking") return;
+      setOpen(true);
+      window.requestAnimationFrame(() => document.getElementById("ranking")?.scrollIntoView({ block: "start" }));
+    };
+    sync();
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, []);
+  if (enabledLoginProviders().length === 0) return null;
+  return (
+    <section id="ranking" aria-labelledby="ranking-title" className="mx-auto max-w-5xl scroll-mt-4 px-4 pb-6 pt-2">
+      <div className="surface-card rounded-container">
+        <h2 id="ranking-title">
+          <button
+            type="button"
+            aria-expanded={open}
+            onClick={() => {
+              setOpen((v) => !v);
+              trackFilters("game", { ranking: open ? "close" : "open" });
+            }}
+            className="focus-ring flex h-12 w-full cursor-pointer items-center justify-between gap-2 rounded-container px-4 text-body font-bold text-ink"
+          >
+            주간 순위
+            <IconChevronRight size={20} className={`text-ink-3 ${open ? "-rotate-90" : "rotate-90"}`} />
+          </button>
+        </h2>
+        {open && (
+          <div className="border-t border-line px-4 pb-4 pt-3">
+            <GameRankingView teams={teams} />
+          </div>
+        )}
+      </div>
+    </section>
   );
 }

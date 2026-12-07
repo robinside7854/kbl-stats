@@ -31,6 +31,27 @@ export const UPDATE_KIND_LABELS: Record<UpdateKind, string> = { update: "업데�
 /** 글 목록 — **새 글은 맨 위에** 더한다(같은 날짜면 위가 더 새 글) */
 export const UPDATE_POSTS: UpdatePost[] = [
   {
+    slug: "2026-12-07-simpler-menus",
+    date: "2026-12-07",
+    kind: "update",
+    title: "화면 위 버튼을 줄이고 선수 페이지를 손봤어요",
+    summary: "버튼 정리·다음에 볼 선수",
+    blocks: [
+      { kind: "p", text: "화면 위 버튼이 다섯 개에서 두 개가 됐어요. 종 버튼을 누르면 즐겨찾기와 알림을 한 화면에서 봐요." },
+      {
+        kind: "list",
+        items: [
+          "선수 페이지 맨 아래에 같은 팀 선수와 비슷한 선수가 나와요. 검색창 없이 바로 넘어가요",
+          "선수 페이지 탭 순서를 시즌, 커리어, 명장면, 슛, 능력치로 바꿨어요",
+          "공유 버튼은 선수 페이지 이름 아래로, 랜덤 카드는 선수 메뉴로 옮겼어요",
+          "54-0 주간 순위는 54-0 화면 맨 아래에서 펼쳐 봐요",
+          "기록 메뉴에서 클러치, 외국 선수 전당, 프로필은 더 보기 안에 있어요",
+        ],
+      },
+      { kind: "list", items: [{ text: "내 소식 보기", href: "/notifications" }, { text: "자밀 워니 선수 페이지", href: "/player/291248" }] },
+    ],
+  },
+  {
     slug: "2026-12-07-cleanup",
     date: "2026-12-07",
     kind: "update",
@@ -318,7 +339,7 @@ export const UPDATE_POSTS: UpdatePost[] = [
           "선수 프로필의 드래프트 순위가 두 줄로 꺾이던 것도 고쳤어요",
         ],
       },
-      { kind: "list", items: [{ text: "즐겨찾기 보기", href: "/favorites" }] },
+      { kind: "list", items: [{ text: "즐겨찾기 보기", href: "/notifications" }] },
     ],
   },
   {
@@ -634,7 +655,7 @@ export const UPDATE_POSTS: UpdatePost[] = [
     summary: "주간 순위에 선수 카드 추가",
     blocks: [
       { kind: "p", text: "54-0 주간 순위에서 이름만 나오던 다섯 명이 사진, 종합 등급, 시즌이 담긴 작은 카드로 바뀌었어요. 카드를 누르면 그 선수 그 시즌 페이지로 가요." },
-      { kind: "list", items: [{ text: "주간 순위 보기", href: "/game/ranking" }] },
+      { kind: "list", items: [{ text: "주간 순위 보기", href: "/game#ranking" }] },
     ],
   },
   {
@@ -770,7 +791,7 @@ export const UPDATE_POSTS: UpdatePost[] = [
       {
         kind: "list",
         items: [
-          { text: "54-0 주간 순위 보기", href: "/game/ranking" },
+          { text: "54-0 주간 순위 보기", href: "/game#ranking" },
           { text: "팀 화면에서 팬 수 보기", href: "/teams" },
           { text: "내 응원팀 고르러 가기", href: "/teams" },
         ],

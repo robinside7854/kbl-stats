@@ -45,7 +45,7 @@ export default function GameHistoryCard() {
         <h2 id="game-history-title" className="text-body font-bold">
           54-0 내 기록
         </h2>
-        <Link href="/game/ranking" className="focus-ring link-shortcut text-sub">
+        <Link href="/game#ranking" className="focus-ring link-shortcut text-sub">
           주간 순위
           <IconChevronRight size={16} />
         </Link>

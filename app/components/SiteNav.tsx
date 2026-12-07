@@ -7,7 +7,7 @@
 //   새 시즌에 없는 값(선수·팀)은 각 화면이 쿼리를 읽을 때 기본값으로 되돌린다.
 // - 선수 탭: 한 페이지 안에서 시즌을 바꾸므로 onSeasonChange 로 화면에 알린다 (PlayersView 가 이 막대를 직접 그린다).
 // 순위표·팀 분포 메뉴는 seasonCode(그 화면의 시즌, 없으면 최신 시즌)로 연결한다.
-// 검색창: 모바일은 아래 줄 전체 폭, 640px 이상은 첫 줄 가운데. "랜덤 카드"(RandomCardButton)·공유(ShareButton)는 모바일 첫 줄 오른쪽·PC 맨 끝.
+// 검색창: 모바일은 아래 줄 전체 폭, 640px 이상은 첫 줄 가운데. 오른쪽 버튼은 내 소식(NotificationBell)·계정 둘 (2026-12-07).
 import { seasonShortLabel } from "@/lib/career";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -15,9 +15,6 @@ import type { SeasonOption } from "@/lib/types";
 import PlayerSearch from "./PlayerSearch";
 import AccountButton from "./AccountButton";
 import NotificationBell from "./NotificationBell";
-import FavoritesButton from "./FavoritesButton";
-import RandomCardButton from "./RandomCardButton";
-import ShareButton from "./ShareButton";
 import UpdateBanner from "./UpdateBanner";
 import { IconBall, IconCalendar, IconHome, IconLeaders, IconPlayer, IconTeam } from "./icons";
 import SiteLogo, { SITE_HEADER_NAME } from "./SiteLogo";
@@ -90,13 +87,9 @@ export default function SiteNav({ seasons, seasonCode, view, onSeasonChange, wid
               ))}
             </span>
           </Link>
-          {/* 랜덤 카드·공유: 모바일은 첫 줄 오른쪽, PC 는 맨 끝 */}
-          {/* 400px 미만은 버튼 폭 36px·간격 4px(globals.css .header-actions) — 다섯 개(랜덤·공유·즐겨찾기·알림·계정)가 로고와 한 줄에 */}
-          <div className="header-actions order-2 flex shrink-0 items-center gap-1 min-[400px]:gap-2 sm:order-4">
-            <RandomCardButton />
-            <ShareButton />
-            <FavoritesButton active={view === "favorites"} />
-            <NotificationBell active={view === "notifications"} />
+          {/* 2026-12-07 정리: 다섯 개(랜덤·공유·즐겨찾기·알림·계정) → 둘(내 소식·계정). 랜덤 카드는 선수 탭, 공유는 선수 페이지, 즐겨찾기는 내 소식 안으로 */}
+          <div className="order-2 flex shrink-0 items-center gap-2 sm:order-4">
+            <NotificationBell active={view === "notifications" || view === "favorites"} />
             <AccountButton active={view === "me"} />
           </div>
           {!hideSearch && <PlayerSearch className="order-4 w-full sm:order-2 sm:w-auto sm:max-w-xs sm:flex-1 lg:max-w-md" />}

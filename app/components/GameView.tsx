@@ -344,10 +344,10 @@ export default function GameView({ sharedLineup }: { sharedLineup?: string } = {
         </h1>
         <p className="mt-0.5 text-sub text-ink-2">시즌과 팀 3개를 뽑아 역대 주전 5명을 꾸리고 54전 전승에 도전하세요.</p>
         {enabledLoginProviders().length > 0 && (
-          <Link href="/game/ranking" className="focus-ring link-shortcut">
+          <a href="#ranking" className="focus-ring link-shortcut">
             이번 주 순위 보기
             <IconChevronRight size={16} />
-          </Link>
+          </a>
         )}
       </header>
 
@@ -735,9 +735,9 @@ function RecordNotice({ status }: { status: ResultProps["recordStatus"] }) {
           <Link href="/me#game-history" className={link}>
             내 기록 보기
           </Link>{" "}
-          <Link href="/game/ranking" className={link}>
+          <a href="#ranking" className={link}>
             주간 순위
-          </Link>
+          </a>
         </>
       )}
       {status === "signed_out" && (

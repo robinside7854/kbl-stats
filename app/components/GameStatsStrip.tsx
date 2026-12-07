@@ -32,10 +32,10 @@ export function GameStatsStrip({ stats }: { stats: GamePlayStats | null }) {
           <span>
             최고 기록 <span className="tabular font-bold text-ink">{recordLabel(stats.best.wins)}</span> · <span className="font-semibold text-ink">{stats.best.nickname}</span>
           </span>
-          <Link href="/game/ranking" className="focus-ring link-shortcut">
+          <a href="#ranking" className="focus-ring link-shortcut">
             주간 순위
             <IconChevronRight size={16} />
-          </Link>
+          </a>
         </p>
       )}
     </div>

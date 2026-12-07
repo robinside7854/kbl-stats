@@ -7,13 +7,13 @@ import { useNotifications } from "./useNotifications";
 
 export default function NotificationBell({ active = false }: { active?: boolean }) {
   const { unread } = useNotifications();
-  const label = unread > 0 ? `알림, 새 소식 ${unread}개` : "알림";
+  const label = unread > 0 ? `내 소식, 새 소식 ${unread}개` : "내 소식";
   return (
     <Link
       href="/notifications"
       onClick={() => trackEvent("notif_open", { unread })}
       aria-label={label}
-      title="알림"
+      title="내 소식"
       aria-current={active ? "page" : undefined}
       className={`focus-ring relative inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-control border transition-colors duration-200 ${
         active ? "border-series-1 bg-series-1/15 text-series-1" : "border-line bg-surface text-ink-2 hover:bg-surface-2 hover:text-ink"

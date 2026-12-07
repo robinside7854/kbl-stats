@@ -4,8 +4,8 @@ import assert from "node:assert/strict";
 import { availablePlayerTabs, isSeasonalTab, mergeQuery, parsePlayerTab, tabQueryPatch } from "../lib/player-tabs";
 
 // 보일 탭: 내용 없는 탭은 빠진다
-assert.deepEqual(availablePlayerTabs({ card: true, shots: true, moments: true }), ["season", "ability", "shots", "career", "moments"]);
-assert.deepEqual(availablePlayerTabs({ card: true, shots: false, moments: false }), ["season", "ability", "career"]);
+assert.deepEqual(availablePlayerTabs({ card: true, shots: true, moments: true }), ["season", "career", "moments", "shots", "ability"]);
+assert.deepEqual(availablePlayerTabs({ card: true, shots: false, moments: false }), ["season", "career", "ability"]);
 assert.deepEqual(availablePlayerTabs({ card: false, shots: true, moments: true }), ["career", "moments"]);
 
 const all = availablePlayerTabs({ card: true, shots: true, moments: true });
