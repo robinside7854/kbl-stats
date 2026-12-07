@@ -450,6 +450,25 @@ export function splitPastDays<T extends { date: string }>(
   return { hidden: days.slice(0, cut), visible: days.slice(cut) };
 }
 
+/** 일정 화면에서 처음 보이는 앞으로의 경기일 수 (오늘 포함, 2026-12-07 사용자 "이번 시즌 첫 화면 정리" — 폰 세로 길이 약 1만 px 이던 것) */
+export const SCHEDULE_UPCOMING_DAYS = 5;
+
+/**
+ * 고른 달의 경기일 중 오늘 이후(오늘 포함) 앞쪽 keep 일만 보이고 나머지는 "다음 경기 N일 더 보기"로 접는다.
+ * 지난 경기일은 건드리지 않는다(splitPastDays 가 맡음). today 를 모르면(정적 HTML) 다 보인다.
+ */
+export function splitFutureDays<T extends { date: string }>(
+  days: readonly T[],
+  today: string | null,
+  keep = SCHEDULE_UPCOMING_DAYS,
+): { visible: T[]; hidden: T[] } {
+  if (!today) return { visible: days.slice(), hidden: [] };
+  const firstFuture = days.findIndex((d) => d.date >= today);
+  if (firstFuture < 0) return { visible: days.slice(), hidden: [] };
+  const cut = firstFuture + keep;
+  return { visible: days.slice(0, cut), hidden: days.slice(cut) };
+}
+
 // ─────────────────────────────────────────────
 // 팀 간 상대 전적 (2026-10-14 스포츠 앱 비교 A-1 — KBO STATS "팀간전적" 탭 참고). 끝난 정규시즌 경기 점수로 센다.
 // ─────────────────────────────────────────────

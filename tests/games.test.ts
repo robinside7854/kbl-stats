@@ -344,3 +344,15 @@ console.log("games: 팀 순위 통과");
   assert.equal(up[`M${k}`].edge, "away");
   console.log("games: 관전 포인트 통과");
 }
+
+// ── 일정 앞으로의 경기 접기 (2026-12-07) ──
+{
+  const { splitFutureDays } = await import("../lib/games");
+  const ds = ["2026-12-05", "2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10", "2026-12-11", "2026-12-12", "2026-12-13"].map((date) => ({ date }));
+  const r = splitFutureDays(ds, "2026-12-07", 5);
+  assert.deepEqual(r.visible.map((d) => d.date), ["2026-12-05", "2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10", "2026-12-11"]);
+  assert.deepEqual(r.hidden.map((d) => d.date), ["2026-12-12", "2026-12-13"]);
+  assert.equal(splitFutureDays(ds, null).hidden.length, 0);
+  assert.equal(splitFutureDays(ds, "2027-01-01").hidden.length, 0);
+  console.log("games: 앞으로의 경기 접기 통과");
+}

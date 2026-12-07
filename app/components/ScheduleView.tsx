@@ -8,19 +8,18 @@
 //   응원팀을 안 골랐으면 고르러 가는 안내, 로그인 안 했으면 "로그인하면 우리 팀 경기만 볼 수 있다" 안내(로그인이 꺼진 빌드는 둘 다 없음).
 //   GA4: filter_change screen=schedule filter=scope value=mine|all, login_prompt_click place=schedule.
 // 지난 경기 접기 (2026-10-09 사용자: 모바일 세로 스크롤이 너무 길다): 오늘 이전 경기일은 최근 2일만 보이고 그 전은
-//   "지난 경기 N일 더 보기"로 접는다(lib/games splitPastDays). ?date= 로 접힌 날을 가리키면 펼친다. GA4: filter_change screen=schedule filter=past value=open.
+//   "지난 경기 N일 더 보기"로 접는다(lib/games splitPastDays). ?date= 로 접힌 날을 가리키면 펼친다. GA4: filter_change screen=schedule filter=past value=open. 2026-12-07: 앞으로의 경기도 5일만 먼저(splitFutureDays, "다음 경기 N일 더 보기" — filter=future value=open), 달 고르기는 ‹ 12월 › 한 줄(MonthStepper).
 // 달력 띠 (2026-10-14 스포츠 앱 비교 2번): 달 칩 아래 그 달 날짜 칸(CalendarStrip, lib/games monthCalendar) — 누르면 그날로 내려간다.
 //   GA4: filter_change screen=schedule filter=calendar value=mine|all(그때 보기 범위).
 import { useEffect, useMemo, useState } from "react";
 import type { GameBoxRow, SeasonGame } from "@/lib/types";
-import { gameDayLabel, gamesOfTeams, groupByDate, splitPastDays, initialScheduleScope, monthCalendar, monthLabel, monthsOf, pickMonth, type MatchupEdge, type ScheduleScope, type SeasonProgress, type Standout } from "@/lib/games";
+import { gameDayLabel, gamesOfTeams, groupByDate, splitFutureDays, splitPastDays, initialScheduleScope, monthCalendar, monthLabel, monthsOf, pickMonth, type MatchupEdge, type ScheduleScope, type SeasonProgress, type Standout } from "@/lib/games";
 import { enabledLoginProviders } from "@/lib/account";
 import Link from "next/link";
 import Segmented from "./Segmented";
-import { IconChevronDown, IconChevronRight } from "./icons";
+import { IconChevronDown, IconChevronLeft, IconChevronRight } from "./icons";
 import { useMember } from "./useLikes";
 import { kstDateString } from "@/lib/home";
-import ChipRow from "./ChipRow";
 import GameCard, { type DayBox, type GameTeamInfo } from "./GameCard";
 import SeasonProgressBar from "./SeasonProgressBar";
 import CalendarStrip from "./CalendarStrip";
@@ -124,8 +123,14 @@ export default function ScheduleView({ seasonCode, seasonShort, current = true, 
   const [pastOpen, setPastOpen] = useState(false);
   useEffect(() => setPastOpen(false), [month, scope]);
   const split = useMemo(() => splitPastDays(days, today), [days, today]);
-  const visibleDays = pastOpen ? days : split.visible;
+  // 앞으로의 경기도 가까운 5일만 먼저 (2026-12-07) — 달·범위를 바꾸면 다시 접는다
+  const [futureOpen, setFutureOpen] = useState(false);
+  useEffect(() => setFutureOpen(false), [month, scope]);
+  const futureSplit = useMemo(() => splitFutureDays(days, today), [days, today]);
+  const futureHidden = futureOpen ? [] : futureSplit.hidden;
+  const visibleDays = (pastOpen ? days : split.visible).filter((d) => !futureHidden.includes(d));
   const hiddenGames = split.hidden.reduce((n, d) => n + d.games.length, 0);
+  const futureHiddenGames = futureHidden.reduce((n, d) => n + d.games.length, 0);
 
   // 고른 날짜(없으면 오늘 이후 첫 경기일)로 스크롤
   useEffect(() => {
@@ -137,9 +142,13 @@ export default function ScheduleView({ seasonCode, seasonShort, current = true, 
       setPastOpen(true);
       return;
     }
+    if (!futureOpen && futureSplit.hidden.some((d) => d.date === first.date)) {
+      setFutureOpen(true);
+      return;
+    }
     document.getElementById(`d-${first.date}`)?.scrollIntoView({ block: "start" });
     setTarget(null);
-  }, [target, days, pastOpen, split]);
+  }, [target, days, pastOpen, split, futureOpen, futureSplit]);
 
   function changeScope(v: ScheduleScope) {
     trackFilters("schedule", { scope: v });
@@ -202,14 +211,8 @@ export default function ScheduleView({ seasonCode, seasonShort, current = true, 
               </Link>
             </p>
           )}
-          <ChipRow
-            label="달 고르기"
-            scroll
-            className="mt-4"
-            chips={months.map((m) => ({ value: m, label: monthLabel(m) }))}
-            value={month ?? months[0]}
-            onChange={changeMonth}
-          />
+          {/* 달 고르기: 칩 10개 줄 대신 ‹ 12월 › 한 줄 (2026-12-07) */}
+          <MonthStepper months={months} month={month ?? months[0]} onChange={changeMonth} />
           <CalendarStrip days={calendar} teams={teams} today={today} mine={mine} onPick={pickDay} className="mt-3" />
           {days.length === 0 && mine && (
             <p className="surface-card mt-4 rounded-container p-4 text-sub text-ink-3">
@@ -263,8 +266,44 @@ export default function ScheduleView({ seasonCode, seasonShort, current = true, 
             </section>
           ))}
           </div>
+          {futureHidden.length > 0 && (
+            <button
+              type="button"
+              onClick={() => {
+                trackFilters("schedule", { future: "open" });
+                setFutureOpen(true);
+              }}
+              aria-expanded={false}
+              className="focus-ring mt-4 flex h-11 w-full cursor-pointer items-center justify-center gap-1.5 rounded-control border border-line bg-surface text-sub font-semibold text-ink-2 transition-colors duration-200 hover:bg-surface-2"
+            >
+              다음 경기 {futureHidden.length}일 더 보기
+              <span className="font-normal text-ink-3">· {futureHiddenGames}경기</span>
+              <IconChevronDown size={16} />
+            </button>
+          )}
         </>
       )}
     </main>
+  );
+}
+
+/** ‹ 12월 › — 경기가 있는 달만, 양 끝에서는 버튼이 꺼진다 */
+function MonthStepper({ months, month, onChange }: { months: string[]; month: string; onChange: (m: string) => void }) {
+  const i = months.indexOf(month);
+  const prev = i > 0 ? months[i - 1] : null;
+  const next = i >= 0 && i < months.length - 1 ? months[i + 1] : null;
+  const btn = "focus-ring flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-control border border-line bg-surface text-ink transition-colors duration-200 hover:bg-surface-2 disabled:cursor-default disabled:text-ink-3 disabled:hover:bg-surface";
+  return (
+    <div className="mt-4 flex items-center gap-2" role="group" aria-label="달 고르기">
+      <button type="button" className={btn} disabled={!prev} onClick={() => prev && onChange(prev)} aria-label={prev ? `${monthLabel(prev)}로` : "이전 달 없음"}>
+        <IconChevronLeft size={20} />
+      </button>
+      <span className="tabular min-w-[5.5rem] text-center text-h2 font-bold text-ink" aria-live="polite">
+        {monthLabel(month)}
+      </span>
+      <button type="button" className={btn} disabled={!next} onClick={() => next && onChange(next)} aria-label={next ? `${monthLabel(next)}로` : "다음 달 없음"}>
+        <IconChevronRight size={20} />
+      </button>
+    </div>
   );
 }

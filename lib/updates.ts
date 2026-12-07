@@ -31,6 +31,20 @@ export const UPDATE_KIND_LABELS: Record<UpdateKind, string> = { update: "업데�
 /** 글 목록 — **새 글은 맨 위에** 더한다(같은 날짜면 위가 더 새 글) */
 export const UPDATE_POSTS: UpdatePost[] = [
   {
+    slug: "2026-12-07-schedule-tidy",
+    date: "2026-12-07",
+    kind: "update",
+    title: "일정 화면이 짧아졌어요",
+    summary: "일정 화면 정리",
+    blocks: [
+      { kind: "list", items: [
+        "달 고르기는 화살표 두 개로 바꿨어요. 12월 양옆을 누르면 이전 달, 다음 달로 가요",
+        "앞으로의 경기는 가까운 5일만 먼저 보여요. 더 보고 싶으면 맨 아래 \"다음 경기 더 보기\"를 눌러요",
+      ] },
+      { kind: "list", items: [{ text: "이번 시즌 일정 보기", href: "/season/49/schedule" }] },
+    ],
+  },
+  {
     slug: "2026-12-07-game-home",
     date: "2026-12-07",
     kind: "update",
