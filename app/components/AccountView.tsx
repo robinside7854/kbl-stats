@@ -1,5 +1,7 @@
 "use client";
 // 내 계정 화면 (/me, 2026-10-04): 로그인 전 = 구글·네이버 버튼, 로그인 뒤 = 닉네임·응원팀 정하기·로그인 연결·즐겨찾기·로그아웃·탈퇴(+ 관리자면 관리자 화면).
+// 2026-12-08 2차 "내 계정 첫 화면 정리": 맨 위 카드 = 닉네임 배지 + 응원팀 로고 + "바꾸기"(누르면 같은 카드 안에 닉네임·응원팀 칸, 닉네임 없으면 처음부터 펼침,
+//   GA filter_change screen=me filter=profile open/close) → 즐겨찾기 → 54-0 → 로그인 연결 → 로그아웃·회원 목록(관리자)·탈퇴. 숫자 세 칸 요약은 삭제.
 // 2026-12-08 사용자 "즐겨찾기 목록을 내 계정에서 찾기 힘들다" → 순서: 요약(닉네임 배지·로그인 회사) → 즐겨찾기 목록(FavoritesView, 별 해제) → 54-0 내 기록
 //   → 닉네임·응원팀 → 로그인 연결 → 관리자 → 로그아웃·탈퇴. 닉네임을 아직 안 정했으면 닉네임·응원팀 칸이 요약 바로 아래. 로그인 전·로그인 꺼진 빌드도 이 브라우저 즐겨찾기를 보여 준다.
 // GA4: login_success{provider}(돌아온 직후) · profile_save{team_code} · favorites_sync{count} · logout · account_delete · login_error{reason}
@@ -19,7 +21,7 @@ import FavoritesView from "./FavoritesView";
 import MemberBadge from "./MemberBadge";
 import Skeleton from "./Skeleton";
 import TeamLogo from "./TeamLogo";
-import { trackEvent } from "./track";
+import { trackEvent, trackFilters } from "./track";
 
 export interface AccountTeam {
   teamCode: string;
@@ -150,6 +152,8 @@ function SignedIn({ member, suggested, teams, onChange }: { member: MemberView; 
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
   const [confirmDelete, setConfirmDelete] = useState(false);
+  // 닉네임·응원팀 고치는 칸 — 닉네임을 아직 안 정했으면 처음부터 펼침 (2026-12-08 첫 화면 정리)
+  const [editing, setEditing] = useState(!member.nickname);
   const first = useMemo(() => teams.find((t) => t.teamCode === teamCodes[0]) ?? null, [teams, teamCodes]);
   const check = validateNickname(nickname);
   const changed = nickname.trim() !== (member.nickname ?? "") || teamCodes.join(",") !== member.teamCodes.join(",");
@@ -166,6 +170,7 @@ function SignedIn({ member, suggested, teams, onChange }: { member: MemberView; 
     if (fromNaver) void clearSuggestion();
     onChange(r.member);
     setMessage({ ok: true, text: "저장했어요." });
+    setEditing(false);
   }
 
   async function logout() {
@@ -181,10 +186,14 @@ function SignedIn({ member, suggested, teams, onChange }: { member: MemberView; 
     await signOut({ callbackUrl: "/me?deleted=1" });
   }
 
-  const profileCard = (
-    <Card id="me-profile">
-      <h2 className="text-body font-bold">닉네임·응원팀</h2>
-      <label className="mt-3 block text-sub font-semibold text-ink-2" htmlFor="nickname">
+  const myTeams = member.teamCodes.flatMap((c) => teams.filter((t) => t.teamCode === c));
+  const toggleEditing = () => {
+    trackFilters("me", { profile: editing ? "close" : "open" });
+    setEditing((v) => !v);
+  };
+  const profileForm = (
+    <div id="me-profile-form" className="mt-4 border-t border-line pt-4">
+      <label className="block text-sub font-semibold text-ink-2" htmlFor="nickname">
         닉네임 <span className="font-normal text-ink-3">({NICKNAME_MIN}~{NICKNAME_MAX}자, 한글·영문·숫자·_)</span>
       </label>
       <input
@@ -252,59 +261,54 @@ function SignedIn({ member, suggested, teams, onChange }: { member: MemberView; 
           {message.text}
         </p>
       )}
-    </Card>
+    </div>
   );
 
   return (
     <>
-      <Card>
-        <p className="text-sub text-ink-3">{member.provider ? `${PROVIDER_LABELS[member.provider]} 계정으로 로그인됨` : "로그인됨"}</p>
-        <div className="mt-1 text-h2">
-          {member.nickname ? <MemberBadge nickname={member.nickname} teamColor={teams.find((t) => t.teamCode === member.teamCode)?.color} /> : <span className="font-bold">닉네임을 정해 주세요</span>}
+      <Card id="me-profile">
+        <div className="flex items-start gap-3">
+          <div className="min-w-0 flex-1">
+            <p className="text-sub text-ink-3">{member.provider ? `${PROVIDER_LABELS[member.provider]} 계정으로 로그인됨` : "로그인됨"}</p>
+            <div className="mt-1 text-h2">
+              {member.nickname ? <MemberBadge nickname={member.nickname} teamColor={teams.find((t) => t.teamCode === member.teamCode)?.color} /> : <span className="font-bold">닉네임을 정해 주세요</span>}
+            </div>
+            {myTeams.length > 0 && (
+              <ul className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1" aria-label="응원팀">
+                {myTeams.map((t) => (
+                  <li key={t.teamCode} className="flex items-center gap-1.5 text-sub font-semibold text-ink-2">
+                    <TeamLogo logoUrl={t.logoUrl} shortName={t.name} color={t.color} size={20} />
+                    {t.name}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+          {member.nickname && (
+            <button
+              type="button"
+              aria-expanded={editing}
+              aria-controls="me-profile-form"
+              onClick={toggleEditing}
+              className="focus-ring h-10 shrink-0 cursor-pointer rounded-control border border-line bg-surface px-3 text-sub font-semibold text-ink transition-colors duration-200 hover:bg-surface-2"
+            >
+              {editing ? "닫기" : "바꾸기"}
+            </button>
+          )}
         </div>
-        <dl className="tabular mt-3 grid grid-cols-3 gap-2 border-t border-line pt-3 text-center">
-          <div>
-            <dt className="text-caption text-ink-3">즐겨찾기</dt>
-            <dd className="text-body font-bold text-ink">
-              <a href="#me-favorites" className="focus-ring rounded-control underline-offset-2 hover:underline">{member.favorites.length}명</a>
-            </dd>
-          </div>
-          <div>
-            <dt className="text-caption text-ink-3">응원팀</dt>
-            <dd className="text-body font-bold text-ink">
-              <a href="#me-profile" className="focus-ring rounded-control underline-offset-2 hover:underline">{member.teamCodes.length > 0 ? `${member.teamCodes.length}팀` : "없음"}</a>
-            </dd>
-          </div>
-          <div>
-            <dt className="text-caption text-ink-3">로그인</dt>
-            <dd className="text-body font-bold text-ink">
-              {member.logins.length}개
-            </dd>
-          </div>
-        </dl>
+        {editing && profileForm}
+        {!editing && message?.ok && (
+          <p role="status" className="mt-2 text-sub text-ink-2">
+            {message.text}
+          </p>
+        )}
       </Card>
-
-      {!member.nickname && profileCard}
 
       <FavoritesSection />
 
       <GameHistoryCard />
 
-      {member.nickname && profileCard}
-
       <LinkCard member={member} onChange={onChange} />
-
-      {member.isAdmin && (
-        <Card>
-          <h2 className="text-body font-bold">관리자</h2>
-          <Link
-            href="/admin"
-            className="focus-ring mt-2 inline-flex h-11 items-center rounded-control border border-line bg-surface px-4 text-body font-semibold text-ink transition-colors duration-200 hover:bg-surface-2"
-          >
-            회원 목록 보기
-          </Link>
-        </Card>
-      )}
 
       <Card>
         <div className="flex flex-wrap gap-2">
@@ -315,6 +319,14 @@ function SignedIn({ member, suggested, teams, onChange }: { member: MemberView; 
           >
             로그아웃
           </button>
+          {member.isAdmin && (
+            <Link
+              href="/admin"
+              className="focus-ring inline-flex h-11 items-center rounded-control border border-line bg-surface px-4 text-body font-semibold text-ink transition-colors duration-200 hover:bg-surface-2"
+            >
+              회원 목록
+            </Link>
+          )}
           {!confirmDelete ? (
             <button
               type="button"
