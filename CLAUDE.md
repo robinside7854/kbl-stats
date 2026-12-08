@@ -366,7 +366,7 @@ kbl-stats/
   | update_post_delete | post_slug | 관리자가 업데이트 글 영구 삭제 (되돌리기는 2026-10-08 없앰) |
   | highlight_open | game_key(gmkey), season_code, place(home/schedule) | 경기 카드 "하이라이트" (유튜브 영상 팝업) |
   | boxscore_open | game_key(gmkey), season_code, place(home/schedule) | 홈 "오늘의 경기"·일정 화면 선수 기록 펼치기 (정렬·보기 전환은 filter_change screen=boxscore sort·view, 일정 달은 screen=schedule month) |
-  | players_shortcut | place(hot·favorite·recent), player_no | 선수 메뉴 검색창 아래 바로 가기 누르기 (2026-12-07) |
+  | players_shortcut | place(hot·favorite·recent·notifications), player_no | 선수 메뉴 검색창 아래 바로 가기 누르기 (2026-12-07) · 내 소식 즐겨찾기 줄(notifications, 2026-12-08) |
   | legends_click | place(career·game·awards·foreign·teams), player_no(선수를 누르면) | 레전드 첫 화면 /legends 의 묶음 링크·선수 누르기 (2026-12-07) |
   | next_player_click | player_no, place(teammates/similar) | 선수 페이지 맨 아래 "다음에 볼 선수" 누르기 (2026-12-07) |
   | compare_open | player_no | 선수 상세 "비교" 버튼 (고른 선수는 search_select mode=compare) |
@@ -430,6 +430,7 @@ kbl-stats/
 - 요청 간격 없이 반복 호출
 
 ## 세션 로그
+- 2026-12-08 (내 소식 첫 화면): 사용자 "내 소식 메뉴 첫 화면도 정리". 즐겨찾기 큰 카드 6장 → 칩 한 줄 `FavoritesStrip`(폰 옆으로 밀기, "편집" → /me#me-favorites — 빼기는 내 계정에서) → 알림 제목 옆 설명 한 줄("최근 7일 · 선수 N명 · 응원팀 N팀") → 소식은 처음 10개(날짜 묶음 단위, `NOTIF_FIRST_ITEMS`) + "이전 소식 N개 더 보기" → 받을 소식 설정(`NotifKindSettings`)은 맨 아래. GA4 players_shortcut place=notifications·nav_click menu=즐겨찾기 편집 place=notifications·filter_change screen=notifications filter=list value=more(새 매개변수 없음, 옛 favorites=more 는 /me 로). 업데이트 소식 글. main 배포.
 - 2026-12-08 (내 계정 즐겨찾기): 사용자 "즐겨찾기 목록을 내 계정에서 찾기 힘들다, 내 계정 정리" → /me 에 즐겨찾기 목록(`FavoritesView screen="me"` — 내 소식과 같은 목록·별 해제, 로그인 전·로그인 꺼진 빌드도 이 브라우저 것), 순서 요약(닉네임 배지·로그인 회사·즐겨찾기/응원팀/로그인 수) → (닉네임 없으면 닉네임·응원팀) → 즐겨찾기 → 54-0 내 기록 → 닉네임·응원팀 → 로그인 연결 → 관리자 → 로그아웃·탈퇴. 옛 "즐겨찾기 N명 · 홈에서 보기" 카드 삭제. GA4 filter_change screen=me favorites=more(새 매개변수 없음). 업데이트 소식 글. main 배포.
 - 2026-12-08 (홈 첫 화면 2차): 사용자 "홈 메뉴 첫 화면도 정리". ① 팀 순위 + 새로 나온 기록을 한 상자(`HomeView`)에 — PC(lg) 두 칸 나란히, 폰 위아래(`HomeStandings·RecentFeats embedded`) ② 새로 나온 기록 홈은 처음 4칸(`RecentFeats visible`, 기본 6) ③ 끝난 경기가 하나뿐이면 PC 에서 경기 카드 옆에 다음 경기(`GameDayBoard side`). 폰 홈 길이 약 3,080 → 2,900px, PC 2,920 → 2,440px. GA4 변화 없음. 업데이트 소식 글. main 배포.
 - 2026-12-07 (이번 시즌 첫 화면 = 일정): 사용자 "이번 시즌 메뉴 첫 화면도 정리". 홈과 겹치지 않게 일정 화면 자체를 줄임: 달 칩 10개 줄 → `MonthStepper`(‹ 12월 ›, 경기 있는 달만), 앞으로의 경기도 오늘부터 5일만(`lib/games splitFutureDays·SCHEDULE_UPCOMING_DAYS`, 아래 "다음 경기 N일 더 보기", ?date= 가 접힌 날이면 펼침) — 지난 경기 2일 접기는 그대로. GA4 filter_change screen=schedule filter=future value=open(새 매개변수 없음). 업데이트 소식 글. main 배포.

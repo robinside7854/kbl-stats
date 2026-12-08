@@ -13,7 +13,7 @@ export default function NotifKindSettings({ prefs }: { prefs: ReturnType<typeof 
   const [open, setOpen] = useState(false);
   const onCount = NOTIF_GROUPS.filter((g) => !prefs.off.includes(g.key)).length;
   return (
-    <section aria-labelledby="notif-kinds-title" className="surface-card mt-3 rounded-container px-4">
+    <section aria-labelledby="notif-kinds-title" className="surface-card rounded-container px-4">
       <h2 id="notif-kinds-title">
         <button
           type="button"

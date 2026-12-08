@@ -31,6 +31,21 @@ export const UPDATE_KIND_LABELS: Record<UpdateKind, string> = { update: "업데�
 /** 글 목록 — **새 글은 맨 위에** 더한다(같은 날짜면 위가 더 새 글) */
 export const UPDATE_POSTS: UpdatePost[] = [
   {
+    slug: "2026-12-08-notifications-tidy",
+    date: "2026-12-08",
+    kind: "update",
+    title: "내 소식이 알림부터 보여요",
+    summary: "내 소식 화면 정리",
+    blocks: [
+      { kind: "list", items: [
+        "즐겨찾기는 맨 위 한 줄로 줄였어요. 빼려면 편집을 눌러 내 계정에서 해요",
+        "알림은 최근 10개쯤 먼저 보이고, 이전 소식은 더 보기로 봐요",
+        "받을 소식 설정은 맨 아래로 옮겼어요",
+      ] },
+      { kind: "list", items: [{ text: "내 소식 보기", href: "/notifications" }] },
+    ],
+  },
+  {
     slug: "2026-12-08-me-favorites",
     date: "2026-12-08",
     kind: "update",
