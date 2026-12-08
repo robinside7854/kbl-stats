@@ -81,9 +81,13 @@ export default function HomeView({ season, fetchedLabel, asOf = null, upcoming, 
 
       {gameDay && <GameDayBoard day={gameDay} next={nextGameDay} seasonCode={code} teams={gameTeams} streaks={streaks} />}
 
-      <HomeStandings rows={standings} teams={gameTeams} seasonCode={code} />
-
-      {gameDay && <RecentFeats feats={feats} latestDate={gameDay.date} />}
+      {/* 팀 순위 + 새로 나온 기록: PC(1024px+)는 두 칸 나란히, 폰은 위아래 (2026-12-08 홈 첫 화면 정리 — PC 순위표 오른쪽이 비어 있었음) */}
+      {(standings.length > 0 || (gameDay && feats.length > 0)) && (
+        <div className="mx-auto mt-8 max-w-page px-4 lg:grid lg:grid-cols-2 lg:items-start lg:gap-6">
+          <HomeStandings rows={standings} teams={gameTeams} seasonCode={code} embedded />
+          {gameDay && <RecentFeats feats={feats} latestDate={gameDay.date} embedded visible={4} />}
+        </div>
+      )}
 
       {/* 부문별 1~5위 */}
       <section aria-labelledby="leaders-title" className="mx-auto mt-8 max-w-page px-4">

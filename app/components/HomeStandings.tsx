@@ -27,7 +27,8 @@ export interface HomeStandingRow {
 /** KBL 플레이오프는 6위까지 (lib/predict 와 같은 규칙) */
 const PLAYOFF_LINE = 6;
 
-export default function HomeStandings({ rows, teams, seasonCode, asOf }: { rows: HomeStandingRow[]; teams: Record<string, GameTeamInfo>; seasonCode: number; asOf?: string | null }) {
+/** embedded: 홈에서 새로 나온 기록과 PC 두 칸으로 놓일 때 — 바깥 여백·폭은 부모가 정한다 (2026-12-08) */
+export default function HomeStandings({ rows, teams, seasonCode, asOf, embedded = false }: { rows: HomeStandingRow[]; teams: Record<string, GameTeamInfo>; seasonCode: number; asOf?: string | null; embedded?: boolean }) {
   if (rows.length === 0) return null;
   const hasOdds = rows.some((r) => r.odds);
   // 폰은 네 칸: 플레이오프 확률이 있으면(시즌 중) 승차 대신 확률, PC 는 둘 다
@@ -36,8 +37,8 @@ export default function HomeStandings({ rows, teams, seasonCode, asOf }: { rows:
     : "grid-cols-[1.75rem_minmax(0,1fr)_4.5rem_3rem] sm:grid-cols-[2rem_minmax(0,1fr)_5rem_3.5rem]";
   const gbCell = hasOdds ? "hidden sm:block" : "";
   return (
-    <section aria-labelledby="standings-title" className="mx-auto mt-8 max-w-page px-4">
-      <div className="flex items-center justify-between gap-2 lg:max-w-3xl">
+    <section aria-labelledby="standings-title" className={embedded ? "min-w-0" : "mx-auto mt-8 max-w-page px-4"}>
+      <div className={`flex items-center justify-between gap-2 ${embedded ? "" : "lg:max-w-3xl"}`}>
         <h2 id="standings-title" className="text-h2 font-bold">
           팀 순위
           {asOf && <span className="ml-2 text-sub font-medium text-ink-3">{asOf}</span>}
@@ -46,7 +47,7 @@ export default function HomeStandings({ rows, teams, seasonCode, asOf }: { rows:
           전체 순위 <IconChevronRight size={16} />
         </Link>
       </div>
-      <div className="surface-card tabular mt-3 overflow-hidden rounded-container lg:max-w-3xl">
+      <div className={`surface-card tabular mt-3 overflow-hidden rounded-container ${embedded ? "" : "lg:max-w-3xl"}`}>
         <div className={`grid ${cols} items-center gap-x-2 border-b border-line px-3 py-1 text-caption font-medium text-ink-3`}>
           <span className="text-center">순위</span>
           <span>팀</span>

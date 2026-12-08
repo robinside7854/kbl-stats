@@ -429,6 +429,7 @@ kbl-stats/
 - 요청 간격 없이 반복 호출
 
 ## 세션 로그
+- 2026-12-08 (홈 첫 화면 2차): 사용자 "홈 메뉴 첫 화면도 정리". ① 팀 순위 + 새로 나온 기록을 한 상자(`HomeView`)에 — PC(lg) 두 칸 나란히, 폰 위아래(`HomeStandings·RecentFeats embedded`) ② 새로 나온 기록 홈은 처음 4칸(`RecentFeats visible`, 기본 6) ③ 끝난 경기가 하나뿐이면 PC 에서 경기 카드 옆에 다음 경기(`GameDayBoard side`). 폰 홈 길이 약 3,080 → 2,900px, PC 2,920 → 2,440px. GA4 변화 없음. 업데이트 소식 글. main 배포.
 - 2026-12-07 (이번 시즌 첫 화면 = 일정): 사용자 "이번 시즌 메뉴 첫 화면도 정리". 홈과 겹치지 않게 일정 화면 자체를 줄임: 달 칩 10개 줄 → `MonthStepper`(‹ 12월 ›, 경기 있는 달만), 앞으로의 경기도 오늘부터 5일만(`lib/games splitFutureDays·SCHEDULE_UPCOMING_DAYS`, 아래 "다음 경기 N일 더 보기", ?date= 가 접힌 날이면 펼침) — 지난 경기 2일 접기는 그대로. GA4 filter_change screen=schedule filter=future value=open(새 매개변수 없음). 업데이트 소식 글. main 배포.
 - 2026-12-07 (54-0 첫 화면): 사용자 "54-0 메뉴 첫 화면도 정리". 순서 = 제목(한 줄 설명 짧게, "이번 주 순위 보기" 링크 삭제) → 다섯 칸·라운드 줄 → 슬롯머신 → (후보) → 게임 방법(접힘) → 전체 기록 `GameStatsStrip`(첫 라운드만, 위에서 아래로) → 주간 순위 접힌 줄. GA4 변화 없음(rules·ranking open/close 그대로). 업데이트 소식 글. main 배포.
 - 2026-12-07 (선수 메뉴 첫 화면): 사용자 "선수 메뉴 첫 화면도 정리". 큰 검색창 아래 `PlayerShortcuts`(최근 경기 활약 = /search-hot.json, 즐겨찾기, 최근 본 선수 — 줄마다 최대 8명, 없는 줄은 숨김, 이름·사진은 검색 색인) → 팀 로고 줄(필터 시트 안에 있던 팀 고르기를 밖으로, 시트에서는 뺌) → 필터 → 그리드. 그리드 아래 종합 등급 설명 글은 삭제(나열 순서 옆 ⓘ). `PlayerSearch loadHot` export. GA4 새 이벤트 `players_shortcut`(place hot·favorite·recent, player_no — 이미 등록된 매개변수). 업데이트 소식 글. main 배포.

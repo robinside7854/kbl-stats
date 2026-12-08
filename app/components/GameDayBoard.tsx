@@ -38,6 +38,7 @@ export default function GameDayBoard({ day, next, seasonCode, teams, streaks = {
   const games = useMemo(() => myTeamsFirst(day.games, myCodes), [day.games, myCodes]);
   const nextGames = useMemo(() => (next ? myTeamsFirst(next.games, myCodes) : []), [next, myCodes]);
 
+  const side = games.length === 1 && !!next && nextGames.length > 0;
   return (
     <section aria-labelledby="games-title" className="mx-auto mt-6 max-w-page px-4">
       <div className="flex items-center justify-between gap-2">
@@ -52,7 +53,9 @@ export default function GameDayBoard({ day, next, seasonCode, teams, streaks = {
           전체 일정 <IconChevronRight size={16} />
         </Link>
       </div>
-      <ul className={`mt-3 grid items-start gap-3 md:grid-cols-2 ${games.length >= 3 ? "xl:grid-cols-3" : ""}`}>
+      {/* 끝난 경기가 하나뿐이면 PC 에서 그 옆 빈칸에 다음 경기 (2026-12-08 홈 첫 화면 정리) */}
+      <div className={side ? "md:grid md:grid-cols-2 md:items-start md:gap-3" : ""}>
+      <ul className={`mt-3 grid items-start gap-3 ${side ? "" : "md:grid-cols-2"} ${games.length >= 3 ? "xl:grid-cols-3" : ""}`}>
         {games.map((g) => (
           <li key={g.gmkey}>
             <GameCard
@@ -72,7 +75,7 @@ export default function GameDayBoard({ day, next, seasonCode, teams, streaks = {
             <span className="whitespace-nowrap">다음 경기 · {gameDayLabel(next.date)}</span>
           </p>
           {/* 한 경기 = 두 줄: 시각·경기장 + 내 응원팀 꼬리표 / 홈 vs 원정(연승 꼬리표). 경기 승리 확률은 2026-10-17 사용자 결정으로 사이트 전체에서 뺌 */}
-          <ul className="mt-1 divide-y divide-line md:grid md:grid-cols-2 md:gap-x-6 md:divide-y-0 xl:grid-cols-3">
+          <ul className={`mt-1 divide-y divide-line ${side ? "" : "md:grid md:grid-cols-2 md:gap-x-6 md:divide-y-0 xl:grid-cols-3"}`}>
             {nextGames.map((g) => {
               const away = teamInfoOf(teams, g.away.teamCode, g.away.name);
               const home = teamInfoOf(teams, g.home.teamCode, g.home.name);
@@ -111,6 +114,7 @@ export default function GameDayBoard({ day, next, seasonCode, teams, streaks = {
           </ul>
         </div>
       )}
+      </div>
     </section>
   );
 }

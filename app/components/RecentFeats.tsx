@@ -25,14 +25,18 @@ function LevelTag({ level }: { level: FeatLevel }) {
   );
 }
 
-export default function RecentFeats({ feats, latestDate }: { feats: RecentFeat[]; latestDate: string }) {
+/**
+ * embedded: 홈에서 팀 순위와 한 줄(PC 두 칸)로 놓일 때 — 바깥 여백·폭은 부모가 정하고 PC 에서도 한 칸짜리 목록 (2026-12-08)
+ * visible: 처음 보이는 칸 수 (홈은 4)
+ */
+export default function RecentFeats({ feats, latestDate, embedded = false, visible = FEATS_VISIBLE }: { feats: RecentFeat[]; latestDate: string; embedded?: boolean; visible?: number }) {
   const [open, setOpen] = useState(false);
   if (feats.length === 0) return null;
-  const shown = open ? feats : feats.slice(0, FEATS_VISIBLE);
-  const rest = feats.length - FEATS_VISIBLE;
+  const shown = open ? feats : feats.slice(0, visible);
+  const rest = feats.length - visible;
 
   return (
-    <section aria-labelledby="feats-title" className="mx-auto mt-8 max-w-page px-4">
+    <section aria-labelledby="feats-title" className={embedded ? "mt-8 min-w-0 lg:mt-0" : "mx-auto mt-8 max-w-page px-4"}>
       <div className="flex items-baseline justify-between gap-2">
         <h2 id="feats-title" className="text-h2 font-bold">
           새로 나온 기록
@@ -40,7 +44,7 @@ export default function RecentFeats({ feats, latestDate }: { feats: RecentFeat[]
         <p className="text-sub text-ink-3">최근 7일 경기</p>
       </div>
       {/* 한 상자 안 줄 나눔 (2026-10-16 디자인 정리 M2: 기록마다 카드였던 것). 칸 사이 선 = 칸마다 1px 바깥 테두리(ring) — 상자 가장자리는 overflow 로 잘린다 */}
-      <ul className="surface-card mt-3 grid overflow-hidden rounded-container md:grid-cols-2 xl:grid-cols-3">
+      <ul className={`surface-card mt-3 grid overflow-hidden rounded-container md:grid-cols-2 ${embedded ? "lg:grid-cols-1" : "xl:grid-cols-3"}`}>
         {shown.map((f) => {
           // 2026-10-17 사용자 "세로로 너무 김" → 한 칸 두 줄: ① 이름·팀·날짜 ② 첫 기록 + 단계 (+ 맥락이 있으면 ③ 아래 줄, 2026-11-05 자르지 않게). 기록이 더 있으면 "외 N개", 경기 결과 줄은 뺐다(누르면 선수 페이지)
           const [first, ...more] = f.lines;
