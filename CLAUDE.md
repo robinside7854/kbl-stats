@@ -352,7 +352,8 @@ kbl-stats/
   | fan_add / fan_remove | team_code | 팀 페이지 "응원하기"(내 응원팀에 더하기·빼기, 지금 팀만) |
   | filter_change (팬·주간 순위) | screen=likes filter=tab value=fans · screen=game_ranking filter=week(this/last) | 좋아요 순위 "팀 팬 수" 보기 / 54-0 주간 순위 이번 주·지난주 |
   | filter_change (기록·팀 정리, 2026-10-06) | screen=leaders filter=more_categories(open/close) · screen=teams filter=view(card/table)·season · screen=records_awards filter=season · screen=records filter=tab value=leaders | 리더보드 "다른 부문" 펼침 / 팀 화면 카드·표 전환과 표 시즌 / 수상 탭 시즌 어워즈 시즌 / 기록 메뉴 시즌별 탭 |
-  | filter_change (팀·좋아요) | screen=team filter=season·leader·history(open/close — 시즌별 성적 표 펼침)·awards(open/close — 수상 더 보기) · screen=likes filter=tab(player/fans) · screen=teams filter=tab(now/past) | 팀 페이지 로스터 시즌·팀 통산 기록 부문 / 좋아요 순위 선수·팀 팬 수 / 모든 팀 지금 팀·추억의 팀 |
+  | filter_change (내 계정, 2026-12-08) | screen=me filter=favorites value=more | 내 계정 즐겨찾기 "더 보기" (내 소식은 screen=notifications) |
+| filter_change (팀·좋아요) | screen=team filter=season·leader·history(open/close — 시즌별 성적 표 펼침)·awards(open/close — 수상 더 보기) · screen=likes filter=tab(player/fans) · screen=teams filter=tab(now/past) | 팀 페이지 로스터 시즌·팀 통산 기록 부문 / 좋아요 순위 선수·팀 팬 수 / 모든 팀 지금 팀·추억의 팀 |
   | nav_click(menu "로그인"·"내 계정") | | 헤더 계정 버튼 |
   | contact_click | (없음) | 푸터 문의 이메일 누르기 |
   | official_link_click | place(boxscore/footer), game_key | KBL 공홈 링크 (박스스코어 창 "KBL 공홈 경기 기록"·푸터 "KBL 공식 홈페이지", 주소는 site.json officialSite — 2026-10-17) |
@@ -429,6 +430,7 @@ kbl-stats/
 - 요청 간격 없이 반복 호출
 
 ## 세션 로그
+- 2026-12-08 (내 계정 즐겨찾기): 사용자 "즐겨찾기 목록을 내 계정에서 찾기 힘들다, 내 계정 정리" → /me 에 즐겨찾기 목록(`FavoritesView screen="me"` — 내 소식과 같은 목록·별 해제, 로그인 전·로그인 꺼진 빌드도 이 브라우저 것), 순서 요약(닉네임 배지·로그인 회사·즐겨찾기/응원팀/로그인 수) → (닉네임 없으면 닉네임·응원팀) → 즐겨찾기 → 54-0 내 기록 → 닉네임·응원팀 → 로그인 연결 → 관리자 → 로그아웃·탈퇴. 옛 "즐겨찾기 N명 · 홈에서 보기" 카드 삭제. GA4 filter_change screen=me favorites=more(새 매개변수 없음). 업데이트 소식 글. main 배포.
 - 2026-12-08 (홈 첫 화면 2차): 사용자 "홈 메뉴 첫 화면도 정리". ① 팀 순위 + 새로 나온 기록을 한 상자(`HomeView`)에 — PC(lg) 두 칸 나란히, 폰 위아래(`HomeStandings·RecentFeats embedded`) ② 새로 나온 기록 홈은 처음 4칸(`RecentFeats visible`, 기본 6) ③ 끝난 경기가 하나뿐이면 PC 에서 경기 카드 옆에 다음 경기(`GameDayBoard side`). 폰 홈 길이 약 3,080 → 2,900px, PC 2,920 → 2,440px. GA4 변화 없음. 업데이트 소식 글. main 배포.
 - 2026-12-07 (이번 시즌 첫 화면 = 일정): 사용자 "이번 시즌 메뉴 첫 화면도 정리". 홈과 겹치지 않게 일정 화면 자체를 줄임: 달 칩 10개 줄 → `MonthStepper`(‹ 12월 ›, 경기 있는 달만), 앞으로의 경기도 오늘부터 5일만(`lib/games splitFutureDays·SCHEDULE_UPCOMING_DAYS`, 아래 "다음 경기 N일 더 보기", ?date= 가 접힌 날이면 펼침) — 지난 경기 2일 접기는 그대로. GA4 filter_change screen=schedule filter=future value=open(새 매개변수 없음). 업데이트 소식 글. main 배포.
 - 2026-12-07 (54-0 첫 화면): 사용자 "54-0 메뉴 첫 화면도 정리". 순서 = 제목(한 줄 설명 짧게, "이번 주 순위 보기" 링크 삭제) → 다섯 칸·라운드 줄 → 슬롯머신 → (후보) → 게임 방법(접힘) → 전체 기록 `GameStatsStrip`(첫 라운드만, 위에서 아래로) → 주간 순위 접힌 줄. GA4 변화 없음(rules·ranking open/close 그대로). 업데이트 소식 글. main 배포.

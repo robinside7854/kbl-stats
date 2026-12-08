@@ -1,5 +1,5 @@
 "use client";
-// 즐겨찾기 — 2026-12-07 내 소식(/notifications) 위쪽으로 합침(옛 /favorites 화면, 2026-10-17 사용자: 홈 가운데 줄 대신 헤더 별 버튼으로 따로 보기). 옛 홈 FavoritesStrip.
+// 즐겨찾기 — 2026-12-08 내 계정(/me)에도 같은 목록. 2026-12-07 내 소식(/notifications) 위쪽으로 합침(옛 /favorites 화면, 2026-10-17 사용자: 홈 가운데 줄 대신 헤더 별 버튼으로 따로 보기). 옛 홈 FavoritesStrip.
 // 목록은 useFavorites(이 브라우저 + 로그인하면 계정), 이름·사진·팀 색은 우리 정적 파일 /search-index.json 에서 찾는다.
 // GA4: 별 해제 favorite_remove(player_no), 들어오는 길은 헤더 nav_click menu=즐겨찾기 place=top
 import { useEffect, useState } from "react";
@@ -18,7 +18,8 @@ import { trackEvent, trackFilters } from "./track";
 /** 처음 보이는 수 (내 소식 화면 위쪽이라 길어지지 않게) */
 const VISIBLE = 6;
 
-export default function FavoritesView() {
+/** screen: GA 화면 이름(내 소식 notifications · 내 계정 me), titleId: 제목 id (한 화면에 하나) — 2026-12-08 내 계정에도 */
+export default function FavoritesView({ screen = "notifications", titleId = "favorites-title" }: { screen?: string; titleId?: string }) {
   const [all, setAll] = useState(false);
   const { list, ready, toggle } = useFavorites();
   const [index, setIndex] = useState<Map<string, SearchEntry> | null>(null);
@@ -34,7 +35,7 @@ export default function FavoritesView() {
 
   return (
     <>
-      <h2 id="favorites-title" className="flex items-center gap-2 text-h2 font-bold">
+      <h2 id={titleId} className="flex items-center gap-2 text-h2 font-bold">
         <IconStar size={20} filled className="text-[var(--grade-s)]" />
         즐겨찾기
         {entries.length > 0 && <span className="text-body font-medium text-ink-3">{entries.length}명</span>}
@@ -89,7 +90,7 @@ export default function FavoritesView() {
           type="button"
           onClick={() => {
             setAll(true);
-            trackFilters("notifications", { favorites: "more" });
+            trackFilters(screen, { favorites: "more" });
           }}
           className="focus-ring mt-2 flex h-11 w-full cursor-pointer items-center justify-center rounded-control border border-line text-sub font-semibold text-ink-2 transition-colors duration-200 hover:bg-surface-2"
         >
