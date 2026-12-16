@@ -2,7 +2,7 @@
   "seasonCode": 49,
   "seasonLabel": "2026-2027",
   "gameType": "regular",
-  "fetchedAt": "2026-12-15T13:27:02.387Z",
+  "fetchedAt": "2026-12-16T13:26:53.337Z",
   "coverage": {
     "advanced": true,
     "plusMinus": true,
@@ -630,57 +630,57 @@
       "weightKg": 93,
       "backNumber": "23",
       "draft": null,
-      "games": 21,
-      "wins": 9,
+      "games": 22,
+      "wins": 10,
       "losses": 12,
-      "minutes": 580,
-      "points": 423,
-      "fgm": 152,
-      "fga": 326,
-      "fgPct": 46.62576687116564,
-      "tpm": 46,
-      "tpa": 129,
-      "tpPct": 35.65891472868217,
-      "twoPm": 106,
-      "twoPa": 197,
-      "twoPPct": 53.80710659898477,
-      "ftm": 73,
-      "fta": 88,
-      "ftPct": 82.95454545454545,
-      "dunks": 8,
-      "oreb": 15,
-      "dreb": 114,
-      "reb": 129,
-      "ast": 45,
-      "stl": 23,
-      "blk": 11,
-      "tov": 57,
+      "minutes": 616,
+      "points": 449,
+      "fgm": 161,
+      "fga": 345,
+      "fgPct": 46.666666666666664,
+      "tpm": 50,
+      "tpa": 135,
+      "tpPct": 37.03703703703704,
+      "twoPm": 111,
+      "twoPa": 210,
+      "twoPPct": 52.85714285714286,
+      "ftm": 77,
+      "fta": 93,
+      "ftPct": 82.79569892473118,
+      "dunks": 9,
+      "oreb": 21,
+      "dreb": 127,
+      "reb": 148,
+      "ast": 51,
+      "stl": 24,
+      "blk": 12,
+      "tov": 63,
       "goodDef": 1,
-      "fouls": 37,
-      "doubleDoubles": 6,
+      "fouls": 39,
+      "doubleDoubles": 7,
       "tripleDoubles": 0,
-      "plusMinus": -44,
+      "plusMinus": -38,
       "screenAst": 5,
-      "deflections": 14,
-      "per": 26.54714704361317,
-      "offRtg": 108.33620180959873,
-      "defRtg": 120.73357721515931,
-      "netRtg": -12.397375405560567,
-      "efgPct": 53.680981595092,
-      "tsPct": 57.98969072164948,
-      "astPct": 14.331210191082,
-      "astTo": 0.7894736842105263,
-      "astRatio": 9.641755227973945,
-      "orebPct": 3.211991434689,
-      "drebPct": 22.529644268774,
-      "rebPct": 13.257965056526,
-      "usgPct": 171.41417097518942,
-      "usgPctRaw": 34.282834195037886,
-      "pace": 73.2611894500948,
-      "tovPct": 13.516077017926586,
-      "toRatio": 14.598495279307631,
-      "pie": 33.99289700659563,
-      "poss": 1064.7552,
+      "deflections": 15,
+      "per": 27.333225125791266,
+      "offRtg": 109.2980775222783,
+      "defRtg": 119.69307503745064,
+      "netRtg": -10.394997515172326,
+      "efgPct": 53.91304347826,
+      "tsPct": 58.17267827529022,
+      "astPct": 15.407854984894,
+      "astTo": 0.8095238095238095,
+      "astRatio": 10.201632261161786,
+      "orebPct": 4.259634888438,
+      "drebPct": 23.431734317343,
+      "rebPct": 14.299516908212,
+      "usgPct": 171.97891446259462,
+      "usgPctRaw": 34.39578289251892,
+      "pace": 73.26727479305308,
+      "tovPct": 14.033680834001602,
+      "toRatio": 15.335810431856421,
+      "pie": 34.677419354838705,
+      "poss": 1129.1136,
       "seasonHighs": {
         "pts": {
           "value": 35,
@@ -752,31 +752,31 @@
           "seasonCode": 49
         },
         "oreb": {
-          "value": 3,
-          "date": "2026-12-11",
-          "opponentTeamCode": "55",
+          "value": 6,
+          "date": "2026-12-16",
+          "opponentTeamCode": "70",
           "times": 1,
           "seasonCode": 49
         },
         "dreb": {
-          "value": 10,
-          "date": "2026-12-06",
-          "opponentTeamCode": "06",
+          "value": 13,
+          "date": "2026-12-16",
+          "opponentTeamCode": "70",
           "times": 1,
           "seasonCode": 49
         },
         "reb": {
-          "value": 11,
-          "date": "2026-12-11",
-          "opponentTeamCode": "55",
-          "times": 2,
+          "value": 19,
+          "date": "2026-12-16",
+          "opponentTeamCode": "70",
+          "times": 1,
           "seasonCode": 49
         },
         "ast": {
           "value": 6,
-          "date": "2026-10-31",
-          "opponentTeamCode": "16",
-          "times": 1,
+          "date": "2026-12-16",
+          "opponentTeamCode": "70",
+          "times": 2,
           "seasonCode": 49
         },
         "stl": {
@@ -796,20 +796,20 @@
       },
       "shotZones": {
         "total": {
-          "attempts": 326,
-          "made": 152
+          "attempts": 345,
+          "made": 161
         },
         "zones": {
           "rim": {
-            "a": 52,
-            "m": 34
+            "a": 57,
+            "m": 36
           },
           "paint": {
-            "a": 120,
-            "m": 61
+            "a": 126,
+            "m": 64
           },
           "mid": {
-            "a": 23,
+            "a": 25,
             "m": 11
           },
           "corner3": {
@@ -817,8 +817,8 @@
             "m": 1
           },
           "arc3": {
-            "a": 125,
-            "m": 45
+            "a": 131,
+            "m": 49
           }
         },
         "offenseType": "insideOut",
@@ -1290,57 +1290,57 @@
       "weightKg": 116,
       "backNumber": "36",
       "draft": null,
-      "games": 21,
-      "wins": 9,
+      "games": 22,
+      "wins": 10,
       "losses": 12,
-      "minutes": 654,
-      "points": 382,
-      "fgm": 164,
-      "fga": 268,
-      "fgPct": 61.19402985074627,
+      "minutes": 668,
+      "points": 388,
+      "fgm": 167,
+      "fga": 271,
+      "fgPct": 61.62361623616236,
       "tpm": 2,
       "tpa": 8,
       "tpPct": 25,
-      "twoPm": 162,
-      "twoPa": 260,
-      "twoPPct": 62.30769230769231,
+      "twoPm": 165,
+      "twoPa": 263,
+      "twoPPct": 62.737642585551335,
       "ftm": 52,
       "fta": 115,
       "ftPct": 45.21739130434783,
-      "dunks": 45,
-      "oreb": 109,
-      "dreb": 156,
-      "reb": 265,
+      "dunks": 46,
+      "oreb": 111,
+      "dreb": 160,
+      "reb": 271,
       "ast": 42,
       "stl": 16,
-      "blk": 14,
-      "tov": 49,
+      "blk": 16,
+      "tov": 52,
       "goodDef": 1,
-      "fouls": 66,
+      "fouls": 70,
       "doubleDoubles": 14,
       "tripleDoubles": 0,
-      "plusMinus": -7,
+      "plusMinus": -3,
       "screenAst": 22,
       "deflections": 7,
-      "per": 30.74885379521141,
-      "offRtg": 153.87342098478987,
-      "defRtg": 122.25148415822417,
-      "netRtg": 31.62193682656572,
-      "efgPct": 61.567164179104,
-      "tsPct": 59.94978028876334,
-      "astPct": 10.526315789473,
-      "astTo": 0.8571428571428571,
-      "astRatio": 10.25390625,
-      "orebPct": 20.921305182341,
-      "drebPct": 27.036395147313,
-      "rebPct": 24.134790528233,
-      "usgPct": 129.86095410354963,
-      "usgPctRaw": 25.972190820709926,
-      "pace": 73.30194192562405,
-      "tovPct": 13.329706202393908,
-      "toRatio": 19.73769012632122,
-      "pie": 31.09730848861284,
-      "poss": 1208.0256,
+      "per": 30.777675207704398,
+      "offRtg": 153.90962173140392,
+      "defRtg": 121.83765071342074,
+      "netRtg": 32.071971017983174,
+      "efgPct": 61.992619926199,
+      "tsPct": 60.32338308457712,
+      "astPct": 10.294117647058,
+      "astTo": 0.8076923076923077,
+      "astRatio": 10.105871029836381,
+      "orebPct": 20.943396226415,
+      "drebPct": 26.981450252951,
+      "rebPct": 24.131789848619,
+      "usgPct": 129.4417650645823,
+      "usgPctRaw": 25.88835301291646,
+      "pace": 73.30078191661885,
+      "tovPct": 13.918629550321198,
+      "toRatio": 20.627062706270625,
+      "pie": 30.82219522073714,
+      "poss": 1232.7552,
       "seasonHighs": {
         "pts": {
           "value": 27,
@@ -1359,9 +1359,9 @@
           "pct": 76.5
         },
         "fgPct": {
-          "value": 90.9090909090909,
-          "date": "2026-10-05",
-          "opponentTeamCode": "10",
+          "value": 100,
+          "date": "2026-12-16",
+          "opponentTeamCode": "70",
           "times": 1,
           "seasonCode": 49
         },
@@ -1373,9 +1373,9 @@
           "seasonCode": 49
         },
         "twoPPct": {
-          "value": 90,
-          "date": "2026-10-05",
-          "opponentTeamCode": "10",
+          "value": 100,
+          "date": "2026-12-16",
+          "opponentTeamCode": "70",
           "times": 1,
           "seasonCode": 49
         },
@@ -1456,17 +1456,17 @@
       },
       "shotZones": {
         "total": {
-          "attempts": 267,
-          "made": 164
+          "attempts": 270,
+          "made": 167
         },
         "zones": {
           "rim": {
-            "a": 110,
-            "m": 72
+            "a": 112,
+            "m": 74
           },
           "paint": {
-            "a": 138,
-            "m": 86
+            "a": 139,
+            "m": 87
           },
           "mid": {
             "a": 10,
@@ -2394,57 +2394,57 @@
         "round": 1,
         "pick": 1
       },
-      "games": 21,
-      "wins": 9,
+      "games": 22,
+      "wins": 10,
       "losses": 12,
-      "minutes": 687,
-      "points": 336,
-      "fgm": 124,
-      "fga": 256,
-      "fgPct": 48.4375,
-      "tpm": 51,
-      "tpa": 120,
-      "tpPct": 42.5,
-      "twoPm": 73,
-      "twoPa": 136,
-      "twoPPct": 53.67647058823529,
-      "ftm": 37,
-      "fta": 51,
-      "ftPct": 72.54901960784314,
+      "minutes": 722,
+      "points": 345,
+      "fgm": 126,
+      "fga": 265,
+      "fgPct": 47.54716981132076,
+      "tpm": 52,
+      "tpa": 125,
+      "tpPct": 41.6,
+      "twoPm": 74,
+      "twoPa": 140,
+      "twoPPct": 52.85714285714286,
+      "ftm": 41,
+      "fta": 55,
+      "ftPct": 74.54545454545455,
       "dunks": 0,
       "oreb": 11,
-      "dreb": 50,
-      "reb": 61,
-      "ast": 172,
-      "stl": 18,
-      "blk": 1,
-      "tov": 60,
+      "dreb": 54,
+      "reb": 65,
+      "ast": 178,
+      "stl": 19,
+      "blk": 2,
+      "tov": 62,
       "goodDef": 7,
-      "fouls": 43,
+      "fouls": 45,
       "doubleDoubles": 9,
       "tripleDoubles": 0,
-      "plusMinus": -35,
+      "plusMinus": -26,
       "screenAst": 1,
       "deflections": 15,
-      "per": 22.23893268647665,
-      "offRtg": 106.8898118739311,
-      "defRtg": 121.98532272596961,
-      "netRtg": -15.09551085203851,
-      "efgPct": 58.3984375,
-      "tsPct": 60.3361585979026,
-      "astPct": 37.802197802197,
-      "astTo": 2.8666666666666667,
-      "astRatio": 33.696418775957994,
-      "orebPct": 2.022058823529,
-      "drebPct": 8.375209380234,
-      "rebPct": 5.346187554776,
-      "usgPct": 115.40769839321274,
-      "usgPctRaw": 23.08153967864255,
-      "pace": 72.86508283808368,
-      "tovPct": 17.72840089823898,
-      "toRatio": 19.087466406059125,
-      "pie": 26.963562753036438,
-      "poss": 1253.0688,
+      "per": 21.839345928218393,
+      "offRtg": 105.63639035861259,
+      "defRtg": 121.33317724643196,
+      "netRtg": -15.69678688781937,
+      "efgPct": 57.358490566037,
+      "tsPct": 59.64730290456431,
+      "astPct": 36.929460580912,
+      "astTo": 2.870967741935484,
+      "astRatio": 33.63567649281935,
+      "orebPct": 1.933216168717,
+      "drebPct": 8.585055643879,
+      "rebPct": 5.425709515859,
+      "usgPct": 114.30505650158827,
+      "usgPctRaw": 22.861011300317653,
+      "pace": 72.74165088456742,
+      "tovPct": 17.65375854214123,
+      "toRatio": 18.983931020968058,
+      "pie": 26.155021000381826,
+      "poss": 1312.5504,
       "seasonHighs": {
         "pts": {
           "value": 26,
@@ -2510,9 +2510,9 @@
         },
         "ftPct": {
           "value": 100,
-          "date": "2026-12-13",
-          "opponentTeamCode": "64",
-          "times": 7,
+          "date": "2026-12-16",
+          "opponentTeamCode": "70",
+          "times": 8,
           "seasonCode": 49
         },
         "oreb": {
@@ -2552,37 +2552,37 @@
         },
         "blk": {
           "value": 1,
-          "date": "2026-12-04",
-          "opponentTeamCode": "35",
-          "times": 1,
+          "date": "2026-12-16",
+          "opponentTeamCode": "70",
+          "times": 2,
           "seasonCode": 49
         }
       },
       "shotZones": {
         "total": {
-          "attempts": 256,
-          "made": 124
+          "attempts": 265,
+          "made": 126
         },
         "zones": {
           "rim": {
-            "a": 26,
+            "a": 27,
             "m": 19
           },
           "paint": {
-            "a": 72,
+            "a": 73,
             "m": 39
           },
           "mid": {
-            "a": 38,
-            "m": 15
+            "a": 40,
+            "m": 16
           },
           "corner3": {
             "a": 7,
             "m": 3
           },
           "arc3": {
-            "a": 113,
-            "m": 48
+            "a": 118,
+            "m": 49
           }
         },
         "offenseType": "insideOut",
@@ -4147,6 +4147,230 @@
       }
     },
     {
+      "playerNo": "290776",
+      "nameKo": "허웅",
+      "nameEn": "HEO UNG",
+      "teamCode": "60",
+      "teamName": "부산 KCC",
+      "teamShort": "KCC",
+      "isForeign": false,
+      "position": "G",
+      "positionLabel": "가드",
+      "positionGroup": "G",
+      "nationality": "domestic",
+      "heightCm": 185,
+      "weightKg": 80,
+      "backNumber": "3",
+      "draft": {
+        "year": 2014,
+        "round": 1,
+        "pick": 5
+      },
+      "games": 20,
+      "wins": 10,
+      "losses": 10,
+      "minutes": 652,
+      "points": 266,
+      "fgm": 97,
+      "fga": 214,
+      "fgPct": 45.32710280373832,
+      "tpm": 38,
+      "tpa": 116,
+      "tpPct": 32.758620689655174,
+      "twoPm": 59,
+      "twoPa": 98,
+      "twoPPct": 60.204081632653065,
+      "ftm": 34,
+      "fta": 40,
+      "ftPct": 85,
+      "dunks": 0,
+      "oreb": 7,
+      "dreb": 61,
+      "reb": 68,
+      "ast": 62,
+      "stl": 9,
+      "blk": 3,
+      "tov": 36,
+      "goodDef": 6,
+      "fouls": 43,
+      "doubleDoubles": 0,
+      "tripleDoubles": 0,
+      "plusMinus": -8,
+      "screenAst": 1,
+      "deflections": 13,
+      "per": 15.270218474511307,
+      "offRtg": 106.3251470964441,
+      "defRtg": 119.90239711407104,
+      "netRtg": -13.577250017626934,
+      "efgPct": 54.205607476635,
+      "tsPct": 57.42659758203799,
+      "astPct": 13.478260869565,
+      "astTo": 1.7222222222222223,
+      "astRatio": 18.810679611650485,
+      "orebPct": 1.346153846153,
+      "drebPct": 10.758377425044,
+      "rebPct": 6.255749770009,
+      "usgPct": 95.46777784120097,
+      "usgPctRaw": 19.093555568240195,
+      "pace": 73.49721732464545,
+      "tovPct": 13.452914798206278,
+      "toRatio": 14.389869531849577,
+      "pie": 16.926315789473684,
+      "poss": 1197.6192,
+      "seasonHighs": {
+        "pts": {
+          "value": 27,
+          "date": "2026-11-08",
+          "opponentTeamCode": "50",
+          "times": 1,
+          "seasonCode": 49
+        },
+        "fgm": {
+          "value": 11,
+          "date": "2026-11-08",
+          "opponentTeamCode": "50",
+          "times": 1,
+          "seasonCode": 49,
+          "attempts": 15,
+          "pct": 73.3
+        },
+        "fgPct": {
+          "value": 73.33333333333333,
+          "date": "2026-11-08",
+          "opponentTeamCode": "50",
+          "times": 1,
+          "seasonCode": 49
+        },
+        "twoPm": {
+          "value": 10,
+          "date": "2026-11-08",
+          "opponentTeamCode": "50",
+          "times": 1,
+          "seasonCode": 49
+        },
+        "twoPPct": {
+          "value": 100,
+          "date": "2026-10-31",
+          "opponentTeamCode": "16",
+          "times": 1,
+          "seasonCode": 49
+        },
+        "tpm": {
+          "value": 5,
+          "date": "2026-10-27",
+          "opponentTeamCode": "55",
+          "times": 1,
+          "seasonCode": 49,
+          "attempts": 6,
+          "pct": 83.3
+        },
+        "tpPct": {
+          "value": 83.33333333333333,
+          "date": "2026-10-27",
+          "opponentTeamCode": "55",
+          "times": 1,
+          "seasonCode": 49
+        },
+        "ftm": {
+          "value": 7,
+          "date": "2026-12-06",
+          "opponentTeamCode": "06",
+          "times": 1,
+          "seasonCode": 49,
+          "attempts": 7,
+          "pct": 100
+        },
+        "ftPct": {
+          "value": 100,
+          "date": "2026-12-16",
+          "opponentTeamCode": "70",
+          "times": 8,
+          "seasonCode": 49
+        },
+        "oreb": {
+          "value": 2,
+          "date": "2026-11-14",
+          "opponentTeamCode": "55",
+          "times": 1,
+          "seasonCode": 49
+        },
+        "dreb": {
+          "value": 9,
+          "date": "2026-12-09",
+          "opponentTeamCode": "35",
+          "times": 1,
+          "seasonCode": 49
+        },
+        "reb": {
+          "value": 9,
+          "date": "2026-12-09",
+          "opponentTeamCode": "35",
+          "times": 2,
+          "seasonCode": 49
+        },
+        "ast": {
+          "value": 8,
+          "date": "2026-12-09",
+          "opponentTeamCode": "35",
+          "times": 1,
+          "seasonCode": 49
+        },
+        "stl": {
+          "value": 2,
+          "date": "2026-11-08",
+          "opponentTeamCode": "50",
+          "times": 2,
+          "seasonCode": 49
+        },
+        "blk": {
+          "value": 1,
+          "date": "2026-12-11",
+          "opponentTeamCode": "55",
+          "times": 3,
+          "seasonCode": 49
+        }
+      },
+      "shotZones": {
+        "total": {
+          "attempts": 214,
+          "made": 97
+        },
+        "zones": {
+          "rim": {
+            "a": 16,
+            "m": 10
+          },
+          "paint": {
+            "a": 56,
+            "m": 36
+          },
+          "mid": {
+            "a": 24,
+            "m": 11
+          },
+          "corner3": {
+            "a": 14,
+            "m": 4
+          },
+          "arc3": {
+            "a": 104,
+            "m": 36
+          }
+        },
+        "offenseType": "shooter",
+        "corners": {
+          "left": {
+            "a": 5,
+            "m": 2
+          },
+          "right": {
+            "a": 9,
+            "m": 2
+          }
+        }
+      }
+    },
+    {
       "playerNo": "291333",
       "nameKo": "아이재아 힉스",
       "nameEn": "Isaiah Hicks",
@@ -4582,230 +4806,6 @@
           "right": {
             "a": 0,
             "m": 0
-          }
-        }
-      }
-    },
-    {
-      "playerNo": "290776",
-      "nameKo": "허웅",
-      "nameEn": "HEO UNG",
-      "teamCode": "60",
-      "teamName": "부산 KCC",
-      "teamShort": "KCC",
-      "isForeign": false,
-      "position": "G",
-      "positionLabel": "가드",
-      "positionGroup": "G",
-      "nationality": "domestic",
-      "heightCm": 185,
-      "weightKg": 80,
-      "backNumber": "3",
-      "draft": {
-        "year": 2014,
-        "round": 1,
-        "pick": 5
-      },
-      "games": 19,
-      "wins": 9,
-      "losses": 10,
-      "minutes": 622,
-      "points": 254,
-      "fgm": 93,
-      "fga": 203,
-      "fgPct": 45.812807881773395,
-      "tpm": 36,
-      "tpa": 109,
-      "tpPct": 33.02752293577982,
-      "twoPm": 57,
-      "twoPa": 94,
-      "twoPPct": 60.63829787234043,
-      "ftm": 32,
-      "fta": 38,
-      "ftPct": 84.21052631578947,
-      "dunks": 0,
-      "oreb": 7,
-      "dreb": 59,
-      "reb": 66,
-      "ast": 60,
-      "stl": 9,
-      "blk": 3,
-      "tov": 34,
-      "goodDef": 6,
-      "fouls": 41,
-      "doubleDoubles": 0,
-      "tripleDoubles": 0,
-      "plusMinus": -12,
-      "screenAst": 1,
-      "deflections": 12,
-      "per": 15.572298040056841,
-      "offRtg": 107.24032641591008,
-      "defRtg": 120.05116591175977,
-      "netRtg": -12.810839495849699,
-      "efgPct": 54.679802955665,
-      "tsPct": 57.80083742945567,
-      "astPct": 13.60544217687,
-      "astTo": 1.7647058823529411,
-      "astRatio": 19.125334693357132,
-      "orebPct": 1.414141414141,
-      "drebPct": 10.966542750929,
-      "rebPct": 6.389157792836,
-      "usgPct": 95.03191202469063,
-      "usgPctRaw": 19.006382404938126,
-      "pace": 73.54613615036062,
-      "tovPct": 13.40059908560618,
-      "toRatio": 14.355004323389537,
-      "pie": 17.345132743362832,
-      "poss": 1141.3632,
-      "seasonHighs": {
-        "pts": {
-          "value": 27,
-          "date": "2026-11-08",
-          "opponentTeamCode": "50",
-          "times": 1,
-          "seasonCode": 49
-        },
-        "fgm": {
-          "value": 11,
-          "date": "2026-11-08",
-          "opponentTeamCode": "50",
-          "times": 1,
-          "seasonCode": 49,
-          "attempts": 15,
-          "pct": 73.3
-        },
-        "fgPct": {
-          "value": 73.33333333333333,
-          "date": "2026-11-08",
-          "opponentTeamCode": "50",
-          "times": 1,
-          "seasonCode": 49
-        },
-        "twoPm": {
-          "value": 10,
-          "date": "2026-11-08",
-          "opponentTeamCode": "50",
-          "times": 1,
-          "seasonCode": 49
-        },
-        "twoPPct": {
-          "value": 100,
-          "date": "2026-10-31",
-          "opponentTeamCode": "16",
-          "times": 1,
-          "seasonCode": 49
-        },
-        "tpm": {
-          "value": 5,
-          "date": "2026-10-27",
-          "opponentTeamCode": "55",
-          "times": 1,
-          "seasonCode": 49,
-          "attempts": 6,
-          "pct": 83.3
-        },
-        "tpPct": {
-          "value": 83.33333333333333,
-          "date": "2026-10-27",
-          "opponentTeamCode": "55",
-          "times": 1,
-          "seasonCode": 49
-        },
-        "ftm": {
-          "value": 7,
-          "date": "2026-12-06",
-          "opponentTeamCode": "06",
-          "times": 1,
-          "seasonCode": 49,
-          "attempts": 7,
-          "pct": 100
-        },
-        "ftPct": {
-          "value": 100,
-          "date": "2026-12-13",
-          "opponentTeamCode": "64",
-          "times": 7,
-          "seasonCode": 49
-        },
-        "oreb": {
-          "value": 2,
-          "date": "2026-11-14",
-          "opponentTeamCode": "55",
-          "times": 1,
-          "seasonCode": 49
-        },
-        "dreb": {
-          "value": 9,
-          "date": "2026-12-09",
-          "opponentTeamCode": "35",
-          "times": 1,
-          "seasonCode": 49
-        },
-        "reb": {
-          "value": 9,
-          "date": "2026-12-09",
-          "opponentTeamCode": "35",
-          "times": 2,
-          "seasonCode": 49
-        },
-        "ast": {
-          "value": 8,
-          "date": "2026-12-09",
-          "opponentTeamCode": "35",
-          "times": 1,
-          "seasonCode": 49
-        },
-        "stl": {
-          "value": 2,
-          "date": "2026-11-08",
-          "opponentTeamCode": "50",
-          "times": 2,
-          "seasonCode": 49
-        },
-        "blk": {
-          "value": 1,
-          "date": "2026-12-11",
-          "opponentTeamCode": "55",
-          "times": 3,
-          "seasonCode": 49
-        }
-      },
-      "shotZones": {
-        "total": {
-          "attempts": 203,
-          "made": 93
-        },
-        "zones": {
-          "rim": {
-            "a": 16,
-            "m": 10
-          },
-          "paint": {
-            "a": 53,
-            "m": 34
-          },
-          "mid": {
-            "a": 23,
-            "m": 11
-          },
-          "corner3": {
-            "a": 14,
-            "m": 4
-          },
-          "arc3": {
-            "a": 97,
-            "m": 34
-          }
-        },
-        "offenseType": "shooter",
-        "corners": {
-          "left": {
-            "a": 5,
-            "m": 2
-          },
-          "right": {
-            "a": 9,
-            "m": 2
           }
         }
       }
@@ -5938,57 +5938,57 @@
         "round": 1,
         "pick": 2
       },
-      "games": 19,
+      "games": 20,
       "wins": 13,
-      "losses": 6,
-      "minutes": 499,
-      "points": 220,
-      "fgm": 78,
-      "fga": 184,
-      "fgPct": 42.391304347826086,
-      "tpm": 28,
-      "tpa": 90,
-      "tpPct": 31.11111111111111,
-      "twoPm": 50,
-      "twoPa": 94,
-      "twoPPct": 53.191489361702125,
-      "ftm": 36,
-      "fta": 65,
-      "ftPct": 55.38461538461539,
+      "losses": 7,
+      "minutes": 529,
+      "points": 234,
+      "fgm": 83,
+      "fga": 201,
+      "fgPct": 41.29353233830846,
+      "tpm": 30,
+      "tpa": 98,
+      "tpPct": 30.612244897959183,
+      "twoPm": 53,
+      "twoPa": 103,
+      "twoPPct": 51.45631067961165,
+      "ftm": 38,
+      "fta": 69,
+      "ftPct": 55.072463768115945,
       "dunks": 0,
-      "oreb": 8,
-      "dreb": 39,
-      "reb": 47,
-      "ast": 108,
-      "stl": 9,
+      "oreb": 10,
+      "dreb": 41,
+      "reb": 51,
+      "ast": 111,
+      "stl": 11,
       "blk": 2,
-      "tov": 38,
-      "goodDef": 12,
-      "fouls": 43,
+      "tov": 41,
+      "goodDef": 13,
+      "fouls": 45,
       "doubleDoubles": 2,
       "tripleDoubles": 0,
-      "plusMinus": 76,
+      "plusMinus": 67,
       "screenAst": 3,
-      "deflections": 7,
-      "per": 17.06275033377837,
-      "offRtg": 94.46276449574059,
-      "defRtg": 107.16266106319951,
-      "netRtg": -12.699896567458934,
-      "efgPct": 50,
-      "tsPct": 51.74035747883349,
-      "astPct": 36.120401337792,
-      "astTo": 2.8421052631578947,
-      "astRatio": 30.11712214166202,
-      "orebPct": 1.946472019464,
-      "drebPct": 8.904109589041,
-      "rebPct": 5.535924617196,
-      "usgPct": 120.7873833577543,
-      "usgPctRaw": 24.15747667155086,
-      "pace": 70.71495861148199,
-      "tovPct": 15.163607342378292,
-      "toRatio": 16.31629568562792,
-      "pie": 18.96551724137931,
-      "poss": 888.3456,
+      "deflections": 8,
+      "per": 16.547034378541746,
+      "offRtg": 92.90669309345937,
+      "defRtg": 108.0232582136371,
+      "netRtg": -15.116565120177745,
+      "efgPct": 48.756218905472,
+      "tsPct": 50.57053941908713,
+      "astPct": 35.126582278481,
+      "astTo": 2.707317073170732,
+      "astRatio": 28.954507512520866,
+      "orebPct": 2.277904328018,
+      "drebPct": 8.893709327548,
+      "rebPct": 5.666666666666,
+      "usgPct": 124.08878845312726,
+      "usgPctRaw": 24.817757690625452,
+      "pace": 70.70561390253118,
+      "tovPct": 15.053605522103098,
+      "toRatio": 16.278523148853992,
+      "pie": 18.5226019845645,
+      "poss": 941.2224,
       "seasonHighs": {
         "pts": {
           "value": 24,
@@ -6061,9 +6061,9 @@
         },
         "oreb": {
           "value": 2,
-          "date": "2026-12-05",
-          "opponentTeamCode": "66",
-          "times": 1,
+          "date": "2026-12-16",
+          "opponentTeamCode": "60",
+          "times": 2,
           "seasonCode": 49
         },
         "dreb": {
@@ -6088,10 +6088,10 @@
           "seasonCode": 49
         },
         "stl": {
-          "value": 1,
-          "date": "2026-12-13",
-          "opponentTeamCode": "55",
-          "times": 9,
+          "value": 2,
+          "date": "2026-12-16",
+          "opponentTeamCode": "60",
+          "times": 1,
           "seasonCode": 49
         },
         "blk": {
@@ -6104,17 +6104,17 @@
       },
       "shotZones": {
         "total": {
-          "attempts": 184,
-          "made": 78
+          "attempts": 201,
+          "made": 83
         },
         "zones": {
           "rim": {
-            "a": 24,
-            "m": 14
+            "a": 25,
+            "m": 15
           },
           "paint": {
-            "a": 49,
-            "m": 29
+            "a": 57,
+            "m": 31
           },
           "mid": {
             "a": 18,
@@ -6125,8 +6125,8 @@
             "m": 1
           },
           "arc3": {
-            "a": 89,
-            "m": 28
+            "a": 97,
+            "m": 30
           }
         },
         "offenseType": "shooter",
@@ -6158,57 +6158,57 @@
       "weightKg": 106,
       "backNumber": "9",
       "draft": null,
-      "games": 17,
+      "games": 18,
       "wins": 12,
-      "losses": 5,
-      "minutes": 435,
-      "points": 215,
-      "fgm": 76,
-      "fga": 190,
-      "fgPct": 40,
-      "tpm": 36,
-      "tpa": 99,
-      "tpPct": 36.36363636363637,
+      "losses": 6,
+      "minutes": 461,
+      "points": 222,
+      "fgm": 78,
+      "fga": 196,
+      "fgPct": 39.795918367346935,
+      "tpm": 38,
+      "tpa": 102,
+      "tpPct": 37.254901960784316,
       "twoPm": 40,
-      "twoPa": 91,
-      "twoPPct": 43.956043956043956,
-      "ftm": 27,
-      "fta": 28,
-      "ftPct": 96.42857142857143,
+      "twoPa": 94,
+      "twoPPct": 42.5531914893617,
+      "ftm": 28,
+      "fta": 29,
+      "ftPct": 96.55172413793103,
       "dunks": 0,
-      "oreb": 17,
-      "dreb": 60,
-      "reb": 77,
-      "ast": 32,
-      "stl": 17,
+      "oreb": 18,
+      "dreb": 67,
+      "reb": 85,
+      "ast": 36,
+      "stl": 18,
       "blk": 5,
       "tov": 23,
       "goodDef": 0,
-      "fouls": 31,
+      "fouls": 32,
       "doubleDoubles": 0,
       "tripleDoubles": 0,
-      "plusMinus": 12,
+      "plusMinus": 8,
       "screenAst": 3,
       "deflections": 10,
-      "per": 19.146977600490946,
-      "offRtg": 107.50688044034818,
-      "defRtg": 115.144550697491,
-      "netRtg": -7.6376702571428225,
-      "efgPct": 49.473684210526,
-      "tsPct": 53.13364966389878,
-      "astPct": 12.030075187969,
-      "astTo": 1.391304347826087,
-      "astRatio": 12.435877506606559,
-      "orebPct": 4.857142857142,
-      "drebPct": 17.241379310344,
-      "rebPct": 11.031518624641,
-      "usgPct": 126.40247733596624,
-      "usgPctRaw": 25.280495467193248,
-      "pace": 71.48126419146976,
-      "tovPct": 10.207704597905202,
-      "toRatio": 11.500736047107015,
-      "pie": 21.391752577319586,
-      "poss": 774.0288,
+      "per": 19.444444444444443,
+      "offRtg": 108.1820733532934,
+      "defRtg": 115.35218600892122,
+      "netRtg": -7.170112655627804,
+      "efgPct": 49.489795918367,
+      "tsPct": 53.1711055757808,
+      "astPct": 12.631578947368,
+      "astTo": 1.565217391304348,
+      "astRatio": 13.444876008365702,
+      "orebPct": 4.761904761904,
+      "drebPct": 18.108108108108,
+      "rebPct": 11.363636363636,
+      "usgPct": 122.24660308886827,
+      "usgPctRaw": 24.449320617773655,
+      "pace": 71.45,
+      "tovPct": 9.924059371763894,
+      "toRatio": 11.208052644710579,
+      "pie": 22.133660331085224,
+      "poss": 822.6432,
       "seasonHighs": {
         "pts": {
           "value": 24,
@@ -6274,9 +6274,9 @@
         },
         "ftPct": {
           "value": 100,
-          "date": "2026-12-05",
-          "opponentTeamCode": "66",
-          "times": 10,
+          "date": "2026-12-16",
+          "opponentTeamCode": "60",
+          "times": 11,
           "seasonCode": 49
         },
         "oreb": {
@@ -6287,17 +6287,17 @@
           "seasonCode": 49
         },
         "dreb": {
-          "value": 6,
-          "date": "2026-12-03",
-          "opponentTeamCode": "50",
-          "times": 3,
+          "value": 7,
+          "date": "2026-12-16",
+          "opponentTeamCode": "60",
+          "times": 1,
           "seasonCode": 49
         },
         "reb": {
           "value": 8,
-          "date": "2026-10-20",
-          "opponentTeamCode": "55",
-          "times": 1,
+          "date": "2026-12-16",
+          "opponentTeamCode": "60",
+          "times": 2,
           "seasonCode": 49
         },
         "ast": {
@@ -6324,8 +6324,8 @@
       },
       "shotZones": {
         "total": {
-          "attempts": 190,
-          "made": 76
+          "attempts": 196,
+          "made": 78
         },
         "zones": {
           "rim": {
@@ -6333,7 +6333,7 @@
             "m": 12
           },
           "paint": {
-            "a": 44,
+            "a": 47,
             "m": 21
           },
           "mid": {
@@ -6345,8 +6345,8 @@
             "m": 5
           },
           "arc3": {
-            "a": 91,
-            "m": 33
+            "a": 94,
+            "m": 35
           }
         },
         "offenseType": "shooter",
@@ -6358,6 +6358,230 @@
           "right": {
             "a": 6,
             "m": 3
+          }
+        }
+      }
+    },
+    {
+      "playerNo": "291008",
+      "nameKo": "박지훈",
+      "nameEn": "PARK JIHOON",
+      "teamCode": "70",
+      "teamName": "안양 정관장",
+      "teamShort": "JUNG KWAN JANG",
+      "isForeign": false,
+      "position": "G",
+      "positionLabel": "가드",
+      "positionGroup": "G",
+      "nationality": "domestic",
+      "heightCm": 182,
+      "weightKg": 85,
+      "backNumber": "6",
+      "draft": {
+        "year": 2016,
+        "round": 1,
+        "pick": 6
+      },
+      "games": 22,
+      "wins": 15,
+      "losses": 7,
+      "minutes": 474,
+      "points": 215,
+      "fgm": 85,
+      "fga": 151,
+      "fgPct": 56.29139072847682,
+      "tpm": 19,
+      "tpa": 45,
+      "tpPct": 42.22222222222222,
+      "twoPm": 66,
+      "twoPa": 106,
+      "twoPPct": 62.264150943396224,
+      "ftm": 26,
+      "fta": 39,
+      "ftPct": 66.66666666666666,
+      "dunks": 0,
+      "oreb": 15,
+      "dreb": 50,
+      "reb": 65,
+      "ast": 64,
+      "stl": 24,
+      "blk": 5,
+      "tov": 23,
+      "goodDef": 2,
+      "fouls": 61,
+      "doubleDoubles": 0,
+      "tripleDoubles": 0,
+      "plusMinus": 13,
+      "screenAst": 0,
+      "deflections": 16,
+      "per": 22.867590183531398,
+      "offRtg": 127.13347714199213,
+      "defRtg": 111.07424526718837,
+      "netRtg": 16.059231874803746,
+      "efgPct": 62.582781456953,
+      "tsPct": 63.927212178877255,
+      "astPct": 22.377622377622,
+      "astTo": 2.782608695652174,
+      "astRatio": 25.08230130114438,
+      "orebPct": 4.010695187165,
+      "drebPct": 13.297872340425,
+      "rebPct": 8.666666666666,
+      "usgPct": 100.02511616225041,
+      "usgPctRaw": 20.005023232450082,
+      "pace": 70.7028760284087,
+      "tovPct": 12.031805817116553,
+      "toRatio": 13.600325461701482,
+      "pie": 26.12671456564337,
+      "poss": 836.6976,
+      "seasonHighs": {
+        "pts": {
+          "value": 22,
+          "date": "2026-11-14",
+          "opponentTeamCode": "35",
+          "times": 1,
+          "seasonCode": 49
+        },
+        "fgm": {
+          "value": 8,
+          "date": "2026-11-14",
+          "opponentTeamCode": "35",
+          "times": 1,
+          "seasonCode": 49,
+          "attempts": 13,
+          "pct": 61.5
+        },
+        "fgPct": {
+          "value": 100,
+          "date": "2026-10-17",
+          "opponentTeamCode": "06",
+          "times": 2,
+          "seasonCode": 49
+        },
+        "twoPm": {
+          "value": 7,
+          "date": "2026-10-11",
+          "opponentTeamCode": "50",
+          "times": 1,
+          "seasonCode": 49
+        },
+        "twoPPct": {
+          "value": 100,
+          "date": "2026-12-16",
+          "opponentTeamCode": "60",
+          "times": 4,
+          "seasonCode": 49
+        },
+        "tpm": {
+          "value": 3,
+          "date": "2026-12-16",
+          "opponentTeamCode": "60",
+          "times": 2,
+          "seasonCode": 49,
+          "attempts": 6,
+          "pct": 50
+        },
+        "tpPct": {
+          "value": 100,
+          "date": "2026-12-05",
+          "opponentTeamCode": "66",
+          "times": 4,
+          "seasonCode": 49
+        },
+        "ftm": {
+          "value": 4,
+          "date": "2026-10-11",
+          "opponentTeamCode": "50",
+          "times": 1,
+          "seasonCode": 49,
+          "attempts": 4,
+          "pct": 100
+        },
+        "ftPct": {
+          "value": 100,
+          "date": "2026-12-08",
+          "opponentTeamCode": "10",
+          "times": 9,
+          "seasonCode": 49
+        },
+        "oreb": {
+          "value": 3,
+          "date": "2026-12-03",
+          "opponentTeamCode": "50",
+          "times": 1,
+          "seasonCode": 49
+        },
+        "dreb": {
+          "value": 7,
+          "date": "2026-11-14",
+          "opponentTeamCode": "35",
+          "times": 1,
+          "seasonCode": 49
+        },
+        "reb": {
+          "value": 7,
+          "date": "2026-11-14",
+          "opponentTeamCode": "35",
+          "times": 1,
+          "seasonCode": 49
+        },
+        "ast": {
+          "value": 7,
+          "date": "2026-11-19",
+          "opponentTeamCode": "60",
+          "times": 2,
+          "seasonCode": 49
+        },
+        "stl": {
+          "value": 3,
+          "date": "2026-10-20",
+          "opponentTeamCode": "55",
+          "times": 2,
+          "seasonCode": 49
+        },
+        "blk": {
+          "value": 1,
+          "date": "2026-12-16",
+          "opponentTeamCode": "60",
+          "times": 5,
+          "seasonCode": 49
+        }
+      },
+      "shotZones": {
+        "total": {
+          "attempts": 151,
+          "made": 85
+        },
+        "zones": {
+          "rim": {
+            "a": 29,
+            "m": 23
+          },
+          "paint": {
+            "a": 57,
+            "m": 33
+          },
+          "mid": {
+            "a": 18,
+            "m": 10
+          },
+          "corner3": {
+            "a": 1,
+            "m": 0
+          },
+          "arc3": {
+            "a": 46,
+            "m": 19
+          }
+        },
+        "offenseType": "inside",
+        "corners": {
+          "left": {
+            "a": 1,
+            "m": 0
+          },
+          "right": {
+            "a": 0,
+            "m": 0
           }
         }
       }
@@ -6583,220 +6807,216 @@
       }
     },
     {
-      "playerNo": "291008",
-      "nameKo": "박지훈",
-      "nameEn": "PARK JIHOON",
+      "playerNo": "291436",
+      "nameKo": "라숀 토마스",
+      "nameEn": "Rashawn Thomas",
       "teamCode": "70",
       "teamName": "안양 정관장",
       "teamShort": "JUNG KWAN JANG",
-      "isForeign": false,
-      "position": "G",
-      "positionLabel": "가드",
-      "positionGroup": "G",
-      "nationality": "domestic",
-      "heightCm": 182,
-      "weightKg": 85,
-      "backNumber": "6",
-      "draft": {
-        "year": 2016,
-        "round": 1,
-        "pick": 6
-      },
-      "games": 21,
-      "wins": 15,
-      "losses": 6,
-      "minutes": 449,
-      "points": 200,
-      "fgm": 79,
-      "fga": 142,
-      "fgPct": 55.633802816901415,
-      "tpm": 16,
-      "tpa": 39,
-      "tpPct": 41.02564102564102,
-      "twoPm": 63,
-      "twoPa": 103,
-      "twoPPct": 61.165048543689316,
-      "ftm": 26,
-      "fta": 39,
-      "ftPct": 66.66666666666666,
-      "dunks": 0,
-      "oreb": 15,
-      "dreb": 50,
-      "reb": 65,
-      "ast": 63,
-      "stl": 24,
-      "blk": 4,
-      "tov": 22,
-      "goodDef": 2,
-      "fouls": 57,
-      "doubleDoubles": 0,
+      "isForeign": true,
+      "position": "F",
+      "positionLabel": "포워드",
+      "positionGroup": "F",
+      "nationality": "foreign",
+      "heightCm": 200,
+      "weightKg": 107,
+      "backNumber": "25",
+      "draft": null,
+      "games": 15,
+      "wins": 11,
+      "losses": 4,
+      "minutes": 451,
+      "points": 204,
+      "fgm": 85,
+      "fga": 147,
+      "fgPct": 57.82312925170068,
+      "tpm": 9,
+      "tpa": 21,
+      "tpPct": 42.857142857142854,
+      "twoPm": 76,
+      "twoPa": 126,
+      "twoPPct": 60.317460317460316,
+      "ftm": 25,
+      "fta": 34,
+      "ftPct": 73.52941176470588,
+      "dunks": 4,
+      "oreb": 27,
+      "dreb": 96,
+      "reb": 123,
+      "ast": 40,
+      "stl": 33,
+      "blk": 16,
+      "tov": 21,
+      "goodDef": 3,
+      "fouls": 49,
+      "doubleDoubles": 4,
       "tripleDoubles": 0,
-      "plusMinus": 29,
-      "screenAst": 0,
+      "plusMinus": 107,
+      "screenAst": 24,
       "deflections": 16,
-      "per": 23.003194888178914,
-      "offRtg": 125.38115872251645,
-      "defRtg": 108.89600898019835,
-      "netRtg": 16.48514974231811,
-      "efgPct": 61.267605633802,
-      "tsPct": 62.82985674792661,
-      "astPct": 23.333333333333,
-      "astTo": 2.8636363636363638,
-      "astRatio": 25.802752293577985,
-      "orebPct": 4.249291784702,
-      "drebPct": 13.550135501355,
-      "rebPct": 9.002770083102,
-      "usgPct": 100.39457350594077,
-      "usgPctRaw": 20.078914701188154,
-      "pace": 70.47579760754886,
-      "tovPct": 12.143961139324354,
-      "toRatio": 13.79192745947681,
-      "pie": 26.05442176870748,
-      "poss": 788.3904,
+      "per": 28.741452596562556,
+      "offRtg": 136.2528853552193,
+      "defRtg": 106.67761621821812,
+      "netRtg": 29.575269137001165,
+      "efgPct": 60.884353741496,
+      "tsPct": 62.978513213139045,
+      "astPct": 14.134275618374,
+      "astTo": 1.9047619047619047,
+      "astRatio": 17.94043774668102,
+      "orebPct": 7.605633802816,
+      "drebPct": 25.945945945945,
+      "rebPct": 16.965517241379,
+      "usgPct": 98.29372072033351,
+      "usgPctRaw": 19.658744144066702,
+      "pace": 71.2243001293661,
+      "tovPct": 11.477918670747703,
+      "toRatio": 14.026032315978455,
+      "pie": 30.268656716417908,
+      "poss": 810.8928,
       "seasonHighs": {
         "pts": {
-          "value": 22,
-          "date": "2026-11-14",
-          "opponentTeamCode": "35",
-          "times": 1,
-          "seasonCode": 49
-        },
-        "fgm": {
-          "value": 8,
-          "date": "2026-11-14",
-          "opponentTeamCode": "35",
-          "times": 1,
-          "seasonCode": 49,
-          "attempts": 13,
-          "pct": 61.5
-        },
-        "fgPct": {
-          "value": 100,
-          "date": "2026-10-17",
-          "opponentTeamCode": "06",
+          "value": 20,
+          "date": "2026-11-06",
+          "opponentTeamCode": "55",
           "times": 2,
           "seasonCode": 49
         },
-        "twoPm": {
-          "value": 7,
-          "date": "2026-10-11",
-          "opponentTeamCode": "50",
+        "fgm": {
+          "value": 9,
+          "date": "2026-10-03",
+          "opponentTeamCode": "10",
+          "times": 1,
+          "seasonCode": 49,
+          "attempts": 13,
+          "pct": 69.2
+        },
+        "fgPct": {
+          "value": 77.77777777777777,
+          "date": "2026-11-19",
+          "opponentTeamCode": "60",
           "times": 1,
           "seasonCode": 49
         },
-        "twoPPct": {
-          "value": 100,
-          "date": "2026-11-06",
-          "opponentTeamCode": "55",
+        "twoPm": {
+          "value": 8,
+          "date": "2026-11-08",
+          "opponentTeamCode": "10",
           "times": 3,
           "seasonCode": 49
         },
-        "tpm": {
-          "value": 3,
+        "twoPPct": {
+          "value": 85.71428571428571,
           "date": "2026-11-14",
           "opponentTeamCode": "35",
           "times": 1,
+          "seasonCode": 49
+        },
+        "tpm": {
+          "value": 2,
+          "date": "2026-12-13",
+          "opponentTeamCode": "55",
+          "times": 2,
           "seasonCode": 49,
           "attempts": 4,
-          "pct": 75
+          "pct": 50
         },
         "tpPct": {
           "value": 100,
-          "date": "2026-12-05",
-          "opponentTeamCode": "66",
-          "times": 4,
+          "date": "2026-12-08",
+          "opponentTeamCode": "10",
+          "times": 2,
           "seasonCode": 49
         },
         "ftm": {
-          "value": 4,
-          "date": "2026-10-11",
-          "opponentTeamCode": "50",
+          "value": 6,
+          "date": "2026-12-12",
+          "opponentTeamCode": "66",
           "times": 1,
           "seasonCode": 49,
-          "attempts": 4,
+          "attempts": 6,
           "pct": 100
         },
         "ftPct": {
           "value": 100,
-          "date": "2026-12-08",
-          "opponentTeamCode": "10",
-          "times": 9,
+          "date": "2026-12-16",
+          "opponentTeamCode": "60",
+          "times": 4,
           "seasonCode": 49
         },
         "oreb": {
-          "value": 3,
-          "date": "2026-12-03",
-          "opponentTeamCode": "50",
-          "times": 1,
+          "value": 4,
+          "date": "2026-12-13",
+          "opponentTeamCode": "55",
+          "times": 3,
           "seasonCode": 49
         },
         "dreb": {
-          "value": 7,
-          "date": "2026-11-14",
-          "opponentTeamCode": "35",
+          "value": 11,
+          "date": "2026-11-06",
+          "opponentTeamCode": "55",
           "times": 1,
           "seasonCode": 49
         },
         "reb": {
-          "value": 7,
-          "date": "2026-11-14",
-          "opponentTeamCode": "35",
+          "value": 13,
+          "date": "2026-11-06",
+          "opponentTeamCode": "55",
           "times": 1,
           "seasonCode": 49
         },
         "ast": {
-          "value": 7,
-          "date": "2026-11-19",
-          "opponentTeamCode": "60",
-          "times": 2,
+          "value": 6,
+          "date": "2026-12-13",
+          "opponentTeamCode": "55",
+          "times": 1,
           "seasonCode": 49
         },
         "stl": {
-          "value": 3,
-          "date": "2026-10-20",
-          "opponentTeamCode": "55",
-          "times": 2,
+          "value": 5,
+          "date": "2026-12-08",
+          "opponentTeamCode": "10",
+          "times": 1,
           "seasonCode": 49
         },
         "blk": {
-          "value": 1,
-          "date": "2026-12-03",
-          "opponentTeamCode": "50",
-          "times": 4,
+          "value": 5,
+          "date": "2026-11-06",
+          "opponentTeamCode": "55",
+          "times": 1,
           "seasonCode": 49
         }
       },
       "shotZones": {
         "total": {
-          "attempts": 142,
-          "made": 79
+          "attempts": 147,
+          "made": 85
         },
         "zones": {
           "rim": {
-            "a": 28,
+            "a": 30,
             "m": 22
           },
           "paint": {
-            "a": 55,
-            "m": 31
+            "a": 74,
+            "m": 47
           },
           "mid": {
-            "a": 18,
-            "m": 10
+            "a": 22,
+            "m": 7
           },
           "corner3": {
-            "a": 1,
+            "a": 0,
             "m": 0
           },
           "arc3": {
-            "a": 40,
-            "m": 16
+            "a": 21,
+            "m": 9
           }
         },
         "offenseType": "inside",
         "corners": {
           "left": {
-            "a": 1,
+            "a": 0,
             "m": 0
           },
           "right": {
@@ -6826,28 +7046,28 @@
         "round": 1,
         "pick": 1
       },
-      "games": 19,
+      "games": 20,
       "wins": 13,
-      "losses": 6,
-      "minutes": 449,
-      "points": 197,
-      "fgm": 79,
-      "fga": 166,
-      "fgPct": 47.59036144578313,
+      "losses": 7,
+      "minutes": 456,
+      "points": 203,
+      "fgm": 82,
+      "fga": 169,
+      "fgPct": 48.5207100591716,
       "tpm": 16,
       "tpa": 51,
       "tpPct": 31.372549019607842,
-      "twoPm": 63,
-      "twoPa": 115,
-      "twoPPct": 54.78260869565217,
+      "twoPm": 66,
+      "twoPa": 118,
+      "twoPPct": 55.932203389830505,
       "ftm": 23,
       "fta": 30,
       "ftPct": 76.66666666666667,
       "dunks": 0,
-      "oreb": 11,
+      "oreb": 12,
       "dreb": 24,
-      "reb": 35,
-      "ast": 83,
+      "reb": 36,
+      "ast": 86,
       "stl": 20,
       "blk": 2,
       "tov": 18,
@@ -6855,28 +7075,28 @@
       "fouls": 42,
       "doubleDoubles": 1,
       "tripleDoubles": 0,
-      "plusMinus": 81,
+      "plusMinus": 80,
       "screenAst": 0,
       "deflections": 12,
-      "per": 20.023731830317413,
-      "offRtg": 110.20855710705334,
-      "defRtg": 111.01532336873808,
-      "netRtg": -0.8067662616847373,
-      "efgPct": 52.409638554216,
-      "tsPct": 54.966517857142854,
-      "astPct": 28.620689655172,
-      "astTo": 4.611111111111111,
-      "astRatio": 29.621698786581014,
-      "orebPct": 3.055555555555,
-      "drebPct": 6.685236768802,
-      "rebPct": 4.867872044506,
-      "usgPct": 105.89397714580288,
-      "usgPctRaw": 21.178795429160576,
-      "pace": 71.61127261940076,
-      "tovPct": 9.127789046653144,
-      "toRatio": 10.06981740064447,
-      "pie": 19.786995515695068,
-      "poss": 810.3552,
+      "per": 20.593712345273307,
+      "offRtg": 112.35830676585194,
+      "defRtg": 111.86939174591159,
+      "netRtg": 0.4889150199403379,
+      "efgPct": 53.254437869822,
+      "tsPct": 55.70801317233809,
+      "astPct": 29.054054054054,
+      "astTo": 4.777777777777778,
+      "astRatio": 30.04891684136967,
+      "orebPct": 3.269754768392,
+      "drebPct": 6.593406593406,
+      "rebPct": 4.924760601915,
+      "usgPct": 105.36842105263159,
+      "usgPctRaw": 21.073684210526316,
+      "pace": 71.78095300690109,
+      "tovPct": 8.991008991008991,
+      "toRatio": 9.962805526036131,
+      "pie": 20.507166482910694,
+      "poss": 826.56,
       "seasonHighs": {
         "pts": {
           "value": 17,
@@ -6895,9 +7115,9 @@
           "pct": 46.7
         },
         "fgPct": {
-          "value": 62.5,
-          "date": "2026-11-14",
-          "opponentTeamCode": "35",
+          "value": 100,
+          "date": "2026-12-16",
+          "opponentTeamCode": "60",
           "times": 1,
           "seasonCode": 49
         },
@@ -6910,9 +7130,9 @@
         },
         "twoPPct": {
           "value": 100,
-          "date": "2026-11-14",
-          "opponentTeamCode": "35",
-          "times": 1,
+          "date": "2026-12-16",
+          "opponentTeamCode": "60",
+          "times": 2,
           "seasonCode": 49
         },
         "tpm": {
@@ -6992,8 +7212,8 @@
       },
       "shotZones": {
         "total": {
-          "attempts": 166,
-          "made": 79
+          "attempts": 169,
+          "made": 82
         },
         "zones": {
           "rim": {
@@ -7001,8 +7221,8 @@
             "m": 21
           },
           "paint": {
-            "a": 46,
-            "m": 24
+            "a": 49,
+            "m": 27
           },
           "mid": {
             "a": 38,
@@ -7026,226 +7246,6 @@
           "right": {
             "a": 1,
             "m": 1
-          }
-        }
-      }
-    },
-    {
-      "playerNo": "291436",
-      "nameKo": "라숀 토마스",
-      "nameEn": "Rashawn Thomas",
-      "teamCode": "70",
-      "teamName": "안양 정관장",
-      "teamShort": "JUNG KWAN JANG",
-      "isForeign": true,
-      "position": "F",
-      "positionLabel": "포워드",
-      "positionGroup": "F",
-      "nationality": "foreign",
-      "heightCm": 200,
-      "weightKg": 107,
-      "backNumber": "25",
-      "draft": null,
-      "games": 14,
-      "wins": 11,
-      "losses": 3,
-      "minutes": 418,
-      "points": 185,
-      "fgm": 77,
-      "fga": 131,
-      "fgPct": 58.778625954198475,
-      "tpm": 8,
-      "tpa": 19,
-      "tpPct": 42.10526315789473,
-      "twoPm": 69,
-      "twoPa": 112,
-      "twoPPct": 61.60714285714286,
-      "ftm": 23,
-      "fta": 32,
-      "ftPct": 71.875,
-      "dunks": 3,
-      "oreb": 25,
-      "dreb": 87,
-      "reb": 112,
-      "ast": 39,
-      "stl": 31,
-      "blk": 14,
-      "tov": 21,
-      "goodDef": 1,
-      "fouls": 46,
-      "doubleDoubles": 3,
-      "tripleDoubles": 0,
-      "plusMinus": 107,
-      "screenAst": 24,
-      "deflections": 16,
-      "per": 28.408592722490134,
-      "offRtg": 136.59507607976562,
-      "defRtg": 106.311913451512,
-      "netRtg": 30.283162628253628,
-      "efgPct": 61.832061068702,
-      "tsPct": 63.757926661152474,
-      "astPct": 14.716981132075,
-      "astTo": 1.8571428571428572,
-      "astRatio": 19.01696898771211,
-      "orebPct": 7.739938080495,
-      "drebPct": 25,
-      "rebPct": 16.691505216095,
-      "usgPct": 96.2670994667285,
-      "usgPctRaw": 19.2534198933457,
-      "pace": 71.15577697182256,
-      "tovPct": 12.64450867052023,
-      "toRatio": 15.505387014459881,
-      "pie": 29.35954343690552,
-      "poss": 751.296,
-      "seasonHighs": {
-        "pts": {
-          "value": 20,
-          "date": "2026-11-06",
-          "opponentTeamCode": "55",
-          "times": 2,
-          "seasonCode": 49
-        },
-        "fgm": {
-          "value": 9,
-          "date": "2026-10-03",
-          "opponentTeamCode": "10",
-          "times": 1,
-          "seasonCode": 49,
-          "attempts": 13,
-          "pct": 69.2
-        },
-        "fgPct": {
-          "value": 77.77777777777777,
-          "date": "2026-11-19",
-          "opponentTeamCode": "60",
-          "times": 1,
-          "seasonCode": 49
-        },
-        "twoPm": {
-          "value": 8,
-          "date": "2026-11-08",
-          "opponentTeamCode": "10",
-          "times": 3,
-          "seasonCode": 49
-        },
-        "twoPPct": {
-          "value": 85.71428571428571,
-          "date": "2026-11-14",
-          "opponentTeamCode": "35",
-          "times": 1,
-          "seasonCode": 49
-        },
-        "tpm": {
-          "value": 2,
-          "date": "2026-12-13",
-          "opponentTeamCode": "55",
-          "times": 2,
-          "seasonCode": 49,
-          "attempts": 4,
-          "pct": 50
-        },
-        "tpPct": {
-          "value": 100,
-          "date": "2026-12-08",
-          "opponentTeamCode": "10",
-          "times": 2,
-          "seasonCode": 49
-        },
-        "ftm": {
-          "value": 6,
-          "date": "2026-12-12",
-          "opponentTeamCode": "66",
-          "times": 1,
-          "seasonCode": 49,
-          "attempts": 6,
-          "pct": 100
-        },
-        "ftPct": {
-          "value": 100,
-          "date": "2026-12-12",
-          "opponentTeamCode": "66",
-          "times": 3,
-          "seasonCode": 49
-        },
-        "oreb": {
-          "value": 4,
-          "date": "2026-12-13",
-          "opponentTeamCode": "55",
-          "times": 3,
-          "seasonCode": 49
-        },
-        "dreb": {
-          "value": 11,
-          "date": "2026-11-06",
-          "opponentTeamCode": "55",
-          "times": 1,
-          "seasonCode": 49
-        },
-        "reb": {
-          "value": 13,
-          "date": "2026-11-06",
-          "opponentTeamCode": "55",
-          "times": 1,
-          "seasonCode": 49
-        },
-        "ast": {
-          "value": 6,
-          "date": "2026-12-13",
-          "opponentTeamCode": "55",
-          "times": 1,
-          "seasonCode": 49
-        },
-        "stl": {
-          "value": 5,
-          "date": "2026-12-08",
-          "opponentTeamCode": "10",
-          "times": 1,
-          "seasonCode": 49
-        },
-        "blk": {
-          "value": 5,
-          "date": "2026-11-06",
-          "opponentTeamCode": "55",
-          "times": 1,
-          "seasonCode": 49
-        }
-      },
-      "shotZones": {
-        "total": {
-          "attempts": 131,
-          "made": 77
-        },
-        "zones": {
-          "rim": {
-            "a": 30,
-            "m": 22
-          },
-          "paint": {
-            "a": 62,
-            "m": 40
-          },
-          "mid": {
-            "a": 20,
-            "m": 7
-          },
-          "corner3": {
-            "a": 0,
-            "m": 0
-          },
-          "arc3": {
-            "a": 19,
-            "m": 8
-          }
-        },
-        "offenseType": "inside",
-        "corners": {
-          "left": {
-            "a": 0,
-            "m": 0
-          },
-          "right": {
-            "a": 0,
-            "m": 0
           }
         }
       }
@@ -10591,6 +10591,230 @@
       }
     },
     {
+      "playerNo": "290539",
+      "nameKo": "장재석",
+      "nameEn": "JANG JAE SEOK",
+      "teamCode": "60",
+      "teamName": "부산 KCC",
+      "teamShort": "KCC",
+      "isForeign": false,
+      "position": "C",
+      "positionLabel": "센터",
+      "positionGroup": "C",
+      "nationality": "domestic",
+      "heightCm": 203,
+      "weightKg": 96,
+      "backNumber": "31",
+      "draft": {
+        "year": 2012,
+        "round": 1,
+        "pick": 1
+      },
+      "games": 22,
+      "wins": 10,
+      "losses": 12,
+      "minutes": 394,
+      "points": 146,
+      "fgm": 67,
+      "fga": 117,
+      "fgPct": 57.26495726495726,
+      "tpm": 0,
+      "tpa": 0,
+      "tpPct": 0,
+      "twoPm": 67,
+      "twoPa": 117,
+      "twoPPct": 57.26495726495726,
+      "ftm": 12,
+      "fta": 22,
+      "ftPct": 54.54545454545454,
+      "dunks": 6,
+      "oreb": 26,
+      "dreb": 52,
+      "reb": 78,
+      "ast": 17,
+      "stl": 11,
+      "blk": 13,
+      "tov": 11,
+      "goodDef": 1,
+      "fouls": 61,
+      "doubleDoubles": 0,
+      "tripleDoubles": 0,
+      "plusMinus": -54,
+      "screenAst": 7,
+      "deflections": 7,
+      "per": 19.704600279317788,
+      "offRtg": 136.17776981852913,
+      "defRtg": 118.88526992197154,
+      "netRtg": 17.29249989655759,
+      "efgPct": 57.264957264957,
+      "tsPct": 57.625513103883804,
+      "astPct": 7.142857142857,
+      "astTo": 1.5454545454545454,
+      "astRatio": 10.990431859322472,
+      "orebPct": 8.150470219435,
+      "drebPct": 15.47619047619,
+      "rebPct": 11.908396946564,
+      "usgPct": 83.4262446071065,
+      "usgPctRaw": 16.685248921421298,
+      "pace": 72.56688306741715,
+      "tovPct": 7.989540964555491,
+      "toRatio": 10.259968958930276,
+      "pie": 17.69290724863601,
+      "poss": 703.8336,
+      "seasonHighs": {
+        "pts": {
+          "value": 22,
+          "date": "2026-10-27",
+          "opponentTeamCode": "55",
+          "times": 1,
+          "seasonCode": 49
+        },
+        "fgm": {
+          "value": 11,
+          "date": "2026-10-27",
+          "opponentTeamCode": "55",
+          "times": 1,
+          "seasonCode": 49,
+          "attempts": 12,
+          "pct": 91.7
+        },
+        "fgPct": {
+          "value": 100,
+          "date": "2026-11-03",
+          "opponentTeamCode": "66",
+          "times": 1,
+          "seasonCode": 49
+        },
+        "twoPm": {
+          "value": 11,
+          "date": "2026-10-27",
+          "opponentTeamCode": "55",
+          "times": 1,
+          "seasonCode": 49
+        },
+        "twoPPct": {
+          "value": 100,
+          "date": "2026-11-03",
+          "opponentTeamCode": "66",
+          "times": 1,
+          "seasonCode": 49
+        },
+        "tpm": {
+          "value": 0,
+          "date": "2026-12-16",
+          "opponentTeamCode": "70",
+          "times": 22,
+          "seasonCode": 49,
+          "attempts": null,
+          "pct": null
+        },
+        "tpPct": {
+          "value": 0,
+          "date": "2026-12-16",
+          "opponentTeamCode": "70",
+          "times": 22,
+          "seasonCode": 49
+        },
+        "ftm": {
+          "value": 3,
+          "date": "2026-10-10",
+          "opponentTeamCode": "16",
+          "times": 1,
+          "seasonCode": 49,
+          "attempts": 4,
+          "pct": 75
+        },
+        "ftPct": {
+          "value": 100,
+          "date": "2026-10-31",
+          "opponentTeamCode": "16",
+          "times": 1,
+          "seasonCode": 49
+        },
+        "oreb": {
+          "value": 4,
+          "date": "2026-12-13",
+          "opponentTeamCode": "64",
+          "times": 2,
+          "seasonCode": 49
+        },
+        "dreb": {
+          "value": 5,
+          "date": "2026-12-16",
+          "opponentTeamCode": "70",
+          "times": 2,
+          "seasonCode": 49
+        },
+        "reb": {
+          "value": 8,
+          "date": "2026-12-13",
+          "opponentTeamCode": "64",
+          "times": 1,
+          "seasonCode": 49
+        },
+        "ast": {
+          "value": 5,
+          "date": "2026-10-27",
+          "opponentTeamCode": "55",
+          "times": 1,
+          "seasonCode": 49
+        },
+        "stl": {
+          "value": 2,
+          "date": "2026-10-29",
+          "opponentTeamCode": "10",
+          "times": 2,
+          "seasonCode": 49
+        },
+        "blk": {
+          "value": 3,
+          "date": "2026-10-31",
+          "opponentTeamCode": "16",
+          "times": 1,
+          "seasonCode": 49
+        }
+      },
+      "shotZones": {
+        "total": {
+          "attempts": 117,
+          "made": 67
+        },
+        "zones": {
+          "rim": {
+            "a": 38,
+            "m": 29
+          },
+          "paint": {
+            "a": 66,
+            "m": 31
+          },
+          "mid": {
+            "a": 13,
+            "m": 7
+          },
+          "corner3": {
+            "a": 0,
+            "m": 0
+          },
+          "arc3": {
+            "a": 0,
+            "m": 0
+          }
+        },
+        "offenseType": "inside",
+        "corners": {
+          "left": {
+            "a": 0,
+            "m": 0
+          },
+          "right": {
+            "a": 0,
+            "m": 0
+          }
+        }
+      }
+    },
+    {
       "playerNo": "291850",
       "nameKo": "이유진",
       "nameEn": "LEE YU JIN",
@@ -11030,6 +11254,230 @@
           "right": {
             "a": 0,
             "m": 0
+          }
+        }
+      }
+    },
+    {
+      "playerNo": "291372",
+      "nameKo": "한승희",
+      "nameEn": "HAN SEUNG HEE",
+      "teamCode": "70",
+      "teamName": "안양 정관장",
+      "teamShort": "JUNG KWAN JANG",
+      "isForeign": false,
+      "position": "F",
+      "positionLabel": "포워드",
+      "positionGroup": "F",
+      "nationality": "domestic",
+      "heightCm": 196,
+      "weightKg": 102,
+      "backNumber": "51",
+      "draft": {
+        "year": 2020,
+        "round": 1,
+        "pick": 5
+      },
+      "games": 22,
+      "wins": 15,
+      "losses": 7,
+      "minutes": 459,
+      "points": 142,
+      "fgm": 54,
+      "fga": 123,
+      "fgPct": 43.90243902439025,
+      "tpm": 14,
+      "tpa": 55,
+      "tpPct": 25.454545454545453,
+      "twoPm": 40,
+      "twoPa": 68,
+      "twoPPct": 58.82352941176471,
+      "ftm": 20,
+      "fta": 28,
+      "ftPct": 71.42857142857143,
+      "dunks": 0,
+      "oreb": 22,
+      "dreb": 39,
+      "reb": 61,
+      "ast": 27,
+      "stl": 10,
+      "blk": 1,
+      "tov": 13,
+      "goodDef": 6,
+      "fouls": 64,
+      "doubleDoubles": 0,
+      "tripleDoubles": 0,
+      "plusMinus": -28,
+      "screenAst": 8,
+      "deflections": 7,
+      "per": 13.162386953837213,
+      "offRtg": 117.09679121807052,
+      "defRtg": 113.78694904732343,
+      "netRtg": 3.3098421707470758,
+      "efgPct": 49.593495934959,
+      "tsPct": 52.46822347029264,
+      "astPct": 9.782608695652,
+      "astTo": 2.076923076923077,
+      "astRatio": 15.400410677618071,
+      "orebPct": 6.060606060606,
+      "drebPct": 10.077519379844,
+      "rebPct": 8.133333333333,
+      "usgPct": 79.89313108678789,
+      "usgPctRaw": 15.97862621735758,
+      "pace": 70.03631133548832,
+      "tovPct": 8.764832793959007,
+      "toRatio": 10.720128773485328,
+      "pie": 10.91829356471439,
+      "poss": 802.7904,
+      "seasonHighs": {
+        "pts": {
+          "value": 19,
+          "date": "2026-12-12",
+          "opponentTeamCode": "66",
+          "times": 1,
+          "seasonCode": 49
+        },
+        "fgm": {
+          "value": 7,
+          "date": "2026-12-12",
+          "opponentTeamCode": "66",
+          "times": 1,
+          "seasonCode": 49,
+          "attempts": 7,
+          "pct": 100
+        },
+        "fgPct": {
+          "value": 100,
+          "date": "2026-12-12",
+          "opponentTeamCode": "66",
+          "times": 1,
+          "seasonCode": 49
+        },
+        "twoPm": {
+          "value": 4,
+          "date": "2026-12-12",
+          "opponentTeamCode": "66",
+          "times": 3,
+          "seasonCode": 49
+        },
+        "twoPPct": {
+          "value": 100,
+          "date": "2026-12-12",
+          "opponentTeamCode": "66",
+          "times": 3,
+          "seasonCode": 49
+        },
+        "tpm": {
+          "value": 3,
+          "date": "2026-12-12",
+          "opponentTeamCode": "66",
+          "times": 1,
+          "seasonCode": 49,
+          "attempts": 3,
+          "pct": 100
+        },
+        "tpPct": {
+          "value": 100,
+          "date": "2026-12-12",
+          "opponentTeamCode": "66",
+          "times": 2,
+          "seasonCode": 49
+        },
+        "ftm": {
+          "value": 3,
+          "date": "2026-10-11",
+          "opponentTeamCode": "50",
+          "times": 1,
+          "seasonCode": 49,
+          "attempts": 3,
+          "pct": 100
+        },
+        "ftPct": {
+          "value": 100,
+          "date": "2026-12-12",
+          "opponentTeamCode": "66",
+          "times": 6,
+          "seasonCode": 49
+        },
+        "oreb": {
+          "value": 5,
+          "date": "2026-12-03",
+          "opponentTeamCode": "50",
+          "times": 1,
+          "seasonCode": 49
+        },
+        "dreb": {
+          "value": 6,
+          "date": "2026-11-19",
+          "opponentTeamCode": "60",
+          "times": 1,
+          "seasonCode": 49
+        },
+        "reb": {
+          "value": 7,
+          "date": "2026-12-03",
+          "opponentTeamCode": "50",
+          "times": 3,
+          "seasonCode": 49
+        },
+        "ast": {
+          "value": 4,
+          "date": "2026-11-19",
+          "opponentTeamCode": "60",
+          "times": 1,
+          "seasonCode": 49
+        },
+        "stl": {
+          "value": 2,
+          "date": "2026-11-19",
+          "opponentTeamCode": "60",
+          "times": 2,
+          "seasonCode": 49
+        },
+        "blk": {
+          "value": 1,
+          "date": "2026-10-25",
+          "opponentTeamCode": "16",
+          "times": 1,
+          "seasonCode": 49
+        }
+      },
+      "shotZones": {
+        "total": {
+          "attempts": 123,
+          "made": 54
+        },
+        "zones": {
+          "rim": {
+            "a": 21,
+            "m": 15
+          },
+          "paint": {
+            "a": 26,
+            "m": 14
+          },
+          "mid": {
+            "a": 17,
+            "m": 9
+          },
+          "corner3": {
+            "a": 9,
+            "m": 4
+          },
+          "arc3": {
+            "a": 50,
+            "m": 12
+          }
+        },
+        "offenseType": "insideOut",
+        "corners": {
+          "left": {
+            "a": 3,
+            "m": 3
+          },
+          "right": {
+            "a": 6,
+            "m": 1
           }
         }
       }
@@ -11483,230 +11931,6 @@
       }
     },
     {
-      "playerNo": "291372",
-      "nameKo": "한승희",
-      "nameEn": "HAN SEUNG HEE",
-      "teamCode": "70",
-      "teamName": "안양 정관장",
-      "teamShort": "JUNG KWAN JANG",
-      "isForeign": false,
-      "position": "F",
-      "positionLabel": "포워드",
-      "positionGroup": "F",
-      "nationality": "domestic",
-      "heightCm": 196,
-      "weightKg": 102,
-      "backNumber": "51",
-      "draft": {
-        "year": 2020,
-        "round": 1,
-        "pick": 5
-      },
-      "games": 21,
-      "wins": 15,
-      "losses": 6,
-      "minutes": 434,
-      "points": 136,
-      "fgm": 51,
-      "fga": 116,
-      "fgPct": 43.96551724137931,
-      "tpm": 14,
-      "tpa": 53,
-      "tpPct": 26.41509433962264,
-      "twoPm": 37,
-      "twoPa": 63,
-      "twoPPct": 58.730158730158735,
-      "ftm": 20,
-      "fta": 27,
-      "ftPct": 74.07407407407408,
-      "dunks": 0,
-      "oreb": 22,
-      "dreb": 39,
-      "reb": 61,
-      "ast": 26,
-      "stl": 9,
-      "blk": 1,
-      "tov": 13,
-      "goodDef": 6,
-      "fouls": 60,
-      "doubleDoubles": 0,
-      "tripleDoubles": 0,
-      "plusMinus": -7,
-      "screenAst": 7,
-      "deflections": 5,
-      "per": 13.649988471293522,
-      "offRtg": 119.16778824585016,
-      "defRtg": 111.44699079935849,
-      "netRtg": 7.7207974464916695,
-      "efgPct": 50,
-      "tsPct": 53.174851423209255,
-      "astPct": 10.077519379844,
-      "astTo": 2,
-      "astRatio": 15.580057526366252,
-      "orebPct": 6.451612903225,
-      "drebPct": 10.372340425531,
-      "rebPct": 8.507670850767,
-      "usgPct": 80.4072873384777,
-      "usgPctRaw": 16.08145746769554,
-      "pace": 69.89561448005534,
-      "tovPct": 9.22771152754117,
-      "toRatio": 11.391038582323912,
-      "pie": 11.39240506329114,
-      "poss": 757.4784,
-      "seasonHighs": {
-        "pts": {
-          "value": 19,
-          "date": "2026-12-12",
-          "opponentTeamCode": "66",
-          "times": 1,
-          "seasonCode": 49
-        },
-        "fgm": {
-          "value": 7,
-          "date": "2026-12-12",
-          "opponentTeamCode": "66",
-          "times": 1,
-          "seasonCode": 49,
-          "attempts": 7,
-          "pct": 100
-        },
-        "fgPct": {
-          "value": 100,
-          "date": "2026-12-12",
-          "opponentTeamCode": "66",
-          "times": 1,
-          "seasonCode": 49
-        },
-        "twoPm": {
-          "value": 4,
-          "date": "2026-12-12",
-          "opponentTeamCode": "66",
-          "times": 3,
-          "seasonCode": 49
-        },
-        "twoPPct": {
-          "value": 100,
-          "date": "2026-12-12",
-          "opponentTeamCode": "66",
-          "times": 3,
-          "seasonCode": 49
-        },
-        "tpm": {
-          "value": 3,
-          "date": "2026-12-12",
-          "opponentTeamCode": "66",
-          "times": 1,
-          "seasonCode": 49,
-          "attempts": 3,
-          "pct": 100
-        },
-        "tpPct": {
-          "value": 100,
-          "date": "2026-12-12",
-          "opponentTeamCode": "66",
-          "times": 2,
-          "seasonCode": 49
-        },
-        "ftm": {
-          "value": 3,
-          "date": "2026-10-11",
-          "opponentTeamCode": "50",
-          "times": 1,
-          "seasonCode": 49,
-          "attempts": 3,
-          "pct": 100
-        },
-        "ftPct": {
-          "value": 100,
-          "date": "2026-12-12",
-          "opponentTeamCode": "66",
-          "times": 6,
-          "seasonCode": 49
-        },
-        "oreb": {
-          "value": 5,
-          "date": "2026-12-03",
-          "opponentTeamCode": "50",
-          "times": 1,
-          "seasonCode": 49
-        },
-        "dreb": {
-          "value": 6,
-          "date": "2026-11-19",
-          "opponentTeamCode": "60",
-          "times": 1,
-          "seasonCode": 49
-        },
-        "reb": {
-          "value": 7,
-          "date": "2026-12-03",
-          "opponentTeamCode": "50",
-          "times": 3,
-          "seasonCode": 49
-        },
-        "ast": {
-          "value": 4,
-          "date": "2026-11-19",
-          "opponentTeamCode": "60",
-          "times": 1,
-          "seasonCode": 49
-        },
-        "stl": {
-          "value": 2,
-          "date": "2026-11-19",
-          "opponentTeamCode": "60",
-          "times": 2,
-          "seasonCode": 49
-        },
-        "blk": {
-          "value": 1,
-          "date": "2026-10-25",
-          "opponentTeamCode": "16",
-          "times": 1,
-          "seasonCode": 49
-        }
-      },
-      "shotZones": {
-        "total": {
-          "attempts": 116,
-          "made": 51
-        },
-        "zones": {
-          "rim": {
-            "a": 19,
-            "m": 14
-          },
-          "paint": {
-            "a": 25,
-            "m": 13
-          },
-          "mid": {
-            "a": 15,
-            "m": 8
-          },
-          "corner3": {
-            "a": 9,
-            "m": 4
-          },
-          "arc3": {
-            "a": 48,
-            "m": 12
-          }
-        },
-        "offenseType": "insideOut",
-        "corners": {
-          "left": {
-            "a": 3,
-            "m": 3
-          },
-          "right": {
-            "a": 6,
-            "m": 1
-          }
-        }
-      }
-    },
-    {
       "playerNo": "291189",
       "nameKo": "서명진",
       "nameEn": "SEO MYEONG JIN",
@@ -11931,225 +12155,225 @@
       }
     },
     {
-      "playerNo": "290539",
-      "nameKo": "장재석",
-      "nameEn": "JANG JAE SEOK",
+      "playerNo": "291859",
+      "nameKo": "윤기찬",
+      "nameEn": "YUN KI CHAN",
       "teamCode": "60",
       "teamName": "부산 KCC",
       "teamShort": "KCC",
       "isForeign": false,
-      "position": "C",
-      "positionLabel": "센터",
-      "positionGroup": "C",
+      "position": "F",
+      "positionLabel": "포워드",
+      "positionGroup": "F",
       "nationality": "domestic",
-      "heightCm": 203,
+      "heightCm": 194,
       "weightKg": 96,
-      "backNumber": "31",
+      "backNumber": "8",
       "draft": {
-        "year": 2012,
+        "year": 2025,
         "round": 1,
-        "pick": 1
+        "pick": 3
       },
-      "games": 21,
-      "wins": 9,
+      "games": 22,
+      "wins": 10,
       "losses": 12,
-      "minutes": 364,
-      "points": 132,
-      "fgm": 60,
-      "fga": 109,
-      "fgPct": 55.04587155963303,
-      "tpm": 0,
-      "tpa": 0,
-      "tpPct": 0,
-      "twoPm": 60,
-      "twoPa": 109,
-      "twoPPct": 55.04587155963303,
-      "ftm": 12,
-      "fta": 22,
-      "ftPct": 54.54545454545454,
-      "dunks": 5,
-      "oreb": 26,
-      "dreb": 47,
-      "reb": 73,
-      "ast": 17,
-      "stl": 10,
-      "blk": 12,
-      "tov": 10,
-      "goodDef": 1,
-      "fouls": 59,
+      "minutes": 597,
+      "points": 124,
+      "fgm": 44,
+      "fga": 102,
+      "fgPct": 43.13725490196079,
+      "tpm": 28,
+      "tpa": 77,
+      "tpPct": 36.36363636363637,
+      "twoPm": 16,
+      "twoPa": 25,
+      "twoPPct": 64,
+      "ftm": 8,
+      "fta": 12,
+      "ftPct": 66.66666666666666,
+      "dunks": 0,
+      "oreb": 7,
+      "dreb": 32,
+      "reb": 39,
+      "ast": 20,
+      "stl": 19,
+      "blk": 10,
+      "tov": 8,
+      "goodDef": 5,
+      "fouls": 69,
       "doubleDoubles": 0,
       "tripleDoubles": 0,
-      "plusMinus": -66,
-      "screenAst": 6,
-      "deflections": 7,
-      "per": 19.221967963386728,
-      "offRtg": 133.91118036618622,
-      "defRtg": 119.48178871090771,
-      "netRtg": 14.429391655278506,
-      "efgPct": 55.045871559633,
-      "tsPct": 55.611729019211324,
-      "astPct": 7.727272727272,
-      "astTo": 1.7,
-      "astRatio": 11.669412410763318,
-      "orebPct": 8.609271523178,
-      "drebPct": 15.064102564102,
-      "rebPct": 11.889250814332,
-      "usgPct": 84.11777010772934,
-      "usgPctRaw": 16.823554021545867,
-      "pace": 72.65666636155606,
-      "tovPct": 7.771215418091389,
-      "toRatio": 10.144786391377744,
-      "pie": 17.168141592920357,
-      "poss": 651.7248,
+      "plusMinus": -110,
+      "screenAst": 1,
+      "deflections": 10,
+      "per": 9.520616828695943,
+      "offRtg": 119.28949636744242,
+      "defRtg": 125.50980844816972,
+      "netRtg": -6.220312080727288,
+      "efgPct": 56.862745098039,
+      "tsPct": 57.79269202087994,
+      "astPct": 4.618937644341,
+      "astTo": 2.5,
+      "astRatio": 14.784151389710232,
+      "orebPct": 1.476793248945,
+      "drebPct": 6.324110671936,
+      "rebPct": 3.979591836734,
+      "usgPct": 45.526349045873886,
+      "usgPctRaw": 9.105269809174777,
+      "pace": 72.613717733825,
+      "tovPct": 6.939625260235947,
+      "toRatio": 7.696096539834995,
+      "pie": 6.411530815109344,
+      "poss": 1084.8768,
       "seasonHighs": {
         "pts": {
-          "value": 22,
-          "date": "2026-10-27",
-          "opponentTeamCode": "55",
+          "value": 14,
+          "date": "2026-10-29",
+          "opponentTeamCode": "10",
           "times": 1,
           "seasonCode": 49
         },
         "fgm": {
-          "value": 11,
-          "date": "2026-10-27",
-          "opponentTeamCode": "55",
+          "value": 6,
+          "date": "2026-10-29",
+          "opponentTeamCode": "10",
           "times": 1,
           "seasonCode": 49,
-          "attempts": 12,
-          "pct": 91.7
+          "attempts": 7,
+          "pct": 85.7
         },
         "fgPct": {
           "value": 100,
-          "date": "2026-11-03",
-          "opponentTeamCode": "66",
+          "date": "2026-11-15",
+          "opponentTeamCode": "64",
           "times": 1,
           "seasonCode": 49
         },
         "twoPm": {
-          "value": 11,
-          "date": "2026-10-27",
-          "opponentTeamCode": "55",
+          "value": 4,
+          "date": "2026-10-29",
+          "opponentTeamCode": "10",
           "times": 1,
           "seasonCode": 49
         },
         "twoPPct": {
           "value": 100,
-          "date": "2026-11-03",
-          "opponentTeamCode": "66",
-          "times": 1,
+          "date": "2026-12-11",
+          "opponentTeamCode": "55",
+          "times": 7,
           "seasonCode": 49
         },
         "tpm": {
-          "value": 0,
-          "date": "2026-12-13",
-          "opponentTeamCode": "64",
-          "times": 21,
+          "value": 3,
+          "date": "2026-11-03",
+          "opponentTeamCode": "66",
+          "times": 3,
           "seasonCode": 49,
-          "attempts": null,
-          "pct": null
+          "attempts": 6,
+          "pct": 50
         },
         "tpPct": {
-          "value": 0,
-          "date": "2026-12-13",
+          "value": 100,
+          "date": "2026-11-15",
           "opponentTeamCode": "64",
-          "times": 21,
+          "times": 2,
           "seasonCode": 49
         },
         "ftm": {
           "value": 3,
-          "date": "2026-10-10",
-          "opponentTeamCode": "16",
-          "times": 1,
+          "date": "2026-12-16",
+          "opponentTeamCode": "70",
+          "times": 2,
           "seasonCode": 49,
-          "attempts": 4,
-          "pct": 75
+          "attempts": 3,
+          "pct": 100
         },
         "ftPct": {
           "value": 100,
-          "date": "2026-10-31",
-          "opponentTeamCode": "16",
-          "times": 1,
+          "date": "2026-12-16",
+          "opponentTeamCode": "70",
+          "times": 3,
           "seasonCode": 49
         },
         "oreb": {
-          "value": 4,
-          "date": "2026-12-13",
+          "value": 2,
+          "date": "2026-11-15",
           "opponentTeamCode": "64",
           "times": 2,
           "seasonCode": 49
         },
         "dreb": {
-          "value": 5,
-          "date": "2026-10-29",
-          "opponentTeamCode": "10",
+          "value": 6,
+          "date": "2026-10-10",
+          "opponentTeamCode": "16",
           "times": 1,
           "seasonCode": 49
         },
         "reb": {
-          "value": 8,
-          "date": "2026-12-13",
-          "opponentTeamCode": "64",
+          "value": 7,
+          "date": "2026-10-10",
+          "opponentTeamCode": "16",
           "times": 1,
           "seasonCode": 49
         },
         "ast": {
           "value": 5,
-          "date": "2026-10-27",
-          "opponentTeamCode": "55",
+          "date": "2026-10-11",
+          "opponentTeamCode": "06",
           "times": 1,
           "seasonCode": 49
         },
         "stl": {
-          "value": 2,
-          "date": "2026-10-29",
-          "opponentTeamCode": "10",
-          "times": 2,
+          "value": 3,
+          "date": "2026-11-14",
+          "opponentTeamCode": "55",
+          "times": 1,
           "seasonCode": 49
         },
         "blk": {
-          "value": 3,
-          "date": "2026-10-31",
-          "opponentTeamCode": "16",
-          "times": 1,
+          "value": 2,
+          "date": "2026-12-04",
+          "opponentTeamCode": "35",
+          "times": 3,
           "seasonCode": 49
         }
       },
       "shotZones": {
         "total": {
-          "attempts": 109,
-          "made": 60
+          "attempts": 102,
+          "made": 44
         },
         "zones": {
           "rim": {
-            "a": 37,
-            "m": 28
+            "a": 6,
+            "m": 6
           },
           "paint": {
-            "a": 59,
-            "m": 25
+            "a": 15,
+            "m": 8
           },
           "mid": {
-            "a": 13,
-            "m": 7
+            "a": 4,
+            "m": 2
           },
           "corner3": {
-            "a": 0,
-            "m": 0
+            "a": 15,
+            "m": 3
           },
           "arc3": {
-            "a": 0,
-            "m": 0
+            "a": 62,
+            "m": 25
           }
         },
-        "offenseType": "inside",
+        "offenseType": "shooter",
         "corners": {
           "left": {
-            "a": 0,
-            "m": 0
+            "a": 2,
+            "m": 2
           },
           "right": {
-            "a": 0,
-            "m": 0
+            "a": 13,
+            "m": 1
           }
         }
       }
@@ -12332,9 +12556,9 @@
         },
         "blk": {
           "value": 0,
-          "date": "2026-12-13",
-          "opponentTeamCode": "55",
-          "times": 21,
+          "date": "2026-12-16",
+          "opponentTeamCode": "60",
+          "times": 22,
           "seasonCode": 49
         }
       },
@@ -12827,230 +13051,6 @@
       }
     },
     {
-      "playerNo": "291859",
-      "nameKo": "윤기찬",
-      "nameEn": "YUN KI CHAN",
-      "teamCode": "60",
-      "teamName": "부산 KCC",
-      "teamShort": "KCC",
-      "isForeign": false,
-      "position": "F",
-      "positionLabel": "포워드",
-      "positionGroup": "F",
-      "nationality": "domestic",
-      "heightCm": 194,
-      "weightKg": 96,
-      "backNumber": "8",
-      "draft": {
-        "year": 2025,
-        "round": 1,
-        "pick": 3
-      },
-      "games": 21,
-      "wins": 9,
-      "losses": 12,
-      "minutes": 572,
-      "points": 113,
-      "fgm": 41,
-      "fga": 96,
-      "fgPct": 42.70833333333333,
-      "tpm": 26,
-      "tpa": 73,
-      "tpPct": 35.61643835616438,
-      "twoPm": 15,
-      "twoPa": 23,
-      "twoPPct": 65.21739130434783,
-      "ftm": 5,
-      "fta": 9,
-      "ftPct": 55.55555555555556,
-      "dunks": 0,
-      "oreb": 7,
-      "dreb": 30,
-      "reb": 37,
-      "ast": 19,
-      "stl": 17,
-      "blk": 10,
-      "tov": 8,
-      "goodDef": 5,
-      "fouls": 67,
-      "doubleDoubles": 0,
-      "tripleDoubles": 0,
-      "plusMinus": -106,
-      "screenAst": 1,
-      "deflections": 10,
-      "per": 9.019927747348794,
-      "offRtg": 116.58907818277866,
-      "defRtg": 125.95984099354345,
-      "netRtg": -9.37076281076479,
-      "efgPct": 56.25,
-      "tsPct": 56.52260904361744,
-      "astPct": 4.545454545454,
-      "astTo": 2.375,
-      "astRatio": 14.965343415248899,
-      "orebPct": 1.538461538461,
-      "drebPct": 6.224066390041,
-      "rebPct": 3.948772678762,
-      "usgPct": 44.44407851402977,
-      "usgPctRaw": 8.888815702805953,
-      "pace": 72.5823097541079,
-      "tovPct": 7.410151908114117,
-      "toRatio": 8.254094030639196,
-      "pie": 5.532574974146845,
-      "poss": 1039.2576,
-      "seasonHighs": {
-        "pts": {
-          "value": 14,
-          "date": "2026-10-29",
-          "opponentTeamCode": "10",
-          "times": 1,
-          "seasonCode": 49
-        },
-        "fgm": {
-          "value": 6,
-          "date": "2026-10-29",
-          "opponentTeamCode": "10",
-          "times": 1,
-          "seasonCode": 49,
-          "attempts": 7,
-          "pct": 85.7
-        },
-        "fgPct": {
-          "value": 100,
-          "date": "2026-11-15",
-          "opponentTeamCode": "64",
-          "times": 1,
-          "seasonCode": 49
-        },
-        "twoPm": {
-          "value": 4,
-          "date": "2026-10-29",
-          "opponentTeamCode": "10",
-          "times": 1,
-          "seasonCode": 49
-        },
-        "twoPPct": {
-          "value": 100,
-          "date": "2026-12-11",
-          "opponentTeamCode": "55",
-          "times": 7,
-          "seasonCode": 49
-        },
-        "tpm": {
-          "value": 3,
-          "date": "2026-11-03",
-          "opponentTeamCode": "66",
-          "times": 3,
-          "seasonCode": 49,
-          "attempts": 6,
-          "pct": 50
-        },
-        "tpPct": {
-          "value": 100,
-          "date": "2026-11-15",
-          "opponentTeamCode": "64",
-          "times": 2,
-          "seasonCode": 49
-        },
-        "ftm": {
-          "value": 3,
-          "date": "2026-10-03",
-          "opponentTeamCode": "50",
-          "times": 1,
-          "seasonCode": 49,
-          "attempts": 3,
-          "pct": 100
-        },
-        "ftPct": {
-          "value": 100,
-          "date": "2026-10-11",
-          "opponentTeamCode": "06",
-          "times": 2,
-          "seasonCode": 49
-        },
-        "oreb": {
-          "value": 2,
-          "date": "2026-11-15",
-          "opponentTeamCode": "64",
-          "times": 2,
-          "seasonCode": 49
-        },
-        "dreb": {
-          "value": 6,
-          "date": "2026-10-10",
-          "opponentTeamCode": "16",
-          "times": 1,
-          "seasonCode": 49
-        },
-        "reb": {
-          "value": 7,
-          "date": "2026-10-10",
-          "opponentTeamCode": "16",
-          "times": 1,
-          "seasonCode": 49
-        },
-        "ast": {
-          "value": 5,
-          "date": "2026-10-11",
-          "opponentTeamCode": "06",
-          "times": 1,
-          "seasonCode": 49
-        },
-        "stl": {
-          "value": 3,
-          "date": "2026-11-14",
-          "opponentTeamCode": "55",
-          "times": 1,
-          "seasonCode": 49
-        },
-        "blk": {
-          "value": 2,
-          "date": "2026-12-04",
-          "opponentTeamCode": "35",
-          "times": 3,
-          "seasonCode": 49
-        }
-      },
-      "shotZones": {
-        "total": {
-          "attempts": 96,
-          "made": 41
-        },
-        "zones": {
-          "rim": {
-            "a": 6,
-            "m": 6
-          },
-          "paint": {
-            "a": 13,
-            "m": 7
-          },
-          "mid": {
-            "a": 4,
-            "m": 2
-          },
-          "corner3": {
-            "a": 15,
-            "m": 3
-          },
-          "arc3": {
-            "a": 58,
-            "m": 23
-          }
-        },
-        "offenseType": "shooter",
-        "corners": {
-          "left": {
-            "a": 2,
-            "m": 2
-          },
-          "right": {
-            "a": 13,
-            "m": 1
-          }
-        }
-      }
-    },
-    {
       "playerNo": "291490",
       "nameKo": "김동현",
       "nameEn": "KIM DONG HYUN",
@@ -13518,20 +13518,20 @@
         "round": 1,
         "pick": 1
       },
-      "games": 21,
+      "games": 22,
       "wins": 15,
-      "losses": 6,
-      "minutes": 397,
-      "points": 100,
-      "fgm": 39,
-      "fga": 85,
-      "fgPct": 45.88235294117647,
+      "losses": 7,
+      "minutes": 418,
+      "points": 102,
+      "fgm": 40,
+      "fga": 89,
+      "fgPct": 44.9438202247191,
       "tpm": 10,
-      "tpa": 42,
-      "tpPct": 23.809523809523807,
-      "twoPm": 29,
-      "twoPa": 43,
-      "twoPPct": 67.44186046511628,
+      "tpa": 44,
+      "tpPct": 22.727272727272727,
+      "twoPm": 30,
+      "twoPa": 45,
+      "twoPPct": 66.66666666666666,
       "ftm": 12,
       "fta": 19,
       "ftPct": 63.1578947368421,
@@ -13539,36 +13539,36 @@
       "oreb": 13,
       "dreb": 28,
       "reb": 41,
-      "ast": 24,
+      "ast": 25,
       "stl": 21,
-      "blk": 4,
+      "blk": 7,
       "tov": 11,
-      "goodDef": 7,
-      "fouls": 40,
+      "goodDef": 8,
+      "fouls": 42,
       "doubleDoubles": 0,
       "tripleDoubles": 0,
-      "plusMinus": 56,
+      "plusMinus": 50,
       "screenAst": 0,
       "deflections": 9,
-      "per": 12.700012599218848,
-      "offRtg": 114.017805020432,
-      "defRtg": 106.6452195964174,
-      "netRtg": 7.372585424014596,
-      "efgPct": 51.764705882352,
-      "tsPct": 53.55612682090831,
-      "astPct": 8.759124087591,
-      "astTo": 2.1818181818181817,
-      "astRatio": 18.697413524462448,
-      "orebPct": 4.180064308681,
-      "drebPct": 7.887323943661,
-      "rebPct": 6.156156156156,
-      "usgPct": 64.72339369883403,
-      "usgPctRaw": 12.944678739766807,
-      "pace": 71.72773592037292,
-      "tovPct": 10.540436949022615,
-      "toRatio": 12.541958552247518,
-      "pie": 10.704419889502761,
-      "poss": 711.552,
+      "per": 12.33122236826383,
+      "offRtg": 111.41988255033557,
+      "defRtg": 106.78373248906364,
+      "netRtg": 4.636150061271927,
+      "efgPct": 50.561797752808,
+      "tsPct": 52.38290879211175,
+      "astPct": 8.650519031141,
+      "astTo": 2.272727272727273,
+      "astRatio": 18.74625074985003,
+      "orebPct": 3.915662650602,
+      "drebPct": 7.54716981132,
+      "rebPct": 5.832147937411,
+      "usgPct": 63.810241673340556,
+      "usgPctRaw": 12.762048334668112,
+      "pace": 71.78033217827698,
+      "tovPct": 10.151347360649686,
+      "toRatio": 12.015869686800896,
+      "pie": 10.232558139534882,
+      "poss": 749.8368,
       "seasonHighs": {
         "pts": {
           "value": 18,
@@ -13675,25 +13675,25 @@
           "seasonCode": 49
         },
         "blk": {
-          "value": 1,
-          "date": "2026-12-12",
-          "opponentTeamCode": "66",
-          "times": 4,
+          "value": 3,
+          "date": "2026-12-16",
+          "opponentTeamCode": "60",
+          "times": 1,
           "seasonCode": 49
         }
       },
       "shotZones": {
         "total": {
-          "attempts": 85,
-          "made": 39
+          "attempts": 89,
+          "made": 40
         },
         "zones": {
           "rim": {
-            "a": 6,
-            "m": 6
+            "a": 7,
+            "m": 7
           },
           "paint": {
-            "a": 19,
+            "a": 20,
             "m": 14
           },
           "mid": {
@@ -13705,7 +13705,7 @@
             "m": 3
           },
           "arc3": {
-            "a": 36,
+            "a": 38,
             "m": 8
           }
         },
@@ -21095,6 +21095,230 @@
       }
     },
     {
+      "playerNo": "291287",
+      "nameKo": "김훈",
+      "nameEn": "KIM HOON",
+      "teamCode": "60",
+      "teamName": "부산 KCC",
+      "teamShort": "KCC",
+      "isForeign": false,
+      "position": "F",
+      "positionLabel": "포워드",
+      "positionGroup": "F",
+      "nationality": "domestic",
+      "heightCm": 193,
+      "weightKg": 90,
+      "backNumber": "12",
+      "draft": {
+        "year": 2019,
+        "round": 2,
+        "pick": 5
+      },
+      "games": 17,
+      "wins": 8,
+      "losses": 9,
+      "minutes": 133,
+      "points": 32,
+      "fgm": 12,
+      "fga": 23,
+      "fgPct": 52.17391304347826,
+      "tpm": 5,
+      "tpa": 12,
+      "tpPct": 41.66666666666667,
+      "twoPm": 7,
+      "twoPa": 11,
+      "twoPPct": 63.63636363636363,
+      "ftm": 3,
+      "fta": 5,
+      "ftPct": 60,
+      "dunks": 0,
+      "oreb": 6,
+      "dreb": 13,
+      "reb": 19,
+      "ast": 2,
+      "stl": 1,
+      "blk": 1,
+      "tov": 3,
+      "goodDef": 1,
+      "fouls": 17,
+      "doubleDoubles": 0,
+      "tripleDoubles": 0,
+      "plusMinus": 17,
+      "screenAst": 1,
+      "deflections": 1,
+      "per": 11.742566804666918,
+      "offRtg": 150.15015015015015,
+      "defRtg": 120.48035844534752,
+      "netRtg": 29.669791704802645,
+      "efgPct": 63.043478260869,
+      "tsPct": 63.49206349206349,
+      "astPct": 1.960784313725,
+      "astTo": 0.6666666666666666,
+      "astRatio": 6.622516556291391,
+      "orebPct": 6.060606060606,
+      "drebPct": 12.745098039215,
+      "rebPct": 9.452736318407,
+      "usgPct": 47.615831419694715,
+      "usgPctRaw": 9.523166283938943,
+      "pace": 75.15820850583366,
+      "tovPct": 10.638297872340425,
+      "toRatio": 14.076576576576576,
+      "pie": 7.7405857740585775,
+      "poss": 253.5552,
+      "seasonHighs": {
+        "pts": {
+          "value": 12,
+          "date": "2026-12-16",
+          "opponentTeamCode": "70",
+          "times": 1,
+          "seasonCode": 49
+        },
+        "fgm": {
+          "value": 4,
+          "date": "2026-12-16",
+          "opponentTeamCode": "70",
+          "times": 1,
+          "seasonCode": 49,
+          "attempts": 4,
+          "pct": 100
+        },
+        "fgPct": {
+          "value": 100,
+          "date": "2026-12-16",
+          "opponentTeamCode": "70",
+          "times": 4,
+          "seasonCode": 49
+        },
+        "twoPm": {
+          "value": 2,
+          "date": "2026-12-16",
+          "opponentTeamCode": "70",
+          "times": 1,
+          "seasonCode": 49
+        },
+        "twoPPct": {
+          "value": 100,
+          "date": "2026-12-16",
+          "opponentTeamCode": "70",
+          "times": 5,
+          "seasonCode": 49
+        },
+        "tpm": {
+          "value": 2,
+          "date": "2026-12-16",
+          "opponentTeamCode": "70",
+          "times": 1,
+          "seasonCode": 49,
+          "attempts": 2,
+          "pct": 100
+        },
+        "tpPct": {
+          "value": 100,
+          "date": "2026-12-16",
+          "opponentTeamCode": "70",
+          "times": 2,
+          "seasonCode": 49
+        },
+        "ftm": {
+          "value": 2,
+          "date": "2026-12-16",
+          "opponentTeamCode": "70",
+          "times": 1,
+          "seasonCode": 49,
+          "attempts": 2,
+          "pct": 100
+        },
+        "ftPct": {
+          "value": 100,
+          "date": "2026-12-16",
+          "opponentTeamCode": "70",
+          "times": 1,
+          "seasonCode": 49
+        },
+        "oreb": {
+          "value": 2,
+          "date": "2026-12-11",
+          "opponentTeamCode": "55",
+          "times": 2,
+          "seasonCode": 49
+        },
+        "dreb": {
+          "value": 4,
+          "date": "2026-10-18",
+          "opponentTeamCode": "70",
+          "times": 1,
+          "seasonCode": 49
+        },
+        "reb": {
+          "value": 4,
+          "date": "2026-10-18",
+          "opponentTeamCode": "70",
+          "times": 1,
+          "seasonCode": 49
+        },
+        "ast": {
+          "value": 1,
+          "date": "2026-12-06",
+          "opponentTeamCode": "06",
+          "times": 2,
+          "seasonCode": 49
+        },
+        "stl": {
+          "value": 1,
+          "date": "2026-12-06",
+          "opponentTeamCode": "06",
+          "times": 1,
+          "seasonCode": 49
+        },
+        "blk": {
+          "value": 1,
+          "date": "2026-12-06",
+          "opponentTeamCode": "06",
+          "times": 1,
+          "seasonCode": 49
+        }
+      },
+      "shotZones": {
+        "total": {
+          "attempts": 23,
+          "made": 12
+        },
+        "zones": {
+          "rim": {
+            "a": 1,
+            "m": 1
+          },
+          "paint": {
+            "a": 5,
+            "m": 4
+          },
+          "mid": {
+            "a": 4,
+            "m": 1
+          },
+          "corner3": {
+            "a": 3,
+            "m": 1
+          },
+          "arc3": {
+            "a": 10,
+            "m": 5
+          }
+        },
+        "offenseType": null,
+        "corners": {
+          "left": {
+            "a": 1,
+            "m": 0
+          },
+          "right": {
+            "a": 2,
+            "m": 1
+          }
+        }
+      }
+    },
+    {
       "playerNo": "290381",
       "nameKo": "이정현",
       "nameEn": "LEE JUNG HYUN",
@@ -23477,23 +23701,23 @@
         },
         "oreb": {
           "value": 0,
-          "date": "2026-12-13",
-          "opponentTeamCode": "64",
-          "times": 20,
+          "date": "2026-12-16",
+          "opponentTeamCode": "70",
+          "times": 21,
           "seasonCode": 49
         },
         "dreb": {
           "value": 0,
-          "date": "2026-12-13",
-          "opponentTeamCode": "64",
-          "times": 20,
+          "date": "2026-12-16",
+          "opponentTeamCode": "70",
+          "times": 21,
           "seasonCode": 49
         },
         "reb": {
           "value": 0,
-          "date": "2026-12-13",
-          "opponentTeamCode": "64",
-          "times": 20,
+          "date": "2026-12-16",
+          "opponentTeamCode": "70",
+          "times": 21,
           "seasonCode": 49
         },
         "ast": {
@@ -23512,9 +23736,9 @@
         },
         "blk": {
           "value": 0,
-          "date": "2026-12-13",
-          "opponentTeamCode": "64",
-          "times": 20,
+          "date": "2026-12-16",
+          "opponentTeamCode": "70",
+          "times": 21,
           "seasonCode": 49
         }
       },
@@ -24026,10 +24250,10 @@
         "round": 1,
         "pick": 2
       },
-      "games": 11,
+      "games": 12,
       "wins": 8,
-      "losses": 3,
-      "minutes": 61,
+      "losses": 4,
+      "minutes": 65,
       "points": 25,
       "fgm": 7,
       "fga": 14,
@@ -24052,31 +24276,31 @@
       "blk": 0,
       "tov": 2,
       "goodDef": 0,
-      "fouls": 5,
+      "fouls": 6,
       "doubleDoubles": 0,
       "tripleDoubles": 0,
-      "plusMinus": 3,
+      "plusMinus": 2,
       "screenAst": 0,
       "deflections": 0,
-      "per": 13.778020776380535,
+      "per": 12.834224598930481,
       "offRtg": 165.23900169204737,
-      "defRtg": 112.53150882247029,
-      "netRtg": 52.70749286957708,
+      "defRtg": 112.84430634867317,
+      "netRtg": 52.394695343374224,
       "efgPct": 75,
       "tsPct": 79.31472081218274,
       "astPct": 0,
       "astTo": 0,
       "astRatio": 0,
-      "orebPct": 3.389830508474,
-      "drebPct": 2,
-      "rebPct": 2.752293577981,
-      "usgPct": 66.50689035350509,
-      "usgPctRaw": 13.301378070701016,
-      "pace": 71.36227446692182,
+      "orebPct": 3.174603174603,
+      "drebPct": 1.923076923076,
+      "rebPct": 2.608695652173,
+      "usgPct": 63.19385140905209,
+      "usgPctRaw": 12.638770281810418,
+      "pace": 70.8742551566081,
       "tovPct": 11.26126126126126,
       "toRatio": 13.21912013536379,
-      "pie": 15.789473684210526,
-      "poss": 110.8992,
+      "pie": 14,
+      "poss": 117.6192,
       "seasonHighs": {
         "pts": {
           "value": 10,
@@ -24103,16 +24327,16 @@
         },
         "twoPm": {
           "value": 0,
-          "date": "2026-12-13",
-          "opponentTeamCode": "55",
-          "times": 21,
+          "date": "2026-12-16",
+          "opponentTeamCode": "60",
+          "times": 22,
           "seasonCode": 49
         },
         "twoPPct": {
           "value": 0,
-          "date": "2026-12-13",
-          "opponentTeamCode": "55",
-          "times": 21,
+          "date": "2026-12-16",
+          "opponentTeamCode": "60",
+          "times": 22,
           "seasonCode": 49
         },
         "tpm": {
@@ -24170,9 +24394,9 @@
         },
         "ast": {
           "value": 0,
-          "date": "2026-12-13",
-          "opponentTeamCode": "55",
-          "times": 21,
+          "date": "2026-12-16",
+          "opponentTeamCode": "60",
+          "times": 22,
           "seasonCode": 49
         },
         "stl": {
@@ -24184,9 +24408,9 @@
         },
         "blk": {
           "value": 0,
-          "date": "2026-12-13",
-          "opponentTeamCode": "55",
-          "times": 21,
+          "date": "2026-12-16",
+          "opponentTeamCode": "60",
+          "times": 22,
           "seasonCode": 49
         }
       },
@@ -24903,6 +25127,230 @@
       }
     },
     {
+      "playerNo": "291949",
+      "nameKo": "구민교",
+      "nameEn": "KU MIN GYO",
+      "teamCode": "70",
+      "teamName": "안양 정관장",
+      "teamShort": "JUNG KWAN JANG",
+      "isForeign": false,
+      "position": "F",
+      "positionLabel": "포워드",
+      "positionGroup": "F",
+      "nationality": "domestic",
+      "heightCm": 196,
+      "weightKg": 105,
+      "backNumber": "32",
+      "draft": {
+        "year": 2026,
+        "round": 1,
+        "pick": 4
+      },
+      "games": 6,
+      "wins": 3,
+      "losses": 3,
+      "minutes": 95,
+      "points": 22,
+      "fgm": 9,
+      "fga": 33,
+      "fgPct": 27.27272727272727,
+      "tpm": 2,
+      "tpa": 16,
+      "tpPct": 12.5,
+      "twoPm": 7,
+      "twoPa": 17,
+      "twoPPct": 41.17647058823529,
+      "ftm": 2,
+      "fta": 2,
+      "ftPct": 100,
+      "dunks": 0,
+      "oreb": 2,
+      "dreb": 6,
+      "reb": 8,
+      "ast": 3,
+      "stl": 2,
+      "blk": 0,
+      "tov": 2,
+      "goodDef": 0,
+      "fouls": 15,
+      "doubleDoubles": 0,
+      "tripleDoubles": 0,
+      "plusMinus": -5,
+      "screenAst": 0,
+      "deflections": 3,
+      "per": 3.790803790803791,
+      "offRtg": 67.64069264069263,
+      "defRtg": 120.06104220297995,
+      "netRtg": -52.42034956228731,
+      "efgPct": 30.30303030303,
+      "tsPct": 32.467532467532465,
+      "astPct": 5.084745762711,
+      "astTo": 1.5,
+      "astRatio": 7.71604938271605,
+      "orebPct": 2.597402597402,
+      "drebPct": 9.090909090909,
+      "rebPct": 5.594405594405,
+      "usgPct": 90.18700985320733,
+      "usgPctRaw": 18.037401970641465,
+      "pace": 70.93149877149877,
+      "tovPct": 5.574136008918617,
+      "toRatio": 6.149153876426604,
+      "pie": -5.405405405405405,
+      "poss": 172.7232,
+      "seasonHighs": {
+        "pts": {
+          "value": 11,
+          "date": "2026-12-16",
+          "opponentTeamCode": "60",
+          "times": 1,
+          "seasonCode": 49
+        },
+        "fgm": {
+          "value": 5,
+          "date": "2026-12-16",
+          "opponentTeamCode": "60",
+          "times": 1,
+          "seasonCode": 49,
+          "attempts": 13,
+          "pct": 38.5
+        },
+        "fgPct": {
+          "value": 50,
+          "date": "2026-12-13",
+          "opponentTeamCode": "55",
+          "times": 1,
+          "seasonCode": 49
+        },
+        "twoPm": {
+          "value": 4,
+          "date": "2026-12-16",
+          "opponentTeamCode": "60",
+          "times": 1,
+          "seasonCode": 49
+        },
+        "twoPPct": {
+          "value": 100,
+          "date": "2026-12-13",
+          "opponentTeamCode": "55",
+          "times": 1,
+          "seasonCode": 49
+        },
+        "tpm": {
+          "value": 1,
+          "date": "2026-12-16",
+          "opponentTeamCode": "60",
+          "times": 2,
+          "seasonCode": 49,
+          "attempts": 6,
+          "pct": 16.7
+        },
+        "tpPct": {
+          "value": 33.333333333333336,
+          "date": "2026-12-13",
+          "opponentTeamCode": "55",
+          "times": 1,
+          "seasonCode": 49
+        },
+        "ftm": {
+          "value": 2,
+          "date": "2026-12-13",
+          "opponentTeamCode": "55",
+          "times": 1,
+          "seasonCode": 49,
+          "attempts": 2,
+          "pct": 100
+        },
+        "ftPct": {
+          "value": 100,
+          "date": "2026-12-13",
+          "opponentTeamCode": "55",
+          "times": 1,
+          "seasonCode": 49
+        },
+        "oreb": {
+          "value": 1,
+          "date": "2026-12-16",
+          "opponentTeamCode": "60",
+          "times": 2,
+          "seasonCode": 49
+        },
+        "dreb": {
+          "value": 3,
+          "date": "2026-12-12",
+          "opponentTeamCode": "66",
+          "times": 2,
+          "seasonCode": 49
+        },
+        "reb": {
+          "value": 4,
+          "date": "2026-12-12",
+          "opponentTeamCode": "66",
+          "times": 1,
+          "seasonCode": 49
+        },
+        "ast": {
+          "value": 3,
+          "date": "2026-12-16",
+          "opponentTeamCode": "60",
+          "times": 1,
+          "seasonCode": 49
+        },
+        "stl": {
+          "value": 1,
+          "date": "2026-12-16",
+          "opponentTeamCode": "60",
+          "times": 2,
+          "seasonCode": 49
+        },
+        "blk": {
+          "value": 0,
+          "date": "2026-12-16",
+          "opponentTeamCode": "60",
+          "times": 6,
+          "seasonCode": 49
+        }
+      },
+      "shotZones": {
+        "total": {
+          "attempts": 33,
+          "made": 9
+        },
+        "zones": {
+          "rim": {
+            "a": 3,
+            "m": 2
+          },
+          "paint": {
+            "a": 13,
+            "m": 5
+          },
+          "mid": {
+            "a": 1,
+            "m": 0
+          },
+          "corner3": {
+            "a": 1,
+            "m": 0
+          },
+          "arc3": {
+            "a": 15,
+            "m": 2
+          }
+        },
+        "offenseType": null,
+        "corners": {
+          "left": {
+            "a": 0,
+            "m": 0
+          },
+          "right": {
+            "a": 1,
+            "m": 0
+          }
+        }
+      }
+    },
+    {
       "playerNo": "291208",
       "nameKo": "조한진",
       "nameEn": "CHO HAN JIN",
@@ -25146,17 +25594,17 @@
         "round": 2,
         "pick": 1
       },
-      "games": 12,
+      "games": 13,
       "wins": 10,
-      "losses": 2,
-      "minutes": 79,
+      "losses": 3,
+      "minutes": 81,
       "points": 22,
       "fgm": 8,
-      "fga": 14,
-      "fgPct": 57.14285714285714,
+      "fga": 15,
+      "fgPct": 53.333333333333336,
       "tpm": 3,
-      "tpa": 6,
-      "tpPct": 50,
+      "tpa": 7,
+      "tpPct": 42.857142857142854,
       "twoPm": 5,
       "twoPa": 8,
       "twoPPct": 62.5,
@@ -25172,31 +25620,31 @@
       "blk": 0,
       "tov": 2,
       "goodDef": 0,
-      "fouls": 17,
+      "fouls": 18,
       "doubleDoubles": 0,
       "tripleDoubles": 0,
-      "plusMinus": 38,
+      "plusMinus": 36,
       "screenAst": 0,
       "deflections": 1,
-      "per": 12.085606378514477,
-      "offRtg": 136.73428798727127,
-      "defRtg": 104.82009060811988,
-      "netRtg": 31.9141973791514,
-      "efgPct": 67.857142857142,
-      "tsPct": 69.79695431472081,
-      "astPct": 3.174603174603,
+      "per": 11.40495867768595,
+      "offRtg": 129.03528528528528,
+      "defRtg": 106.22434581836839,
+      "netRtg": 22.810939466916892,
+      "efgPct": 63.333333333333,
+      "tsPct": 65.63245823389022,
+      "astPct": 3.125,
       "astTo": 1,
-      "astRatio": 10.121457489878543,
-      "orebPct": 1.923076923076,
-      "drebPct": 8.333333333333,
-      "rebPct": 5.645161290322,
-      "usgPct": 56.48854961832061,
-      "usgPctRaw": 11.297709923664122,
-      "pace": 73.5384976919849,
-      "tovPct": 11.26126126126126,
-      "toRatio": 12.430389817024661,
-      "pie": 3.2911392405063293,
-      "poss": 145.152,
+      "astRatio": 9.633911368015413,
+      "orebPct": 1.88679245283,
+      "drebPct": 8.219178082191,
+      "rebPct": 5.555555555555,
+      "usgPct": 58.23193444251303,
+      "usgPctRaw": 11.646386888502606,
+      "pace": 73.78512396694214,
+      "tovPct": 10.660980810234541,
+      "toRatio": 11.73048048048048,
+      "pie": 2.261306532663317,
+      "poss": 147.9168,
       "seasonHighs": {
         "pts": {
           "value": 9,
@@ -25304,15 +25752,15 @@
         },
         "blk": {
           "value": 0,
-          "date": "2026-12-13",
-          "opponentTeamCode": "55",
-          "times": 21,
+          "date": "2026-12-16",
+          "opponentTeamCode": "60",
+          "times": 22,
           "seasonCode": 49
         }
       },
       "shotZones": {
         "total": {
-          "attempts": 14,
+          "attempts": 15,
           "made": 8
         },
         "zones": {
@@ -25333,7 +25781,7 @@
             "m": 0
           },
           "arc3": {
-            "a": 4,
+            "a": 5,
             "m": 3
           }
         },
@@ -25346,230 +25794,6 @@
           "right": {
             "a": 2,
             "m": 0
-          }
-        }
-      }
-    },
-    {
-      "playerNo": "291287",
-      "nameKo": "김훈",
-      "nameEn": "KIM HOON",
-      "teamCode": "60",
-      "teamName": "부산 KCC",
-      "teamShort": "KCC",
-      "isForeign": false,
-      "position": "F",
-      "positionLabel": "포워드",
-      "positionGroup": "F",
-      "nationality": "domestic",
-      "heightCm": 193,
-      "weightKg": 90,
-      "backNumber": "12",
-      "draft": {
-        "year": 2019,
-        "round": 2,
-        "pick": 5
-      },
-      "games": 16,
-      "wins": 7,
-      "losses": 9,
-      "minutes": 113,
-      "points": 20,
-      "fgm": 8,
-      "fga": 19,
-      "fgPct": 42.10526315789473,
-      "tpm": 3,
-      "tpa": 10,
-      "tpPct": 30,
-      "twoPm": 5,
-      "twoPa": 9,
-      "twoPPct": 55.55555555555556,
-      "ftm": 1,
-      "fta": 3,
-      "ftPct": 33.33333333333333,
-      "dunks": 0,
-      "oreb": 6,
-      "dreb": 13,
-      "reb": 19,
-      "ast": 2,
-      "stl": 1,
-      "blk": 1,
-      "tov": 3,
-      "goodDef": 1,
-      "fouls": 15,
-      "doubleDoubles": 0,
-      "tripleDoubles": 0,
-      "plusMinus": -3,
-      "screenAst": 1,
-      "deflections": 1,
-      "per": 9.533617772546712,
-      "offRtg": 120.28483448806776,
-      "defRtg": 123.98514093137254,
-      "netRtg": -3.7003064433048047,
-      "efgPct": 50,
-      "tsPct": 49.21259842519685,
-      "astPct": 2.325581395348,
-      "astTo": 0.6666666666666666,
-      "astRatio": 7.898894154818326,
-      "orebPct": 6.521739130434,
-      "drebPct": 15.116279069767,
-      "rebPct": 10.67415730337,
-      "usgPct": 45.69681768302242,
-      "usgPctRaw": 9.139363536604483,
-      "pace": 75.38083272031778,
-      "tovPct": 12.864493996569468,
-      "toRatio": 18.04272517321016,
-      "pie": 4.788732394366197,
-      "poss": 218.0736,
-      "seasonHighs": {
-        "pts": {
-          "value": 5,
-          "date": "2026-11-19",
-          "opponentTeamCode": "70",
-          "times": 2,
-          "seasonCode": 49
-        },
-        "fgm": {
-          "value": 2,
-          "date": "2026-11-19",
-          "opponentTeamCode": "70",
-          "times": 2,
-          "seasonCode": 49,
-          "attempts": 3,
-          "pct": 66.7
-        },
-        "fgPct": {
-          "value": 100,
-          "date": "2026-12-09",
-          "opponentTeamCode": "35",
-          "times": 3,
-          "seasonCode": 49
-        },
-        "twoPm": {
-          "value": 1,
-          "date": "2026-12-09",
-          "opponentTeamCode": "35",
-          "times": 5,
-          "seasonCode": 49
-        },
-        "twoPPct": {
-          "value": 100,
-          "date": "2026-12-09",
-          "opponentTeamCode": "35",
-          "times": 4,
-          "seasonCode": 49
-        },
-        "tpm": {
-          "value": 1,
-          "date": "2026-11-19",
-          "opponentTeamCode": "70",
-          "times": 3,
-          "seasonCode": 49,
-          "attempts": 2,
-          "pct": 50
-        },
-        "tpPct": {
-          "value": 100,
-          "date": "2026-11-15",
-          "opponentTeamCode": "64",
-          "times": 1,
-          "seasonCode": 49
-        },
-        "ftm": {
-          "value": 1,
-          "date": "2026-11-14",
-          "opponentTeamCode": "55",
-          "times": 1,
-          "seasonCode": 49,
-          "attempts": 2,
-          "pct": 50
-        },
-        "ftPct": {
-          "value": 50,
-          "date": "2026-11-14",
-          "opponentTeamCode": "55",
-          "times": 1,
-          "seasonCode": 49
-        },
-        "oreb": {
-          "value": 2,
-          "date": "2026-12-11",
-          "opponentTeamCode": "55",
-          "times": 2,
-          "seasonCode": 49
-        },
-        "dreb": {
-          "value": 4,
-          "date": "2026-10-18",
-          "opponentTeamCode": "70",
-          "times": 1,
-          "seasonCode": 49
-        },
-        "reb": {
-          "value": 4,
-          "date": "2026-10-18",
-          "opponentTeamCode": "70",
-          "times": 1,
-          "seasonCode": 49
-        },
-        "ast": {
-          "value": 1,
-          "date": "2026-12-06",
-          "opponentTeamCode": "06",
-          "times": 2,
-          "seasonCode": 49
-        },
-        "stl": {
-          "value": 1,
-          "date": "2026-12-06",
-          "opponentTeamCode": "06",
-          "times": 1,
-          "seasonCode": 49
-        },
-        "blk": {
-          "value": 1,
-          "date": "2026-12-06",
-          "opponentTeamCode": "06",
-          "times": 1,
-          "seasonCode": 49
-        }
-      },
-      "shotZones": {
-        "total": {
-          "attempts": 19,
-          "made": 8
-        },
-        "zones": {
-          "rim": {
-            "a": 1,
-            "m": 1
-          },
-          "paint": {
-            "a": 4,
-            "m": 3
-          },
-          "mid": {
-            "a": 3,
-            "m": 0
-          },
-          "corner3": {
-            "a": 3,
-            "m": 1
-          },
-          "arc3": {
-            "a": 8,
-            "m": 3
-          }
-        },
-        "offenseType": null,
-        "corners": {
-          "left": {
-            "a": 1,
-            "m": 0
-          },
-          "right": {
-            "a": 2,
-            "m": 1
           }
         }
       }
@@ -25594,17 +25818,17 @@
         "round": 1,
         "pick": 7
       },
-      "games": 18,
-      "wins": 9,
+      "games": 19,
+      "wins": 10,
       "losses": 9,
-      "minutes": 109,
+      "minutes": 114,
       "points": 20,
       "fgm": 6,
-      "fga": 18,
-      "fgPct": 33.33333333333333,
+      "fga": 19,
+      "fgPct": 31.57894736842105,
       "tpm": 2,
-      "tpa": 7,
-      "tpPct": 28.57142857142857,
+      "tpa": 8,
+      "tpPct": 25,
       "twoPm": 4,
       "twoPa": 11,
       "twoPPct": 36.36363636363637,
@@ -25613,38 +25837,38 @@
       "ftPct": 75,
       "dunks": 0,
       "oreb": 2,
-      "dreb": 5,
-      "reb": 7,
+      "dreb": 6,
+      "reb": 8,
       "ast": 17,
       "stl": 6,
       "blk": 0,
-      "tov": 4,
+      "tov": 5,
       "goodDef": 0,
       "fouls": 11,
       "doubleDoubles": 0,
       "tripleDoubles": 0,
-      "plusMinus": -3,
+      "plusMinus": -2,
       "screenAst": 1,
       "deflections": 3,
-      "per": 11.764705882352942,
-      "offRtg": 88.57709750566893,
-      "defRtg": 113.58967064921929,
-      "netRtg": -25.01257314355036,
-      "efgPct": 38.888888888888,
-      "tsPct": 46.46840148698885,
-      "astPct": 22.972972972972,
-      "astTo": 4.25,
-      "astRatio": 39.98118532455315,
-      "orebPct": 2.197802197802,
-      "drebPct": 4.950495049504,
-      "rebPct": 3.645833333333,
-      "usgPct": 53.60443622920518,
-      "usgPctRaw": 10.720887245841036,
-      "pace": 75.16941176470588,
-      "tovPct": 15.67398119122257,
-      "toRatio": 17.715419501133788,
-      "pie": 11.661807580174926,
-      "poss": 206.4384,
+      "per": 10.881965774462483,
+      "offRtg": 81.63531870428422,
+      "defRtg": 113.04260450160771,
+      "netRtg": -31.407285797323496,
+      "efgPct": 36.842105263157,
+      "tsPct": 44.40497335701599,
+      "astPct": 22.077922077922,
+      "astTo": 3.4,
+      "astRatio": 38.18508535489668,
+      "orebPct": 2.173913043478,
+      "drebPct": 5.607476635514,
+      "rebPct": 4.020100502512,
+      "usgPct": 54.79452054794521,
+      "usgPctRaw": 10.958904109589042,
+      "pace": 76.16645897323387,
+      "tovPct": 18.16860465116279,
+      "toRatio": 20.408829676071054,
+      "pie": 10.354223433242508,
+      "poss": 218.9952,
       "seasonHighs": {
         "pts": {
           "value": 5,
@@ -25752,15 +25976,15 @@
         },
         "blk": {
           "value": 0,
-          "date": "2026-12-13",
-          "opponentTeamCode": "64",
-          "times": 19,
+          "date": "2026-12-16",
+          "opponentTeamCode": "70",
+          "times": 20,
           "seasonCode": 49
         }
       },
       "shotZones": {
         "total": {
-          "attempts": 18,
+          "attempts": 19,
           "made": 6
         },
         "zones": {
@@ -25781,7 +26005,7 @@
             "m": 1
           },
           "arc3": {
-            "a": 5,
+            "a": 6,
             "m": 1
           }
         },
@@ -27585,230 +27809,6 @@
           },
           "right": {
             "a": 0,
-            "m": 0
-          }
-        }
-      }
-    },
-    {
-      "playerNo": "291949",
-      "nameKo": "구민교",
-      "nameEn": "KU MIN GYO",
-      "teamCode": "70",
-      "teamName": "안양 정관장",
-      "teamShort": "JUNG KWAN JANG",
-      "isForeign": false,
-      "position": "F",
-      "positionLabel": "포워드",
-      "positionGroup": "F",
-      "nationality": "domestic",
-      "heightCm": 196,
-      "weightKg": 105,
-      "backNumber": "32",
-      "draft": {
-        "year": 2026,
-        "round": 1,
-        "pick": 4
-      },
-      "games": 5,
-      "wins": 3,
-      "losses": 2,
-      "minutes": 69,
-      "points": 11,
-      "fgm": 4,
-      "fga": 20,
-      "fgPct": 20,
-      "tpm": 1,
-      "tpa": 10,
-      "tpPct": 10,
-      "twoPm": 3,
-      "twoPa": 10,
-      "twoPPct": 30,
-      "ftm": 2,
-      "fta": 2,
-      "ftPct": 100,
-      "dunks": 0,
-      "oreb": 1,
-      "dreb": 6,
-      "reb": 7,
-      "ast": 0,
-      "stl": 1,
-      "blk": 0,
-      "tov": 1,
-      "goodDef": 0,
-      "fouls": 11,
-      "doubleDoubles": 0,
-      "tripleDoubles": 0,
-      "plusMinus": -15,
-      "screenAst": 0,
-      "deflections": 2,
-      "per": 1.1608222490931075,
-      "offRtg": 54.877075351213286,
-      "defRtg": 127.66368554709065,
-      "netRtg": -72.78661019587736,
-      "efgPct": 22.5,
-      "tsPct": 26.340996168582375,
-      "astPct": 0,
-      "astTo": 0,
-      "astRatio": 0,
-      "orebPct": 1.960784313725,
-      "drebPct": 13.333333333333,
-      "rebPct": 7.291666666666,
-      "usgPct": 78.54681217690982,
-      "usgPctRaw": 15.709362435381964,
-      "pace": 68.26749214026601,
-      "tovPct": 4.570383912248629,
-      "toRatio": 4.988825031928481,
-      "pie": -12.179487179487179,
-      "poss": 119.3088,
-      "seasonHighs": {
-        "pts": {
-          "value": 7,
-          "date": "2026-12-13",
-          "opponentTeamCode": "55",
-          "times": 1,
-          "seasonCode": 49
-        },
-        "fgm": {
-          "value": 2,
-          "date": "2026-12-13",
-          "opponentTeamCode": "55",
-          "times": 1,
-          "seasonCode": 49,
-          "attempts": 4,
-          "pct": 50
-        },
-        "fgPct": {
-          "value": 50,
-          "date": "2026-12-13",
-          "opponentTeamCode": "55",
-          "times": 1,
-          "seasonCode": 49
-        },
-        "twoPm": {
-          "value": 1,
-          "date": "2026-12-13",
-          "opponentTeamCode": "55",
-          "times": 3,
-          "seasonCode": 49
-        },
-        "twoPPct": {
-          "value": 100,
-          "date": "2026-12-13",
-          "opponentTeamCode": "55",
-          "times": 1,
-          "seasonCode": 49
-        },
-        "tpm": {
-          "value": 1,
-          "date": "2026-12-13",
-          "opponentTeamCode": "55",
-          "times": 1,
-          "seasonCode": 49,
-          "attempts": 3,
-          "pct": 33.3
-        },
-        "tpPct": {
-          "value": 33.333333333333336,
-          "date": "2026-12-13",
-          "opponentTeamCode": "55",
-          "times": 1,
-          "seasonCode": 49
-        },
-        "ftm": {
-          "value": 2,
-          "date": "2026-12-13",
-          "opponentTeamCode": "55",
-          "times": 1,
-          "seasonCode": 49,
-          "attempts": 2,
-          "pct": 100
-        },
-        "ftPct": {
-          "value": 100,
-          "date": "2026-12-13",
-          "opponentTeamCode": "55",
-          "times": 1,
-          "seasonCode": 49
-        },
-        "oreb": {
-          "value": 1,
-          "date": "2026-12-12",
-          "opponentTeamCode": "66",
-          "times": 1,
-          "seasonCode": 49
-        },
-        "dreb": {
-          "value": 3,
-          "date": "2026-12-12",
-          "opponentTeamCode": "66",
-          "times": 2,
-          "seasonCode": 49
-        },
-        "reb": {
-          "value": 4,
-          "date": "2026-12-12",
-          "opponentTeamCode": "66",
-          "times": 1,
-          "seasonCode": 49
-        },
-        "ast": {
-          "value": 0,
-          "date": "2026-12-13",
-          "opponentTeamCode": "55",
-          "times": 5,
-          "seasonCode": 49
-        },
-        "stl": {
-          "value": 1,
-          "date": "2026-12-12",
-          "opponentTeamCode": "66",
-          "times": 1,
-          "seasonCode": 49
-        },
-        "blk": {
-          "value": 0,
-          "date": "2026-12-13",
-          "opponentTeamCode": "55",
-          "times": 5,
-          "seasonCode": 49
-        }
-      },
-      "shotZones": {
-        "total": {
-          "attempts": 20,
-          "made": 4
-        },
-        "zones": {
-          "rim": {
-            "a": 1,
-            "m": 1
-          },
-          "paint": {
-            "a": 8,
-            "m": 2
-          },
-          "mid": {
-            "a": 1,
-            "m": 0
-          },
-          "corner3": {
-            "a": 1,
-            "m": 0
-          },
-          "arc3": {
-            "a": 9,
-            "m": 1
-          }
-        },
-        "offenseType": null,
-        "corners": {
-          "left": {
-            "a": 0,
-            "m": 0
-          },
-          "right": {
-            "a": 1,
             "m": 0
           }
         }
@@ -30421,23 +30421,23 @@
         },
         "oreb": {
           "value": 0,
-          "date": "2026-12-13",
-          "opponentTeamCode": "55",
-          "times": 5,
+          "date": "2026-12-16",
+          "opponentTeamCode": "60",
+          "times": 6,
           "seasonCode": 49
         },
         "dreb": {
           "value": 0,
-          "date": "2026-12-13",
-          "opponentTeamCode": "55",
-          "times": 5,
+          "date": "2026-12-16",
+          "opponentTeamCode": "60",
+          "times": 6,
           "seasonCode": 49
         },
         "reb": {
           "value": 0,
-          "date": "2026-12-13",
-          "opponentTeamCode": "55",
-          "times": 5,
+          "date": "2026-12-16",
+          "opponentTeamCode": "60",
+          "times": 6,
           "seasonCode": 49
         },
         "ast": {
@@ -30449,16 +30449,16 @@
         },
         "stl": {
           "value": 0,
-          "date": "2026-12-13",
-          "opponentTeamCode": "55",
-          "times": 5,
+          "date": "2026-12-16",
+          "opponentTeamCode": "60",
+          "times": 6,
           "seasonCode": 49
         },
         "blk": {
           "value": 0,
-          "date": "2026-12-13",
-          "opponentTeamCode": "55",
-          "times": 5,
+          "date": "2026-12-16",
+          "opponentTeamCode": "60",
+          "times": 6,
           "seasonCode": 49
         }
       },
@@ -33077,34 +33077,34 @@
         },
         "tpm": {
           "value": 0,
-          "date": "2026-12-13",
-          "opponentTeamCode": "64",
-          "times": 21,
+          "date": "2026-12-16",
+          "opponentTeamCode": "70",
+          "times": 22,
           "seasonCode": 49,
           "attempts": null,
           "pct": null
         },
         "tpPct": {
           "value": 0,
-          "date": "2026-12-13",
-          "opponentTeamCode": "64",
-          "times": 21,
+          "date": "2026-12-16",
+          "opponentTeamCode": "70",
+          "times": 22,
           "seasonCode": 49
         },
         "ftm": {
           "value": 0,
-          "date": "2026-12-13",
-          "opponentTeamCode": "64",
-          "times": 21,
+          "date": "2026-12-16",
+          "opponentTeamCode": "70",
+          "times": 22,
           "seasonCode": 49,
           "attempts": null,
           "pct": null
         },
         "ftPct": {
           "value": 0,
-          "date": "2026-12-13",
-          "opponentTeamCode": "64",
-          "times": 21,
+          "date": "2026-12-16",
+          "opponentTeamCode": "70",
+          "times": 22,
           "seasonCode": 49
         },
         "oreb": {
@@ -33130,23 +33130,23 @@
         },
         "ast": {
           "value": 0,
-          "date": "2026-12-13",
-          "opponentTeamCode": "64",
-          "times": 21,
+          "date": "2026-12-16",
+          "opponentTeamCode": "70",
+          "times": 22,
           "seasonCode": 49
         },
         "stl": {
           "value": 0,
-          "date": "2026-12-13",
-          "opponentTeamCode": "64",
-          "times": 21,
+          "date": "2026-12-16",
+          "opponentTeamCode": "70",
+          "times": 22,
           "seasonCode": 49
         },
         "blk": {
           "value": 0,
-          "date": "2026-12-13",
-          "opponentTeamCode": "64",
-          "times": 21,
+          "date": "2026-12-16",
+          "opponentTeamCode": "70",
+          "times": 22,
           "seasonCode": 49
         }
       },
@@ -36752,10 +36752,10 @@
         "round": 1,
         "pick": 10
       },
-      "games": 2,
-      "wins": 0,
+      "games": 3,
+      "wins": 1,
       "losses": 2,
-      "minutes": 9,
+      "minutes": 15,
       "points": 0,
       "fgm": 0,
       "fga": 2,
@@ -36778,106 +36778,106 @@
       "blk": 0,
       "tov": 0,
       "goodDef": 0,
-      "fouls": 2,
+      "fouls": 3,
       "doubleDoubles": 0,
       "tripleDoubles": 0,
-      "plusMinus": 5,
+      "plusMinus": 3,
       "screenAst": 0,
       "deflections": 0,
-      "per": -4.615384615384616,
+      "per": -2.684563758389262,
       "offRtg": 0,
-      "defRtg": 123.66154562383613,
-      "netRtg": -123.66154562383613,
+      "defRtg": 101.50649641577061,
+      "netRtg": -101.50649641577061,
       "efgPct": 0,
       "tsPct": 0,
       "astPct": 0,
       "astTo": 0,
       "astRatio": 0,
       "orebPct": 0,
-      "drebPct": 12.5,
-      "rebPct": 7.142857142857,
-      "usgPct": 53.304904051172706,
-      "usgPctRaw": 10.660980810234541,
-      "pace": 66.63876923076923,
+      "drebPct": 6.666666666666,
+      "rebPct": 4.545454545454,
+      "usgPct": 34.77051460361613,
+      "usgPctRaw": 6.9541029207232254,
+      "pace": 71.54255033557047,
       "tovPct": 0,
       "toRatio": 0,
-      "pie": -17.142857142857142,
-      "poss": 15.1296,
+      "pie": -14.035087719298247,
+      "poss": 24.7296,
       "seasonHighs": {
         "pts": {
           "value": 0,
-          "date": "2026-12-13",
-          "opponentTeamCode": "64",
-          "times": 3,
+          "date": "2026-12-16",
+          "opponentTeamCode": "70",
+          "times": 4,
           "seasonCode": 49
         },
         "fgm": {
           "value": 0,
-          "date": "2026-12-13",
-          "opponentTeamCode": "64",
-          "times": 3,
+          "date": "2026-12-16",
+          "opponentTeamCode": "70",
+          "times": 4,
           "seasonCode": 49,
-          "attempts": 1,
-          "pct": 0
+          "attempts": null,
+          "pct": null
         },
         "fgPct": {
           "value": 0,
-          "date": "2026-12-13",
-          "opponentTeamCode": "64",
-          "times": 3,
+          "date": "2026-12-16",
+          "opponentTeamCode": "70",
+          "times": 4,
           "seasonCode": 49
         },
         "twoPm": {
           "value": 0,
-          "date": "2026-12-13",
-          "opponentTeamCode": "64",
-          "times": 3,
+          "date": "2026-12-16",
+          "opponentTeamCode": "70",
+          "times": 4,
           "seasonCode": 49
         },
         "twoPPct": {
           "value": 0,
-          "date": "2026-12-13",
-          "opponentTeamCode": "64",
-          "times": 3,
+          "date": "2026-12-16",
+          "opponentTeamCode": "70",
+          "times": 4,
           "seasonCode": 49
         },
         "tpm": {
           "value": 0,
-          "date": "2026-12-13",
-          "opponentTeamCode": "64",
-          "times": 3,
+          "date": "2026-12-16",
+          "opponentTeamCode": "70",
+          "times": 4,
           "seasonCode": 49,
-          "attempts": 1,
-          "pct": 0
+          "attempts": null,
+          "pct": null
         },
         "tpPct": {
           "value": 0,
-          "date": "2026-12-13",
-          "opponentTeamCode": "64",
-          "times": 3,
+          "date": "2026-12-16",
+          "opponentTeamCode": "70",
+          "times": 4,
           "seasonCode": 49
         },
         "ftm": {
           "value": 0,
-          "date": "2026-12-13",
-          "opponentTeamCode": "64",
-          "times": 3,
+          "date": "2026-12-16",
+          "opponentTeamCode": "70",
+          "times": 4,
           "seasonCode": 49,
           "attempts": null,
           "pct": null
         },
         "ftPct": {
           "value": 0,
-          "date": "2026-12-13",
-          "opponentTeamCode": "64",
-          "times": 3,
+          "date": "2026-12-16",
+          "opponentTeamCode": "70",
+          "times": 4,
           "seasonCode": 49
         },
         "oreb": {
           "value": 0,
-          "date": "2026-12-13",
-          "opponentTeamCode": "64",
-          "times": 3,
+          "date": "2026-12-16",
+          "opponentTeamCode": "70",
+          "times": 4,
           "seasonCode": 49
         },
         "dreb": {
@@ -36896,23 +36896,23 @@
         },
         "ast": {
           "value": 0,
-          "date": "2026-12-13",
-          "opponentTeamCode": "64",
-          "times": 3,
+          "date": "2026-12-16",
+          "opponentTeamCode": "70",
+          "times": 4,
           "seasonCode": 49
         },
         "stl": {
           "value": 0,
-          "date": "2026-12-13",
-          "opponentTeamCode": "64",
-          "times": 3,
+          "date": "2026-12-16",
+          "opponentTeamCode": "70",
+          "times": 4,
           "seasonCode": 49
         },
         "blk": {
           "value": 0,
-          "date": "2026-12-13",
-          "opponentTeamCode": "64",
-          "times": 3,
+          "date": "2026-12-16",
+          "opponentTeamCode": "70",
+          "times": 4,
           "seasonCode": 49
         }
       },
@@ -37651,24 +37651,24 @@
   },
   "shotZoneLeague": {
     "rim": {
-      "a": 2076,
-      "m": 1417
+      "a": 2092,
+      "m": 1427
     },
     "paint": {
-      "a": 3924,
-      "m": 2212
+      "a": 3980,
+      "m": 2244
     },
     "mid": {
-      "a": 1846,
-      "m": 707
+      "a": 1856,
+      "m": 710
     },
     "corner3": {
       "a": 744,
       "m": 248
     },
     "arc3": {
-      "a": 5033,
-      "m": 1711
+      "a": 5088,
+      "m": 1731
     }
   },
   "champion": null,
