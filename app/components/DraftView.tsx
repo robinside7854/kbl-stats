@@ -91,7 +91,7 @@ export default function DraftView({ years, initial }: { years: number[]; initial
           <YearSummary data={data} />
           <h2 className="mt-5 flex items-center text-h2 font-bold">
             지명 순서와 등급
-            <NoteInfo title="지명 순서와 등급" text="등급은 같은 해에 뽑힌 선수끼리 비교한 거예요. 통산 득점·리바운드·어시스트·스틸·블록을 더한 값과 그 경기당 값을 반반으로 매기고, MVP·베스트5·수비상·신인상 같은 상을 받으면 점수를 더해요. 그해 1위와 상위 5%가 S예요. 경기 수가 적으면 낮게 잡고, 우승은 팀 성적이라 넣지 않았어요. 해마다 따로 매겨서 다른 해의 S와는 비교할 수 없어요. KBL 정규시즌에 한 경기도 뛰지 않은 지명 선수는 기록이 없어 목록에 없어요." />
+            <NoteInfo title="지명 순서와 등급" text="등급은 같은 해에 뽑힌 선수끼리 비교한 거예요. 통산 득점·리바운드·어시스트·스틸·블록을 더한 값과 그 경기당 값을 반반으로 매기고, MVP·베스트5·수비상·신인상 같은 상과 우승(그 시즌 절반 이상 뛴 경우)에 점수를 더해요. 경기 수가 적으면 낮게 잡아요. 동기 1위는 S이고, 1위가 아니어도 역대 드래프트 선수 전체에서 손꼽히면 S예요. A부터는 동기 안 순위라 다른 해와 비교할 수 없어요. KBL 정규시즌에 한 경기도 뛰지 않은 지명 선수는 기록이 없어 목록에 없어요." />
           </h2>
           <ol className="surface-card tabular mt-2 divide-y divide-line rounded-container">
             {data.players.map((p) => (

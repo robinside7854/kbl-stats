@@ -1,7 +1,7 @@
 // 기록 메뉴 리그 변화·드래프트·외국 선수 명예의 전당 규칙 검증 (2026-10-16).
 // 실행: npx tsx tests/history.test.ts
 import assert from "node:assert/strict";
-import { draftAwardPoints, draftClassGrades, draftClassHonors, draftOrder, draftYearFromParam, draftYearHref, draftYears, hasDuplicatePicks, pickLabel, pickShort, type DraftPick } from "../lib/draft";
+import { draftAwardPoints, draftClassGrades, draftClassHonors, draftLegends, draftOrder, draftYearFromParam, draftYearHref, draftYears, fullTitles, hasDuplicatePicks, pickLabel, pickShort, type DraftPick } from "../lib/draft";
 import { hallReasons, honorChips, majorAwardCount, rankForeignSeasons, sortHall, type HallSortable } from "../lib/hall";
 import type { PlayerAward } from "../lib/types";
 
@@ -49,6 +49,15 @@ assert.equal(draftClassGrades(close).get("top"), "S");
 const awarded = draftClassGrades(close.map((r) => (r.id === "two" ? { ...r, awards: [{ key: "mvp" as const, seasonCode: 11 }] } : r)));
 assert.equal(awarded.get("two"), "S");
 assert.notEqual(awarded.get("top"), "S");
+// 우승: 절반 이상 뛴 시즌만, 같은 시즌 중복은 한 번, 점수를 더한다
+const mg = new Map([[11, 54], [13, 54]]);
+assert.equal(fullTitles([11, 11, 13], [{ seasonCode: 11, games: 27 }, { seasonCode: 13, games: 5 }], mg), 1);
+assert.equal(fullTitles([11], [], mg), 0);
+assert.equal(draftClassGrades(close.map((r) => (r.id === "two" ? { ...r, titles: 2 } : r))).get("two"), "S");
+// 역대 반열이면 동기 1위가 아니어도 S
+assert.equal(draftClassGrades(close, new Set(["two"])).get("two"), "S");
+assert.equal(draftClassGrades(close, new Set(["two"])).get("top"), "S");
+assert.deepEqual([...draftLegends(close)].sort(), ["top", "two"]);
 console.log("history: 드래프트 통과");
 
 // ── 외국 선수 명예의 전당 ──

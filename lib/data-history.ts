@@ -14,7 +14,7 @@ import {
 } from "./data";
 import { seasonRangeLabel, seasonShortLabel, teamStints } from "./career";
 import { FALLBACK_TEAM_COLOR } from "./teams";
-import { draftClassGrades, draftClassHonors, draftOrder, draftYears, hasDuplicatePicks, pickShort, type DraftHonorRow } from "./draft";
+import { draftClassGrades, draftClassHonors, draftLegends, draftOrder, draftYears, fullTitles, hasDuplicatePicks, pickShort, type DraftHonorRow } from "./draft";
 import { hallReasons, honorChips, rankForeignSeasons, type HallReason, type HonorChip } from "./hall";
 import { isActiveCareer, seasonBestMinGames, type CareerTotal } from "./records";
 import type { Grade } from "./metrics";
@@ -93,6 +93,43 @@ export function loadDraftYears(): number[] {
   return draftYears(loadPlayersIndex());
 }
 
+let maxGamesCache: Map<number, number> | null = null;
+/** 시즌마다 가장 많이 뛴 선수의 경기 수 */
+function seasonMaxGames(): Map<number, number> {
+  if (!maxGamesCache) {
+    maxGamesCache = new Map();
+    for (const e of loadPlayersIndex()) for (const s of e.seasons) maxGamesCache.set(s.seasonCode, Math.max(maxGamesCache.get(s.seasonCode) ?? 0, s.games));
+  }
+  return maxGamesCache;
+}
+
+/** 드래프트 선수 한 명의 재료 (통산 합계·수상·우승) */
+function draftRowOf(e: PlayerIndexEntry) {
+  const t = careerTotalOf(e.id);
+  return {
+    e,
+    t,
+    id: e.id,
+    round: e.draft?.round ?? null,
+    pick: e.draft?.pick ?? null,
+    games: t?.games ?? 0,
+    points: t?.points ?? 0,
+    reb: t?.reb ?? 0,
+    ast: t?.ast ?? 0,
+    stl: t?.stl ?? 0,
+    blk: t?.blk ?? 0,
+    awards: e.awards,
+    titles: fullTitles(e.championships, e.seasons, seasonMaxGames()),
+  };
+}
+
+let legendsCache: Set<string> | null = null;
+/** 드래프트 출신 전체에서 역대 반열인 선수 (lib/draft draftLegends) */
+function loadDraftLegends(): Set<string> {
+  if (!legendsCache) legendsCache = draftLegends(loadPlayersIndex().filter((e) => e.draft).map(draftRowOf));
+  return legendsCache;
+}
+
 /** 연도별 드래프트 결과 (없는 연도면 null) */
 export function loadDraftYear(year: number): DraftYearData | null {
   if (!draftCache) draftCache = new Map();
@@ -100,24 +137,8 @@ export function loadDraftYear(year: number): DraftYearData | null {
   const latest = latestCode();
   const entries = loadPlayersIndex().filter((e) => e.draft?.year === year);
   if (entries.length === 0) return null;
-  const rows = entries.map((e) => {
-    const t = careerTotalOf(e.id);
-    return {
-      e,
-      t,
-      id: e.id,
-      round: e.draft!.round,
-      pick: e.draft!.pick,
-      games: t?.games ?? 0,
-      points: t?.points ?? 0,
-      reb: t?.reb ?? 0,
-      ast: t?.ast ?? 0,
-      stl: t?.stl ?? 0,
-      blk: t?.blk ?? 0,
-      awards: e.awards,
-    };
-  });
-  const grades = draftClassGrades(rows);
+  const rows = entries.map(draftRowOf);
+  const grades = draftClassGrades(rows, loadDraftLegends());
   const players: DraftPlayerView[] = draftOrder(rows).map((row) => {
       const { e, t } = row;
       const last = lastStint(e);

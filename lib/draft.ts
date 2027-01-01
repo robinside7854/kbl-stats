@@ -41,7 +41,7 @@ export function draftOrder<T extends Pick<DraftPick, "round" | "pick">>(rows: re
 export const DRAFT_GRADE_PRIOR_GAMES = 10;
 /**
  * 상 한 번에 더하는 점수 (기록 점수는 100점 만점, 2027-01-01 사용자: "상도 등급에 더해 주세요"). 우리 규칙.
- * 여러 번 받으면 시즌마다 더한다. 외국선수 MVP(국내 드래프트와 무관)·올스타전 MVP(이벤트)·우승(팀 성적)은 넣지 않는다.
+ * 여러 번 받으면 시즌마다 더한다. 외국선수 MVP(국내 드래프트와 무관)·올스타전 MVP(이벤트)는 넣지 않는다.
  */
 export const DRAFT_AWARD_POINTS: Partial<Record<AwardKey, number>> = {
   mvp: 10,
@@ -63,28 +63,64 @@ export function draftAwardPoints(awards: readonly PlayerAward[] | null | undefin
 /** 비교할 동기가 이보다 적으면 등급을 매기지 않는다 */
 export const DRAFT_GRADE_MIN_CLASS = 5;
 
+/** 우승 한 번에 더하는 점수 — 그 시즌 절반 이상 뛴 우승만(fullTitles) */
+export const DRAFT_TITLE_POINTS = 3;
+/** 드래프트 출신 전체를 한 줄로 세운 점수가 이 값 이상이면 "역대 반열" — 동기 1위가 아니어도 S (우리 규칙) */
+export const DRAFT_LEGEND_SCORE = 75;
+
+/** 그 시즌 최다 출전 선수의 절반 이상 뛴 우승 시즌 수 (거의 안 뛴 우승은 등급 점수에 넣지 않는다) */
+export function fullTitles(
+  championships: readonly number[] | null | undefined,
+  seasons: readonly { seasonCode: number; games: number }[],
+  maxGames: ReadonlyMap<number, number>,
+): number {
+  return [...new Set(championships ?? [])].filter((c) => {
+    const games = seasons.filter((s) => s.seasonCode === c).reduce((n, s) => n + s.games, 0);
+    return games > 0 && games >= (maxGames.get(c) ?? 0) / 2;
+  }).length;
+}
+
+export type DraftScoreRow = Pick<DraftPick, "id" | "games" | "points" | "reb" | "ast" | "stl" | "blk"> & {
+  awards?: readonly PlayerAward[] | null;
+  /** fullTitles 로 센 우승 수 */
+  titles?: number;
+};
+
 /**
- * 드래프트 동기끼리 비교한 등급 (2027-01-01 사용자: "루키간 비교해서 S부터"). KBL 공식 평가가 아니라 우리 규칙.
+ * 비교할 선수들(rows) 안에서의 점수:
  *   기록 합 = 통산 득점 + 리바운드 + 어시스트 + 스틸 + 블록
- *   점수 = 기록 합 ÷ 동기 최고 × 50 + (기록 합 ÷ (경기 수 + 10)) ÷ 동기 최고 × 50  → 쌓은 기록과 경기당 활약을 반반
- *          + 받은 상 점수(draftAwardPoints)
- *   등급 = 동기 안 순위의 백분위에 종합 등급 컷(S 상위 5% … lib/metrics OVERALL_GRADE_CUTS), 1위는 늘 S. 점수가 같으면 같은 순위.
+ *   점수 = 기록 합 ÷ 최고 × 50 + (기록 합 ÷ (경기 수 + 10)) ÷ 최고 × 50  → 쌓은 기록과 경기당 활약을 반반
+ *          + 받은 상 점수(draftAwardPoints) + 우승 × DRAFT_TITLE_POINTS
  */
-export function draftClassGrades(rows: readonly (Pick<DraftPick, "games" | "points" | "reb" | "ast" | "stl" | "blk"> & { id: string; awards?: readonly PlayerAward[] | null })[]): Map<string, Grade> {
-  const out = new Map<string, Grade>();
-  if (rows.length < DRAFT_GRADE_MIN_CLASS) return out;
+export function draftScores(rows: readonly DraftScoreRow[]): Map<string, number> {
   const base = rows.map((r) => {
     const total = r.points + r.reb + r.ast + r.stl + r.blk;
-    return { id: r.id, total, rate: total / (r.games + DRAFT_GRADE_PRIOR_GAMES), bonus: draftAwardPoints(r.awards) };
+    return { id: r.id, total, rate: total / (r.games + DRAFT_GRADE_PRIOR_GAMES), bonus: draftAwardPoints(r.awards) + (r.titles ?? 0) * DRAFT_TITLE_POINTS };
   });
-  const maxTotal = Math.max(...base.map((b) => b.total));
-  const maxRate = Math.max(...base.map((b) => b.rate));
-  if (maxTotal <= 0) return out;
-  const scored = base.map((b) => ({ id: b.id, score: (b.total / maxTotal) * 50 + (b.rate / maxRate) * 50 + b.bonus }));
-  for (const s of scored) {
-    const above = scored.filter((o) => o.score > s.score).length;
-    const g = above === 0 ? "S" : overallGrade(((rows.length - above - 0.5) / rows.length) * 100);
-    if (g !== "-") out.set(s.id, g);
+  const maxTotal = Math.max(0, ...base.map((b) => b.total));
+  const maxRate = Math.max(0, ...base.map((b) => b.rate));
+  if (maxTotal <= 0) return new Map();
+  return new Map(base.map((b) => [b.id, (b.total / maxTotal) * 50 + (b.rate / maxRate) * 50 + b.bonus]));
+}
+
+/** 역대 반열 선수: 드래프트 출신 전체(rows)에서 점수가 DRAFT_LEGEND_SCORE 이상 */
+export function draftLegends(rows: readonly DraftScoreRow[]): Set<string> {
+  return new Set([...draftScores(rows)].filter(([, score]) => score >= DRAFT_LEGEND_SCORE).map(([id]) => id));
+}
+
+/**
+ * 드래프트 동기끼리 비교한 등급 (2027-01-01 사용자: "루키간 비교해서 S부터"). KBL 공식 평가가 아니라 우리 규칙.
+ *   등급 = 동기 안 점수(draftScores) 순위의 백분위에 종합 등급 컷(S 상위 5% … lib/metrics OVERALL_GRADE_CUTS), 점수가 같으면 같은 순위.
+ *   동기 1위와 역대 반열(legends)은 늘 S — S 는 한 해에 여러 명일 수 있다.
+ */
+export function draftClassGrades(rows: readonly DraftScoreRow[], legends: ReadonlySet<string> = new Set()): Map<string, Grade> {
+  const out = new Map<string, Grade>();
+  if (rows.length < DRAFT_GRADE_MIN_CLASS) return out;
+  const scores = draftScores(rows);
+  for (const [id, score] of scores) {
+    const above = [...scores.values()].filter((o) => o > score).length;
+    const g = above === 0 || legends.has(id) ? "S" : overallGrade(((rows.length - above - 0.5) / rows.length) * 100);
+    if (g !== "-") out.set(id, g);
   }
   return out;
 }

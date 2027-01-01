@@ -39,8 +39,8 @@ export const UPDATE_POSTS: UpdatePost[] = [
     blocks: [
       { kind: "list", items: [
         "같은 해에 뽑힌 선수끼리 비교해서 S부터 F까지 나와요",
-        "통산 기록과 경기당 기록을 반반씩 보고, MVP나 베스트5 같은 상을 받으면 점수를 더해요",
-        "해마다 따로 매겨서 다른 해의 S와는 비교할 수 없어요",
+        "통산 기록과 경기당 기록을 반반씩 보고, 상과 우승은 점수를 더해요",
+        "동기 1위는 S고, 1위가 아니어도 역대로 손꼽히는 선수면 S예요",
       ] },
       { kind: "list", items: [{ text: "드래프트 보기", href: "/records/draft" }] },
     ],
