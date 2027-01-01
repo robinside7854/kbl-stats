@@ -17,6 +17,7 @@ import InfoLink from "./InfoLink";
 import { ResultTag } from "./StreakText";
 import TeamLogo from "./TeamLogo";
 import { trackEvent, trackFilters } from "./track";
+import { teamTightLabel } from "@/lib/images";
 
 const SEASONS_VISIBLE = 5;
 
@@ -93,11 +94,11 @@ export default function PlayerClutch({ data: view }: { data: PlayerClutchView })
                       >
                         {s.label}
                       </span>
-                      <span className="w-3 shrink-0 text-caption text-ink-3" aria-label={s.home ? "홈" : "원정"}>
+                      <span className="w-4 shrink-0 whitespace-nowrap text-caption text-ink-3" aria-label={s.home ? "홈" : "원정"}>
                         {s.home ? "vs" : "@"}
                       </span>
                       <TeamLogo logoUrl={s.opp.logoUrl} shortName={s.opp.shortName} color={s.opp.color} size={18} />
-                      <span className="min-w-0 truncate text-ink">{s.opp.shortName}</span>
+                      <span className="min-w-0 truncate text-ink">{teamTightLabel(s.opp.shortName)}</span>
                       <span className="ml-auto shrink-0 whitespace-nowrap pl-1">
                         <ResultTag win /> <span className="text-ink-2">{s.teamScore}-{s.oppScore}</span>
                       </span>

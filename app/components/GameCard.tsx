@@ -13,7 +13,7 @@ import { createPortal } from "react-dom";
 import type { ClutchLine, GameBoxRow, SeasonGame, TeamColor } from "@/lib/types";
 import { winningLine } from "@/lib/clutch";
 import { gameDayLabel, gameKeyPoints, matchupLine, matchupTitle, STANDOUT_LABELS, standoutLine, winnerSide, type MatchupEdge, type Standout } from "@/lib/games";
-import { teamShortLabel } from "@/lib/images";
+import { teamShortLabel, teamTightLabel } from "@/lib/images";
 import { FALLBACK_TEAM_COLOR } from "@/lib/teams";
 import BoxScore, { WinningTag } from "./BoxScore";
 import { IconClose, IconExternal, IconPlay } from "./icons";
@@ -129,8 +129,8 @@ export default function GameCard({ game: g, seasonCode, teams, stars = null, loa
             const list = starsOf(s.key);
             return list.length > 0 ? (
               <li key={s.key} className="flex min-w-0 gap-1.5">
-                <TeamLink code={s.code} season={seasonCode} place={`${place}_card`} className="-my-[5px] w-14 shrink-0 truncate pt-[7px] pb-[5px] text-caption text-ink-3">
-                  {teamShortLabel(s.info.shortName)}
+                <TeamLink code={s.code} season={seasonCode} place={`${place}_card`} className="-my-[5px] w-12 shrink-0 truncate pt-[7px] pb-[5px] text-caption text-ink-3">
+                  {teamTightLabel(s.info.shortName)}
                 </TeamLink>
                 <ul className="min-w-0 flex-1 space-y-0.5">
                   {list.map((st) => (
@@ -138,7 +138,7 @@ export default function GameCard({ game: g, seasonCode, teams, stars = null, loa
                       <span className="w-8 shrink-0 rounded-sm bg-surface-2 text-center text-caption font-semibold text-ink-2">{STANDOUT_LABELS[st.kind]}</span>
                       <Link
                         href={`/player/${st.row.id}?season=${seasonCode}`}
-                        className="hit-y focus-ring min-w-0 truncate rounded-md font-semibold text-ink underline-offset-2 hover:underline"
+                        className={`hit-y focus-ring min-w-0 truncate rounded-md font-semibold text-ink underline-offset-2 hover:underline ${[...st.row.nameKo].length >= 8 ? "text-caption tracking-tight" : ""}`}
                       >
                         {st.row.nameKo}
                       </Link>

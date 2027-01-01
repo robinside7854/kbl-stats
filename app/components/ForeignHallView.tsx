@@ -129,7 +129,7 @@ function HallCard({ m, n }: { m: HallMemberView; n: number }) {
         <span className="tabular mt-3 grid grid-cols-5 gap-1 text-center">
           {tiles.map((t) => (
             <span key={t.label} className="min-w-0 rounded-control bg-surface-2 px-1 py-1.5">
-              <span className="block text-body font-bold leading-tight text-ink">{t.value}</span>
+              <span className="block whitespace-nowrap text-sub font-bold leading-tight text-ink min-[400px]:text-body">{t.value}</span>
               <span className="block whitespace-nowrap text-caption text-ink-3">{t.label}</span>
             </span>
           ))}

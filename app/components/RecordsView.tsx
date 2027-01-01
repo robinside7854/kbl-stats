@@ -30,6 +30,7 @@ import RecordsHeader from "./RecordsHeader";
 import { ResetButton } from "./RecordList";
 import Segmented from "./Segmented";
 import { trackEvent, trackFilters } from "./track";
+import { FitLine } from "./MetaLine";
 
 const MODE_OPTIONS: { value: RecordMode; label: string }[] = [
   { value: "total", label: "통산 합계" },
@@ -164,9 +165,16 @@ export default function RecordsView({ totals, spanLabel, latestSeasonCode, asOf 
                           <span className="shrink-0 rounded-control border border-series-1 px-1.5 py-0.5 text-caption font-bold leading-none text-series-1">현역</span>
                         )}
                       </span>
-                      <span className="block truncate text-sub text-ink-3">
-                        {span} · {t.seasons}시즌 · {t.games.toLocaleString("ko-KR")}경기{cat === "wins" ? ` · ${t.wins.toLocaleString("ko-KR")}승 ${t.losses.toLocaleString("ko-KR")}패` : ""} · {teamShortLabel(t.lastTeam)}
-                      </span>
+                      <FitLine
+                        className="text-sub text-ink-3"
+                        items={[
+                          teamShortLabel(t.lastTeam),
+                          cat === "wins" && `${t.wins.toLocaleString("ko-KR")}승 ${t.losses.toLocaleString("ko-KR")}패`,
+                          span,
+                          `${t.games.toLocaleString("ko-KR")}경기`,
+                          `${t.seasons}시즌`,
+                        ]}
+                      />
                     </span>
                     {/* PC: 1위 대비 막대 (이름과 숫자 사이 빈칸 대신) */}
                     <span aria-hidden className="hidden min-w-0 flex-1 md:block">

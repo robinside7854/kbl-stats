@@ -14,6 +14,8 @@ import PlayerAvatar from "./PlayerAvatar";
 import Skeleton from "./Skeleton";
 import TeamLogo from "./TeamLogo";
 import { trackEvent } from "./track";
+import { FitLine } from "./MetaLine";
+import { teamTightLabel } from "@/lib/images";
 
 export type WinningShotRow = ClutchShotRow & { id: string; nameKo: string; photoUrl: string | null; color: string };
 
@@ -21,6 +23,12 @@ export const winningShotsUrl = (listKey: string) => `/records/data/winning/${rec
 export const STAGE_LABEL: Record<ClutchShotRow["stage"], string> = { regular: "정규시즌", playoff: "플레이오프", finals: "챔프전" };
 
 const dotDate = (d: string) => `${d.slice(2, 4)}.${d.slice(5, 7)}.${d.slice(8, 10)}`;
+
+/** "4쿼터 0:03 2점슛 77-77 → 79-77" → 점수 먼저 (좁으면 뒤의 슛 종류부터 빠진다) */
+function shotParts(line: string): string[] {
+  const m = /^(.*?) (\S+) (\d+-\d+ → \d+-\d+)$/.exec(line);
+  return m ? [m[3], m[1], m[2]] : [line];
+}
 
 export default function RecentWinningShots({ listKey, initial, title }: { listKey: string; initial: WinningShotRow[] | null; title: string }) {
   const [rows, setRows] = useState<WinningShotRow[] | null | "failed">(initial);
@@ -73,8 +81,8 @@ export default function RecentWinningShots({ listKey, initial, title }: { listKe
                   <span className="mt-0.5 flex min-w-0 items-center gap-1.5 text-caption text-ink-2">
                     <span className="shrink-0 text-ink-3">{r.home ? "vs" : "@"}</span>
                     <TeamLogo logoUrl={r.opp.logoUrl} shortName={r.opp.shortName} color={r.opp.color} size={16} />
-                    <span className="shrink-0">{r.opp.shortName}</span>
-                    <span className="min-w-0 truncate">· {r.line}</span>
+                    <span className="shrink-0">{teamTightLabel(r.opp.shortName)} ·</span>
+                    <FitLine className="min-w-0 flex-1" items={shotParts(r.line)} />
                   </span>
                 </span>
               </>

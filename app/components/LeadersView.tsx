@@ -88,6 +88,7 @@ import type { ScoringRaces } from "@/lib/data-race";
 import Segmented from "./Segmented";
 import TeamLogo from "./TeamLogo";
 import { trackEvent, trackFilters } from "./track";
+import { FitLine } from "./MetaLine";
 
 interface Props {
   seasonCode: number;
@@ -346,7 +347,7 @@ export default function LeadersView({ seasonCode, seasonLabel, players, teams, s
       header: "선수",
       align: "left",
       rowHeader: true,
-      headerClassName: "w-36 xl:w-48",
+      headerClassName: "w-40 xl:w-48",
       className: "font-normal",
       cell: (p) => {
         const team = teamByCode.get(p.teamCode);
@@ -360,7 +361,7 @@ export default function LeadersView({ seasonCode, seasonLabel, players, teams, s
             <span className="min-w-0">
               <Link
                 href={`/player/${p.id}?season=${seasonCode}`}
-                className="hit-y focus-ring block max-w-24 truncate rounded-md font-semibold leading-tight text-ink underline-offset-2 hover:underline xl:max-w-36"
+                className="hit-y focus-ring block max-w-28 truncate rounded-md font-semibold leading-tight text-ink underline-offset-2 hover:underline xl:max-w-36"
                 title={`${p.nameKo} 선수 페이지`}
               >
                 {p.nameKo}
@@ -368,7 +369,7 @@ export default function LeadersView({ seasonCode, seasonLabel, players, teams, s
               <span className="mt-1.5 flex min-w-0 items-center gap-1 text-caption text-ink-3">
                 <TeamLink code={p.teamCode} season={seasonCode} place="leaders_table" className="hit-y flex min-w-0 items-center gap-1">
                   <TeamLogo logoUrl={team?.logoUrl} shortName={team?.shortName ?? p.teamShort} color={team?.color} size={16} />
-                  <span className="max-w-16 truncate">{teamShortLabel(team?.shortName ?? p.teamShort)}</span>
+                  <span className="whitespace-nowrap">{teamShortLabel(team?.shortName ?? p.teamShort)}</span>
                 </TeamLink>
                 <PosBadge p={p} />
               </span>
@@ -649,10 +650,7 @@ export default function LeadersView({ seasonCode, seasonLabel, players, teams, s
                     </span>
                     <span className="tabular mt-0.5 flex min-w-0 items-center gap-1 text-sub text-ink-3">
                       <TeamLogo logoUrl={team?.logoUrl} shortName={team?.shortName ?? p.teamShort} color={team?.color} size={16} />
-                      <span className="truncate">
-                        {teamShortLabel(team?.shortName ?? p.teamShort)} · {summaryKeys.slice(0, 2).map((k) => formatSummaryStat(p, k, mode)).join(" · ")}
-                        <span className="hidden sm:inline"> · {formatSummaryStat(p, summaryKeys[2], mode)}</span>
-                      </span>
+                      <FitLine className="min-w-0 flex-1" items={[teamShortLabel(team?.shortName ?? p.teamShort), ...summaryKeys.map((k) => formatSummaryStat(p, k, mode))]} />
                     </span>
                   </span>
                   <span className={`shrink-0 text-right ${eligible ? "" : "opacity-60"}`}>

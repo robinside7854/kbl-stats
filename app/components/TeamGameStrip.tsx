@@ -11,6 +11,7 @@ import { FALLBACK_TEAM_COLOR } from "@/lib/teams";
 import { ResultTag } from "./StreakText";
 import TeamLogo from "./TeamLogo";
 import { trackEvent } from "./track";
+import { teamTightLabel } from "@/lib/images";
 
 const shortDate = (d: string) => `${Number(d.slice(5, 7))}/${Number(d.slice(8, 10))}`;
 const pct = (m: number, a: number) => (a > 0 ? `${((m / a) * 100).toFixed(1)}%` : "–");
@@ -34,9 +35,9 @@ function PlayedLines({ s }: { s: TeamStripStats }) {
       {s.top && (
         <span className="flex items-baseline justify-between gap-2 text-caption">
           <span className="shrink-0 text-ink-3">득점 1위</span>
-          {/* 이름이 길면 이름만 줄이고 점수는 늘 보이게 */}
+          {/* 긴 외국 선수 이름은 성만("오브라이언트") — 점수는 늘 보이게 */}
           <span className="flex min-w-0 items-baseline gap-1 font-semibold text-ink">
-            <span className="truncate">{s.top.nameKo}</span>
+            <span className="truncate" title={s.top.nameKo}>{s.top.nameKo.length >= 8 ? s.top.nameKo.split(" ").at(-1) : s.top.nameKo}</span>
             <span className="shrink-0">{s.top.pts}</span>
           </span>
         </span>
@@ -96,7 +97,7 @@ export default function TeamGameStrip({ strip }: { strip: TeamStripData }) {
                   <span className="text-caption text-ink-3">{g.home ? "vs" : "@"}</span>
                   <TeamLogo logoUrl={opp.logoUrl} shortName={opp.shortName} color={opp.color} size={24} />
                 </span>
-                <span className="w-full truncate text-caption text-ink-2">{opp.shortName}</span>
+                <span className="w-full truncate text-caption text-ink-2">{teamTightLabel(opp.shortName)}</span>
                 {done ? (
                   <span className="whitespace-nowrap text-caption">
                     <ResultTag win={!!g.win} /> <span className="hidden text-ink-2 min-[400px]:inline">{g.teamScore}-{g.oppScore}</span>

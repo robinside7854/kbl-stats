@@ -13,6 +13,7 @@ import InfoLink from "./InfoLink";
 import PlayerAvatar from "./PlayerAvatar";
 import TeamLogo from "./TeamLogo";
 import { TeamLink } from "./EntityLinks";
+import { nameSize, teamTightLabel } from "@/lib/images";
 
 interface Props {
   cards: SeasonHighCard[];
@@ -80,7 +81,7 @@ export default function SeasonHighStrip({ cards, teamByCode, activeKey, seasonCo
                 <span className="min-w-0">
                   <Link
                     href={`/player/${c.playerNo}?season=${seasonCode}`}
-                    className="hit-y focus-ring block truncate rounded-md text-body font-semibold leading-tight text-ink underline-offset-2 hover:underline"
+                    className={`hit-y focus-ring block truncate rounded-md font-semibold leading-tight text-ink underline-offset-2 hover:underline ${nameSize(c.nameKo)}`}
                     title={`${c.nameKo} 선수 페이지`}
                   >
                     {c.nameKo}
@@ -92,12 +93,12 @@ export default function SeasonHighStrip({ cards, teamByCode, activeKey, seasonCo
                 </span>
               </div>
               <p className="-mb-[5px] mt-[3px] truncate py-[5px] text-caption text-ink-3">
-                {c.date}
+                {c.date.replace(/^20(?=\d\d\.)/, "")}
                 {c.opponent && (
                   <>
                     {" · vs "}
                     <TeamLink code={c.opponentCode} season={seasonCode} place="season_high" className="hit-y">
-                      {teamShortLabel(c.opponent)}
+                      {teamTightLabel(c.opponent)}
                     </TeamLink>
                   </>
                 )}

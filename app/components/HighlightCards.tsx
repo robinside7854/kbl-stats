@@ -13,6 +13,20 @@ interface Props {
   row?: boolean;
 }
 
+/** "커리어 하이 · 득점"처럼 두 부분이면 폰에서는 부분마다 한 줄, 넓으면 한 줄로 */
+function Lines({ text, className }: { text: string; className: string }) {
+  return (
+    <span className={`flex flex-col sm:flex-row sm:flex-wrap sm:gap-x-[0.3em] ${className}`}>
+      {text.split(" · ").map((t, i) => (
+        <span key={i} className="whitespace-nowrap">
+          {i > 0 && <span className="hidden sm:inline">· </span>}
+          {t}
+        </span>
+      ))}
+    </span>
+  );
+}
+
 export default function HighlightCards({ title, items, teamPrimary, row = false }: Props) {
   if (items.length === 0) return null;
   const tint = desaturate(teamPrimary, 0.2);
@@ -35,13 +49,13 @@ export default function HighlightCards({ title, items, teamPrimary, row = false 
                 : undefined
             }
           >
-            <span className="text-sub font-semibold text-ink-2 break-keep">{h.title}</span>
+            <Lines text={h.title} className="text-sub font-semibold text-ink-2" />
             <span className="mt-1 text-h2 font-bold tracking-tight text-ink">
               {h.value}
               {/* 폰 3칸은 좁아 "23.2경기당" 처럼 붙어 꺾이므로 단위를 아래 줄로 */}
               <span className="block whitespace-nowrap text-caption font-medium text-ink-3 sm:ml-1 sm:inline">{h.unit}</span>
             </span>
-            {h.note && <span className="mt-0.5 text-caption text-ink-3 break-keep">{h.note}</span>}
+            {h.note && <Lines text={h.note} className="mt-0.5 text-caption text-ink-3" />}
           </li>
         ))}
       </ul>

@@ -62,6 +62,26 @@ export function teamShortLabel(shortName: string, maxLength = 9): string {
   return teamMark(s);
 }
 
+/** 띄어쓰기 없이 8글자가 넘는 이름("드미트리우스알렉산더") — 큰 제목에서 낱말 중간이 끊기지 않게 작게 쓴다 */
+export function longWord(nameKo: string): boolean {
+  return nameKo.split(" ").some((w) => [...w].length > 8);
+}
+
+/** 이름 글자 크기: 8글자(칸 띄기 포함)부터 한 단계 작게 — "자니 오브라이언트"가 좁은 칸에서 잘리지 않게 (2027-01-01) */
+export function nameSize(nameKo: string): string {
+  return [...nameKo].length >= 8 ? "text-sub tracking-tight" : "text-body";
+}
+
+/** 아주 좁은 칸(경기 띠·폰 순위표)의 팀 이름. 팬들이 흔히 쓰는 짧은 이름이 있는 두 팀만 */
+const TIGHT_TEAM: Record<string, string> = { 한국가스공사: "가스공사", 현대모비스: "모비스" };
+export function teamTightLabel(shortName: string): string {
+  return TIGHT_TEAM[shortName] ?? teamShortLabel(shortName);
+}
+/** "25-26 한국가스공사"처럼 다른 글자와 함께 있는 팀 이름도 짧게 */
+export function teamTightWords(text: string): string {
+  return text.split(" ").map((w) => TIGHT_TEAM[w] ?? w).join(" ");
+}
+
 /**
  * 두 hex 색을 섞는다 (sRGB 선형 보간, t=0 이면 a, t=1 이면 b). 3·6자리 hex 지원, 잘못된 값이면 a 그대로.
  * 플레이어 카드 상단 그라데이션(팀 primary → 어두운 색)에 쓴다. CSS color-mix 대신 hex 로 만들어

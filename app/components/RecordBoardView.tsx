@@ -310,6 +310,7 @@ export default function RecordBoardView({ screen, data, categories, kinds = fals
           key={`${key}:${origin}:${activeOnly}`}
           items={items}
           people={people}
+          wrapSub={screen === "records_awards"}
           empty={(all ?? []).length > 0 && filtered ? "조건에 맞는 선수가 없습니다." : (emptyText?.(kind) ?? "기록이 없습니다.")}
           onReset={
             (all ?? []).length > 0 && filtered

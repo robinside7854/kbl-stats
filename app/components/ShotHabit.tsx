@@ -6,6 +6,7 @@
 import { SHOT_ZONES } from "@/lib/shots";
 import { shotHabitTakeaway, type ShotHabitRow } from "@/lib/shot-habit";
 import InfoLink from "./InfoLink";
+import { Nb } from "./MetaLine";
 
 /** 막대 안에 숫자를 쓰는 최소 비중 (좁은 칸은 숫자가 넘친다) — 폰 12%, 640px 이상 6% */
 const LABEL_MIN_SHARE = 12;
@@ -25,7 +26,7 @@ export default function ShotHabit({ rows }: { rows: ShotHabitRow[] }) {
         <span className="text-sub text-ink-3">정규시즌 슛 시도 중 구역 비중(%)</span>
       </div>
       <div className="surface-card rounded-container p-4">
-        <p className="text-body font-semibold text-ink [word-break:keep-all]">{takeaway}</p>
+        <p className="text-body font-semibold text-ink"><Nb text={takeaway} /></p>
         <ul className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-caption text-ink-2" aria-label="색 설명">
           {SHOT_ZONES.map((z, i) => (
             <li key={z.key} className="flex items-center gap-1.5">

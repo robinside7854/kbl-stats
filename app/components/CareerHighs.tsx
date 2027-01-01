@@ -11,6 +11,7 @@ import { desaturate, readableInk } from "@/lib/teams";
 import { badgeStyle } from "./BadgeRow";
 import InfoLink from "./InfoLink";
 import { TeamLink } from "./EntityLinks";
+import { teamTightLabel } from "@/lib/images";
 
 const BADGE_LABEL = new Map(BADGE_DEFS.map((d) => [d.key, d.label]));
 
@@ -61,7 +62,7 @@ export default function CareerHighs({ items, teamPrimary }: Props) {
                 <span className="text-h1 font-bold tracking-tight text-ink">{a.value ?? "–"}</span>
                 {a.shot && <span className="text-caption font-medium text-ink-3">{a.shot}</span>}
               </p>
-              <p className="mt-0.5 text-caption text-ink-3 [overflow-wrap:anywhere]">
+              <p className="mt-0.5 text-caption text-ink-3">
                 {a.value === null ? (
                   "정규시즌 기록 없음"
                 ) : (
@@ -70,12 +71,12 @@ export default function CareerHighs({ items, teamPrimary }: Props) {
                       <>
                         vs{" "}
                         <TeamLink code={a.opponentCode} season={a.opponentSeason} place="career_high" className="hit-y font-medium text-ink-2">
-                          {a.opponent}
+                          {teamTightLabel(a.opponent)}
                         </TeamLink>
                         {" · "}
                       </>
                     )}
-                    {a.date}
+                    <span className="whitespace-nowrap">{a.date?.replace(/^(19|20)(?=\d\d\.)/, "")}</span>
                   </>
                 )}
               </p>

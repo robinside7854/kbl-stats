@@ -7,7 +7,7 @@
 import { FALLBACK_TEAM_COLOR } from "@/lib/teams";
 import type { CareerSeason, PlayerIndexEntry, TeamColor } from "@/lib/types";
 import { careerSummary } from "@/lib/metrics";
-import { activeSpanLabel, awardChipText, awardLines, personalFacts, profileFacts, seasonRangeLabel, seasonShortLabel, teamStints } from "@/lib/career";
+import { activeSpanLabel, awardChipText, awardLines, profileCells, seasonRangeLabel, seasonShortLabel, teamStints } from "@/lib/career";
 import { nationalityOf, NATIONALITY_LABELS, ROSTER_STATUS_LABELS } from "@/lib/roster";
 import { mixHex, teamShortLabel } from "@/lib/images";
 import PlayerAvatar from "./PlayerAvatar";
@@ -23,6 +23,8 @@ import { IconChevronRight, IconInfo, IconTrophy } from "./icons";
 import HelpPopover from "./HelpPopover";
 import BadgeRow, { type BadgeItem } from "./BadgeRow";
 import RaceChip from "./RaceChip";
+import { Nb } from "./MetaLine";
+import { longWord } from "@/lib/images";
 
 const FALLBACK: TeamColor = FALLBACK_TEAM_COLOR;
 const NF1 = new Intl.NumberFormat("ko-KR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -53,7 +55,7 @@ export default function PlayerHero({ entry, seasons, today, badges, raceTags = [
   const floor = mixHex(color.primary, "#000000", 0.72);
   const sum = careerSummary(seasons);
   const span = first && latest ? activeSpanLabel(first.seasonLabel, latest.seasonLabel, seasons.length) : "";
-  const facts = [...profileFacts(entry), ...personalFacts(entry, today)];
+  const facts = profileCells(entry, today);
   // 우승(정규시즌 소속 팀 = 챔프전 우승팀, scripts/champions.ts) + 역대 수상(공홈 역대수상현황, scripts/awards.ts)
   const awards = awardLines(entry.awards, entry.championships, seasons);
   // 머리말 꼬리표는 3개까지 (2026-10-16 M3): 수상(우승·MVP 금색) 먼저, 현역 상태가 있으면 그 한 칸을 남긴다
@@ -93,7 +95,7 @@ export default function PlayerHero({ entry, seasons, today, badges, raceTags = [
               </span>
             </TeamLink>
             {/* deslop-ignore-next-line 11 */}
-            <h1 id="player-name" className="mt-2 text-[2rem] font-black leading-[1.1] tracking-tight [overflow-wrap:anywhere] sm:text-5xl lg:text-6xl">
+            <h1 id="player-name" className={`mt-2 font-black leading-[1.1] tracking-tight ${longWord(entry.nameKo) ? "text-[1.25rem] sm:text-4xl lg:text-5xl" : "text-[2rem] sm:text-5xl lg:text-6xl"}`}>
               {entry.nameKo}
             </h1>
             <p className="mt-1 text-sub font-medium opacity-85 sm:text-body">
@@ -186,35 +188,38 @@ export default function PlayerHero({ entry, seasons, today, badges, raceTags = [
                 {t.label}
               </dt>
               <dd className="mt-0.5 text-xl font-bold tracking-tight text-ink sm:text-3xl lg:text-2xl">{t.value}</dd>
-              {"sub" in t && t.sub && <dd className="mt-0.5 truncate text-caption text-ink-3">{t.sub}</dd>}
+              {"sub" in t && t.sub && <dd className="-mx-1 mt-0.5 whitespace-nowrap text-caption tracking-tight text-ink-3">{t.sub}</dd>}
             </div>
           ))}
         </dl>
-        {/* 프로필 (2026-10-16 M3: 띠 안 진한 바닥 줄 → 흰 면). 통산 기록 설명은 ⓘ 안으로(M4).
-            2026-10-17: 칸 격자 → 항목 단위 줄바꿈, 짧은 값(드래프트 "2022 1라운드 1순위" 등)은 한 줄로 */}
-        <div className="mt-3 flex flex-wrap items-start gap-x-5 gap-y-1">
-          {facts.length > 0 && (
-            <dl className="flex min-w-0 flex-1 flex-wrap gap-x-5 gap-y-1 text-sub">
-              {facts.map((f) => (
-                <div key={f.label} className={`flex min-w-0 items-baseline gap-1.5 ${f.value.length <= 20 ? "whitespace-nowrap" : ""}`}>
-                  <dt className="shrink-0 text-ink-3">{f.label}</dt>
-                  <dd className="min-w-0 font-semibold text-ink [overflow-wrap:anywhere]">
-                    {f.href ? (
-                      <Link href={f.href} className="focus-ring -my-2.5 inline-flex items-center rounded-control py-2.5 underline decoration-ink-3 underline-offset-4 transition-colors duration-200 hover:decoration-ink">
-                        {f.value}
-                        <IconChevronRight size={16} aria-hidden />
-                      </Link>
-                    ) : (
-                      f.value
-                    )}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          )}
-          <HelpPopover content={{ title: "통산 기록", short: careerNote, formula: null, href: "/glossary" }} ariaLabel="통산 기록 기준 보기" />
+        {/* 프로필 (2027-01-01 사용자 "글자만 늘어놓아 구분이 안 됨"): 항목마다 칸을 나눈 카드. 위 이름표 작게, 아래 값 크게, 덧붙임(태어난 해)은 옅게.
+            칸은 남는 폭을 나눠 가져 빈칸이 없다 — 폰은 짧은 것 셋 / 둘 / 둘, PC(1024px+)는 한 줄 */}
+        <div className="mt-4 flex items-center justify-between">
+          <h2 className="text-sub font-bold text-ink">프로필</h2>
+          <HelpPopover content={{ title: "통산 기록", short: careerNote, formula: null, href: "/glossary" }} ariaLabel="통산 기록 기준 보기" className="focus-ring -my-2 inline-flex h-10 items-center gap-1 rounded-control text-caption text-ink-3 transition-colors duration-200 hover:text-ink">
+            통산 기록 기준 <IconInfo size={16} aria-hidden />
+          </HelpPopover>
         </div>
-
+        {facts.length > 0 && (
+          <dl className="tabular mt-1 flex flex-wrap gap-px overflow-hidden rounded-container border border-line bg-line shadow-card lg:flex-nowrap">
+            {facts.map((f) => (
+              <div key={f.label} className={`min-w-0 grow bg-surface px-3 py-2.5 lg:basis-auto lg:px-4 ${f.wide ? "basis-[42%]" : "basis-[28%]"}`}>
+                <dt className="whitespace-nowrap text-caption font-medium text-ink-3">{f.label}</dt>
+                <dd className="mt-0.5 text-body font-bold leading-snug text-ink">
+                  {f.href ? (
+                    <Link href={f.href} className="focus-ring hit-y inline-flex items-center whitespace-nowrap rounded-control underline decoration-ink-3 underline-offset-4 transition-colors duration-200 hover:decoration-ink">
+                      {f.value}
+                      <IconChevronRight size={16} aria-hidden />
+                    </Link>
+                  ) : (
+                    <span className={f.value.length <= 18 ? "whitespace-nowrap" : ""}>{f.value}</span>
+                  )}
+                  {f.sub && <span className="ml-1 whitespace-nowrap text-caption font-medium text-ink-3">{f.sub}</span>}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        )}
       </div>
     </section>
   );
@@ -239,7 +244,7 @@ export function PlayerCareerFacts({ entry, seasons, milestones = [] }: { entry: 
               <div key={a.key} className="grid grid-cols-[6.5rem_2.75rem_minmax(0,1fr)] items-baseline gap-2 px-3 py-2 text-sub sm:grid-cols-[8rem_3rem_minmax(0,1fr)]">
                 <dt className="font-semibold text-ink">{a.label}</dt>
                 <dd className="font-bold text-ink">{a.count}회</dd>
-                <dd className="min-w-0 text-ink-2 [overflow-wrap:anywhere]">{a.seasons}</dd>
+                <dd className="min-w-0 text-ink-2"><Nb text={a.seasons} /></dd>
               </div>
             ))}
           </dl>
@@ -255,7 +260,7 @@ export function PlayerCareerFacts({ entry, seasons, milestones = [] }: { entry: 
                     <span className="ml-0.5 text-sub font-bold text-ink-3">회</span>
                   </dd>
                 </div>
-                <dd className="mt-1.5 text-sub text-ink-2 [overflow-wrap:anywhere]">{a.seasons}</dd>
+                <dd className="mt-1.5 text-sub text-ink-2"><Nb text={a.seasons} /></dd>
               </div>
             ))}
           </dl>

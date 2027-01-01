@@ -13,7 +13,7 @@ export default function DeveloperContact() {
     <p className="mt-1">
       만든 사람: {name} · 문의{" "}
       {email ? (
-        <a href={`mailto:${email}`} onClick={() => trackEvent("contact_click")} className="focus-ring hit-y rounded-md underline underline-offset-2 transition-colors duration-200 hover:text-ink">
+        <a href={`mailto:${email}`} onClick={() => trackEvent("contact_click")} className="focus-ring hit-y whitespace-nowrap rounded-md underline underline-offset-2 transition-colors duration-200 hover:text-ink">
           {email}
         </a>
       ) : (

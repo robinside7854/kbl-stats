@@ -13,6 +13,8 @@ import { IconArrowUp } from "./icons";
 import PlayerAvatar from "./PlayerAvatar";
 import { PlayerLink } from "./EntityLinks";
 import type { ThemeColors } from "./useThemeColors";
+import { FitLine } from "./MetaLine";
+import { nameSize } from "@/lib/images";
 
 interface Props {
   a: SeasonCardView;
@@ -117,10 +119,10 @@ function Side({ v, label, color, align }: { v: SeasonCardView; label: string; co
         </span>
       </PlayerLink>
       <span className="min-w-0">
-        <PlayerLink id={p.id} season={v.seasonCode} className="hit-y block truncate text-body font-bold leading-tight text-ink hover:underline">
+        <PlayerLink id={p.id} season={v.seasonCode} className={`hit-y block truncate font-bold leading-tight text-ink hover:underline ${nameSize(p.nameKo)}`}>
           {p.nameKo}
         </PlayerLink>
-        <span className="block truncate text-caption text-ink-3">{label}</span>
+        <FitLine items={label} className={`text-caption text-ink-3 ${align === "right" ? "justify-end" : ""}`} />
       </span>
     </div>
   );

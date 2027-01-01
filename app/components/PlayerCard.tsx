@@ -42,6 +42,8 @@ import TeamLogo from "./TeamLogo";
 import { TeamLink } from "./EntityLinks";
 import type { ThemeColors } from "./useThemeColors";
 import { SOURCE_LINE } from "./SourceFooter";
+import { Nb } from "./MetaLine";
+import { longWord } from "@/lib/images";
 
 /** 카드 한 장의 값 (lib/metrics buildCardEntry 결과) */
 export type CardEntry = CardEntryOf<CardPlayer>;
@@ -588,7 +590,7 @@ export default function PlayerCard({ view, colors, size = "sm", seriesColor, exp
           {pos && <HeroBadge fs={d.statLabel}>{pos}</HeroBadge>}
           {!entry.qualified && <HeroBadge fs={d.statLabel}>표본 부족</HeroBadge>}
         </div>
-        <h2 className="font-black tracking-tight [overflow-wrap:anywhere]" style={{ fontSize: d.name, lineHeight: 1.1 }}>
+        <h2 className="font-black tracking-tight" style={{ fontSize: longWord(p.nameKo) ? d.name * 0.68 : d.name, lineHeight: 1.1 }}>
           {nameHref && !exportMode ? (
             <Link href={nameHref} className="focus-ring hit-y pointer-events-auto rounded-control underline-offset-4 hover:underline" title={`${p.nameKo} 선수 페이지`}>
               {p.nameKo}
@@ -698,7 +700,7 @@ export default function PlayerCard({ view, colors, size = "sm", seriesColor, exp
     >
       <p>
         순위: {seasonShortLabel(seasonLabel)} {groupLabel ? `${groupLabel} 중 ` : ""}
-        {ruleLabel} {qualifiedCount}명 중 · 등급: {gradeLabel} · 턴오버는 적을수록 상위 · 성공률 순위는 경기당 시도가 리그 평균({attemptsLabel}) 이상인 선수만
+        {ruleLabel} {qualifiedCount}명 중 · 등급: <Nb text={gradeLabel} /> · 턴오버는 적을수록 상위 · 성공률 순위는 경기당 시도가 리그 평균({attemptsLabel}) 이상인 선수만
       </p>
       <p className="mt-1 font-medium text-ink-2">{SOURCE_LINE}</p>
     </div>

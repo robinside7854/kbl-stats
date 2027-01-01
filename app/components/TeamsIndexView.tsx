@@ -189,7 +189,7 @@ export default function TeamsIndexView({ mode, header, teams, seasonCode, season
               </span>
             )}
 
-            {!t.active && t.successorName && <span className="truncate text-caption text-ink-3">이어진 팀 · {t.successorName}</span>}
+            {!t.active && t.successorName && <span className="truncate text-caption text-ink-3">지금은 {t.successorName.split(" ").at(-1)}</span>}
 
             <span className="mt-auto flex items-center gap-3 border-t border-line pt-2 text-sub font-semibold text-ink">
               <span className={`inline-flex items-center gap-1 ${t.championships > 0 ? "" : "text-ink-3"}`} aria-label={`우승 ${t.championships}회`}>

@@ -417,6 +417,7 @@ kbl-stats/
 - 도움말: 설명은 ⓘ 팝오버(`HelpPopover`, 내용 `lib/glossary helpContent`)에만 — 화면에 상시 설명 문구를 늘리지 않는다. 클릭/탭으로 열고 바깥·ESC·닫기로 닫힘, 한 번에 하나, `aria-expanded`·`aria-describedby`, body 포털(z-[60]), "자세히"만 /glossary 로 이동. 메뉴에 용어 탭 없음
 - 불러오는 중은 같은 모양의 `Skeleton`, 결과 0명은 문구 + "필터 초기화". `prefers-reduced-motion` 이면 전환·펄스를 끈다(globals.css)
 - 작은 글자 링크(선수·팀 이름, 푸터)는 `hit-y` 유틸리티로 누르는 영역만 위아래 5px 넓힌다(24px 이상). 부모가 `truncate` 면 부모에도 준다. 목록에서 지우는 버튼은 `UndoRow`(그 자리 "되돌리기" 7초)
+- **줄바꿈(2027-01-01 사용자 지시)**: 한글은 낱말 중간에서 끊지 않는다(body `keep-all`). "팀 · 기간 · 경기 수" 같은 짧은 한 줄은 `MetaLine FitLine`(자리가 모자라면 뒤 항목이 통째로 빠짐 — 중요한 것을 앞에), 여러 줄이 되는 " · " 목록·"26-27"이 든 문장은 `Nb`. 짧은 값은 `whitespace-nowrap`. 긴 선수 이름은 `lib/images nameSize`, 아주 좁은 칸 팀 이름은 `teamTightLabel`(가스공사·모비스). 화면을 고치면 `node scripts/check-wrap.cjs`(빌드한 사이트를 3100 번에 띄운 뒤)로 0건 확인
 - 점검: `node .claude/skills/kill-ai-slop/scripts/scan.mjs app --skip=15,16,28,30,34` 가 0건이어야 한다. 일부러 남기는 것은 `deslop-ignore-next-line NN`
 
 ## 보안 설정 (2026-10-03 보안 점검 — 세션이 바뀌어도 지킨다)
@@ -435,6 +436,7 @@ kbl-stats/
 - 요청 간격 없이 반복 호출
 
 ## 세션 로그
+- 2027-01-01 (프로필 칸·줄바꿈 전역 점검): 사용자 "프로필 아래 정보가 글자 나열이라 구분 안 됨 / 드래프트 화면처럼 단어가 잘리거나 두 줄로 넘어가는 것 전역 점검". ① 선수 머리말 프로필을 칸 카드로(`lib/career profileCells` — 옛 profileFacts·personalFacts 대신, 키·몸무게 한 칸, 태어난 해는 옅게, 지명 연도는 이름표에) ② body keep-all + `MetaLine`(FitLine·Nb) + `scripts/check-wrap.cjs`(Playwright: 낱말 중간 줄바꿈·짧은 글 두 줄·말줄임·가로 넘침, 실제 Pretendard 는 npm pretendard 를 받아 WRAP_FONT_DIR 로). 드래프트 폰은 득점만(리바·어시는 640px 이상), 통산 순위 작은 줄은 팀 먼저. 새 GA 이벤트 없음. 업데이트 소식 글. main 배포.
 - 2027-01-01 (되돌리기·이어 하기 5가지): 사용자 "5가지 모두 반영". ① 54-0 방금 뽑은 선수 취소(`GameView undoPick`, 같은 슬롯으로 돌아감, 다음 슬롯 전까지) — 5번째도 취소되게 다 뽑으면 "54경기 결과 보기" 버튼을 눌러야 결과 ② 이어 하기(`lib/game-progress`, sessionStorage `kbl-stats:game-progress:v1`, 도는 중인 슬롯·다시 돌리기 횟수도 저장) + "처음부터" 버튼 ③ 이름 링크 누르는 영역 `hit-y` ④ 내 계정 즐겨찾기·54-0 기록 되돌리기 `UndoRow`(기록은 7초 뒤에 서버에서 지움, 화면을 떠나면 바로) ⑤ 54-0 "다시 불러오기". GA4 game_start·game_resume·game_undo·game_start_over·favorite_undo·game_record_undo(새 매개변수 없음). 개인정보 안내 시행일 01-01. 업데이트 소식 글. main 배포.
 - 2027-01-01 (UX 스킬 7종·화면 점검): 사용자가 지정한 wondelai/skills @ b42b7c3(MIT) 7개를 `.claude/skills/` 에 저장(ux-heuristics·design-everyday-things·web-typography·microinteractions·hooked-ux·lean-ux·design-sprint), `.claude/design-rules.md` 선택표에 추가. 폰 18화면 점검 → `docs/ux-skills-review-2027-01-01.md`: 반영 권함 ① 54-0 잘못 뽑은 선수 취소 ② 54-0 도중 나갔다 와도 이어 하기 ③ 이름 링크 누르는 영역 24px+ ④ 즐겨찾기 해제 되돌리기 ⑤ 54-0 다시 불러오기 버튼. 사용자 결정 대기. 화면 변경 없음.
 - 2027-01-01 (네이버 사이트맵 등록): 사용자가 네이버 서치어드바이저에 /sitemap.xml 제출했다고 확인(그 전엔 제출 기록 없음 — 10-27 은 소유 확인 태그만). 기준값: 12/2~1/1 네이버 47세션·구글 1,152. 2~3주 뒤 `npm run ga4` 로 비교. 구글 서치 콘솔 Sitemaps 상태("가져올 수 없음" 뒤 미확인)는 사용자 확인 대기. 코드 변경 없음(main 은 다음 배포에 같이).

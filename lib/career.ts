@@ -185,35 +185,47 @@ export function trendRows<T extends TrendInput & { seasonCode: number; seasonLab
 // 선수 프로필 (히어로의 포지션·키·몸무게·등번호·드래프트) — 값은 선수 마스터(lib/types PlayerProfile)
 // ─────────────────────────────────────────────
 
-export interface ProfileFact {
+export interface ProfileCell {
   label: string;
   value: string;
+  /** 값 옆 옅은 덧붙임 ("1994년생") */
+  sub?: string;
   /** 누르면 갈 곳 (드래프트 → 그 해 드래프트 화면, 2026-10-16). 없으면 글자만 */
   href?: string;
+  /** 폰에서 넓은 칸 (한 줄에 둘) */
+  wide?: boolean;
 }
 
 /**
- * 프로필 한 줄씩: 포지션 · 키 · 몸무게 · 등번호 · 드래프트. 값이 없는 항목은 뺀다.
- * 드래프트 표기: "2015 1라운드 3순위" (라운드·순위가 없으면 있는 것만) — 기록 메뉴 드래프트 화면(그 해)으로 가는 href 를 붙인다. 등번호는 "0"과 "00"을 구분하려고 문자열 그대로.
+ * 선수 머리말 프로필 칸 (2027-01-01 — 한 줄 글자 나열 → 칸): 포지션 · 등번호 · 국적 / 키·몸무게 · 나이 / 드래프트 · 출신교. 값이 없는 칸은 뺀다.
+ * 등번호는 "0"과 "00"을 구분하려고 문자열 그대로. 드래프트는 라운드·순위가 없으면 연도만. today 는 만 나이 기준일(seoulDateIso).
  */
-export function profileFacts(p: {
-  positionLabel: string | null;
-  heightCm: number | null;
-  weightKg: number | null;
-  backNumber: string | null;
-  draft: { year: number; round: number | null; pick: number | null } | null;
-}): ProfileFact[] {
-  const out: ProfileFact[] = [];
+export function profileCells(
+  p: {
+    positionLabel: string | null;
+    heightCm: number | null;
+    weightKg: number | null;
+    backNumber: string | null;
+    draft: { year: number; round: number | null; pick: number | null } | null;
+    birthday?: string | null;
+    country?: string | null;
+    school?: string | null;
+  },
+  today: string,
+): ProfileCell[] {
+  const out: ProfileCell[] = [];
   if (p.positionLabel) out.push({ label: "포지션", value: p.positionLabel });
-  if (p.heightCm) out.push({ label: "키", value: `${p.heightCm}cm` });
-  if (p.weightKg) out.push({ label: "몸무게", value: `${p.weightKg}kg` });
   if (p.backNumber) out.push({ label: "등번호", value: `#${p.backNumber}` });
+  if (p.country) out.push({ label: "국적", value: p.country });
+  const body = [p.heightCm && `${Math.round(p.heightCm)}cm`, p.weightKg && `${Math.round(p.weightKg)}kg`].filter(Boolean).join(" · ");
+  if (body) out.push({ label: p.heightCm && p.weightKg ? "키 · 몸무게" : p.heightCm ? "키" : "몸무게", value: body, wide: true });
+  const age = ageOn(p.birthday, today);
+  if (age !== null) out.push({ label: "나이", value: `만 ${age}세`, sub: `${p.birthday!.slice(0, 4)}년생`, wide: true });
   if (p.draft) {
-    const parts = [`${p.draft.year}`];
-    if (p.draft.round) parts.push(`${p.draft.round}라운드`);
-    if (p.draft.pick) parts.push(`${p.draft.pick}순위`);
-    out.push({ label: "드래프트", value: parts.join(" "), href: draftYearHref(p.draft.year) });
+    const pick = [p.draft.round && `${p.draft.round}라운드`, p.draft.pick && `${p.draft.pick}순위`].filter(Boolean).join(" ");
+    out.push({ label: pick ? `${p.draft.year} 드래프트` : "드래프트", value: pick || `${p.draft.year}년`, href: draftYearHref(p.draft.year), wide: true });
   }
+  if (p.school) out.push({ label: "출신교", value: p.school, wide: true });
   return out;
 }
 
@@ -237,23 +249,6 @@ export function ageOn(birthday: string | null | undefined, today: string): numbe
   let age = Number(t[1]) - Number(b[1]);
   if (`${t[2]}${t[3]}` < `${b[2]}${b[3]}`) age--;
   return age >= 0 ? age : null;
-}
-
-/**
- * 히어로 프로필 한 줄 추가분: 나이("만 32세") · 국적(국가명) · 출신교. 값이 없는 항목은 뺀다.
- * 은퇴 선수도 "지금 나이"를 보여 준다 (생년월일 대신 나이만 — 한 줄이 짧게).
- */
-export function personalFacts(
-  p: { birthday?: string | null; country?: string | null; school?: string | null },
-  today: string,
-): ProfileFact[] {
-  const out: ProfileFact[] = [];
-  const age = ageOn(p.birthday, today);
-  // 나이 옆 태어난 해 (2026-10-01 사용자 요청): "만 32세 (1994년생)"
-  if (age !== null) out.push({ label: "나이", value: `만 ${age}세 (${p.birthday!.slice(0, 4)}년생)` });
-  if (p.country) out.push({ label: "국적", value: p.country });
-  if (p.school) out.push({ label: "출신교", value: p.school });
-  return out;
 }
 
 // ─────────────────────────────────────────────

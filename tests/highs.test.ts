@@ -231,7 +231,7 @@ assert.deepEqual(shotCards.map((c) => [c.key, c.shot]), [["tpm", "8/12 · 66.7%"
 console.log("highs: 시즌 하이 1위 통과");
 
 // ── 만 나이·히어로 추가 항목 (lib/career) ──
-import { ageOn, careerHighRows, careerHighTabs, personalFacts, seoulDateIso } from "../lib/career";
+import { ageOn, careerHighRows, careerHighTabs, seoulDateIso } from "../lib/career";
 
 assert.equal(ageOn("1994-01-31", "2026-09-30"), 32);
 assert.equal(ageOn("1994-10-01", "2026-09-30"), 31);   // 생일 전
@@ -241,12 +241,6 @@ assert.equal(ageOn(null, "2026-09-30"), null);
 assert.equal(ageOn("19940131", "2026-09-30"), null);
 assert.equal(ageOn("2030-01-01", "2026-09-30"), null);
 assert.equal(seoulDateIso(new Date("2026-09-30T15:30:00Z")), "2026-10-01");
-assert.deepEqual(personalFacts({ birthday: "1994-01-31", country: "미국", school: "Stony brook" }, "2026-09-30"), [
-  { label: "나이", value: "만 32세 (1994년생)" },
-  { label: "국적", value: "미국" },
-  { label: "출신교", value: "Stony brook" },
-]);
-assert.deepEqual(personalFacts({}, "2026-09-30"), []);
 console.log("highs: 만 나이 통과");
 
 // ── 커리어 하이 행 ──

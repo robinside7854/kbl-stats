@@ -43,7 +43,7 @@ export default function PercentileBars({ view, seasonShort }: { view: SeasonCard
                 {g.rows.map((r) => (
                   <li
                     key={r.key}
-                    className="grid grid-cols-[minmax(0,1fr)_3.75rem_minmax(3.5rem,5.5rem)_1.75rem] items-center gap-2 text-sub"
+                    className="grid grid-cols-[minmax(0,1fr)_3.75rem_minmax(3.5rem,5.5rem)_1.75rem] lg:grid-cols-[minmax(0,1fr)_3.5rem_minmax(2.5rem,4.5rem)_1.75rem] xl:grid-cols-[minmax(0,1fr)_3.75rem_minmax(3.5rem,5.5rem)_1.75rem] items-center gap-2 text-sub"
                     aria-label={`${r.label} ${r.valueText}, ${r.pct === null ? "백분위 없음(시도 부족 또는 기록 없음)" : `백분위 ${r.pct}`}`}
                   >
                     <span className="truncate text-ink-2" aria-hidden>

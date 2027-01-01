@@ -21,6 +21,7 @@ import RecentFeats from "./RecentFeats";
 import AwardRaceStrip from "./AwardRaceStrip";
 import type { AwardRace } from "@/lib/award-race";
 import type { RecentFeat } from "@/lib/notifications";
+import { nameSize } from "@/lib/images";
 
 export interface HomeCategory {
   key: LeaderStatKey;
@@ -160,7 +161,7 @@ function LeaderCard({
                   </span>
                   <PlayerAvatar photoUrl={e.player.photoUrl} nameKo={e.player.nameKo} color={t?.color} size={e.rank === 1 ? 40 : 32} />
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-body font-semibold leading-tight text-ink">{e.player.nameKo}</span>
+                    <span className={`block truncate font-semibold leading-tight text-ink ${nameSize(e.player.nameKo)}`}>{e.player.nameKo}</span>
                     <span className="block truncate text-caption text-ink-3">
                       {teamShortLabel(t?.shortName ?? e.player.teamShort)}
                       {e.player.position ? ` · ${positionLabel(e.player.position)}` : ""}

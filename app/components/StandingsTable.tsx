@@ -9,6 +9,7 @@ import TeamLogo from "./TeamLogo";
 import NoteInfo from "./NoteInfo";
 import StreakText from "./StreakText";
 import { trackEvent } from "./track";
+import { teamTightLabel } from "@/lib/images";
 
 export interface StandingTeam {
   shortName: string;
@@ -86,7 +87,8 @@ export default function StandingsTable({ season }: { season: StandingsSeason }) 
                         className="focus-ring-inset -ml-1 flex min-h-12 min-w-0 items-center gap-2 rounded-md px-1 text-ink transition-colors duration-200 hover:bg-surface-2"
                       >
                         <TeamLogo logoUrl={t?.logoUrl ?? null} shortName={name} color={t?.color} size={24} />
-                        <span className="truncate">{name}</span>
+                        <span className="truncate sm:hidden">{teamTightLabel(name)}</span>
+                        <span className="hidden truncate sm:inline">{name}</span>
                         {championCode === r.teamCode && (
                           <span className="shrink-0 rounded-control px-1.5 py-0.5 text-caption font-bold" style={{ background: "var(--grade-s)", color: "var(--grade-s-ink)" }}>
                             우승
@@ -109,7 +111,7 @@ export default function StandingsTable({ season }: { season: StandingsSeason }) 
                         ))}
                       </span>
                       {/* 2연승·2연패 이상만, 폰에서도 (2026-10-11 사용자 결정 B) */}
-                      {notableStreak(r) && <StreakText streak={notableStreak(r)!} className="block pt-0.5 sm:inline sm:pl-1 sm:pt-0" />}
+                      {notableStreak(r) && <StreakText streak={notableStreak(r)!} className="block pt-0.5 lg:inline lg:pl-1 lg:pt-0" />}
                     </td>
                   </tr>
                 );

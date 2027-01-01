@@ -74,7 +74,7 @@ export default function PlayoffOddsBoard({
                   <span aria-hidden className="h-2.5 min-w-0 flex-1 overflow-hidden rounded-sm bg-surface-2">
                     <span className="block h-full rounded-sm bg-[var(--series-1)]" style={{ width: `${Math.round(width * 100)}%` }} />
                   </span>
-                  <span className="w-10 shrink-0 text-right font-bold text-ink">{oddsText(o.top6, o.playoff)}</span>
+                  <span className="w-10 shrink-0 whitespace-nowrap text-right font-bold lg:w-12 text-ink">{oddsText(o.top6, o.playoff)}</span>
                 </span>
                 <span className="text-right text-ink-2">{oddsText(o.top2)}</span>
                 <span className="text-right text-ink-2">{oddsText(o.first)}</span>

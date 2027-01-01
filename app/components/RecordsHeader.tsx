@@ -10,6 +10,7 @@ import { useEffect, useRef, useState } from "react";
 import type { GlossaryKey } from "@/lib/glossary";
 import InfoLink from "./InfoLink";
 import { trackFilters } from "./track";
+import { Nb } from "./MetaLine";
 
 export type RecordsTab = "overview" | "career" | "game" | "season" | "clutch" | "awards" | "draft" | "foreign" | "teams" | "profile";
 
@@ -106,7 +107,7 @@ export default function RecordsHeader({ tab, scope, asOf, topic, lead }: { tab: 
           )}
         </ul>
       </nav>
-      {lead && <p className="mt-3 break-keep text-body text-ink-2">{lead}</p>}
+      {lead && <p className="mt-3 text-body text-ink-2"><Nb text={lead} /></p>}
     </header>
   );
 }

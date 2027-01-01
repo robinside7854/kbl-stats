@@ -4,6 +4,7 @@
 // 지난 시즌 일정·기록을 볼 때는 제목이 "25-26 시즌" 이 된다. GA4: filter_change screen=season_hub filter=tab.
 import Link from "next/link";
 import { trackFilters } from "./track";
+import { Nb } from "./MetaLine";
 
 export type SeasonHubTab = "schedule" | "standings" | "leaders" | "race";
 
@@ -61,7 +62,7 @@ export default function SeasonHubHeader({ tab, seasonCode, seasonShort, current 
           })}
         </ul>
       </nav>
-      {lead && <p className="mt-3 break-keep text-body text-ink-2">{lead}</p>}
+      {lead && <p className="mt-3 text-body text-ink-2"><Nb text={lead} /></p>}
     </header>
   );
 }

@@ -129,6 +129,10 @@ body {
 
 body {
   font-family: var(--font-sans);
+  /* 한글은 낱말 단위로만 줄을 바꾼다("없어 / 요" 금지, 2027-01-01). 한 낱말이 칸보다 길 때만 끊는다. 마지막 줄에 한 낱말만 남지 않게 pretty */
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
   /* 본문 15px(모바일) / 16px(PC). 숫자 고정폭은 데이터 자리에만(.tabular) — 문장 속 숫자까지 고정폭이면 "1" 앞뒤가 벌어져 보인다 */
   font-size: 0.9375rem;
   line-height: 1.55;
@@ -269,6 +273,21 @@ body {
 /* 바로 가기 글자 링크 (2026-10-05 사용자: "누르는 곳인지 티가 안 난다") — 파란 글자 + 밑줄 + 끝에 꺾쇠 아이콘(JSX).
    목록 줄·카드처럼 통째로 누르는 것 말고, 문장처럼 보이는 "~ 보기 / 자세히 / 전체 일정" 같은 이동 링크에 쓴다 */
 /* 작은 글자 링크의 누르는 영역만 위아래 5px 넓힌다 (15~19px → 25px 이상, 2027-01-01). 글자 크기·줄 배치는 그대로 */
+@utility fit-line {
+  /* 짧은 정보 한 줄: 안 들어가는 뒤 항목은 통째로 숨는다 (MetaLine FitLine) */
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.3em;
+  height: 1lh;
+  overflow: hidden;
+  & > span {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
 @utility hit-y {
   padding-block: 5px;
   margin-block: -5px;

@@ -31,6 +31,21 @@ export const UPDATE_KIND_LABELS: Record<UpdateKind, string> = { update: "업데�
 /** 글 목록 — **새 글은 맨 위에** 더한다(같은 날짜면 위가 더 새 글) */
 export const UPDATE_POSTS: UpdatePost[] = [
   {
+    slug: "2027-01-01-profile-cells",
+    date: "2027-01-01",
+    kind: "update",
+    title: "선수 프로필을 칸으로 나눴어요",
+    summary: "선수 프로필 보기 편하게",
+    blocks: [
+      { kind: "list", items: [
+        "포지션, 키, 나이, 드래프트가 칸마다 따로 보여요",
+        "단어 중간에서 줄이 바뀌던 곳을 모든 화면에서 고쳤어요",
+        "드래프트 목록은 선수마다 한 줄로 깔끔해졌어요",
+      ] },
+      { kind: "list", items: [{ text: "선수 찾아보기", href: "/players" }, { text: "드래프트 보기", href: "/records/draft" }] },
+    ],
+  },
+  {
     slug: "2027-01-01-undo",
     date: "2027-01-01",
     kind: "update",

@@ -1,6 +1,6 @@
 // 선수 페이지·검색 검증 (lib/metrics careerSummary·buildCardEntry, lib/career, lib/search). 실행: npm run test:player
 import assert from "node:assert/strict";
-import { awardChipText, awardLines, careerTotalRow, playoffLeaderRow, profileFacts, tsPctOf } from "../lib/career";
+import { awardChipText, awardLines, careerTotalRow, playoffLeaderRow, profileCells, tsPctOf } from "../lib/career";
 import {
   buildCardContext,
   buildCardEntry,
@@ -194,17 +194,22 @@ console.log("player: 검색 매칭·색인 통과");
 
 // 프로필 한 줄 (히어로)
 assert.deepEqual(
-  profileFacts({ positionLabel: "센터", heightCm: 199, weightKg: 118, backNumber: "00", draft: { year: 2015, round: 1, pick: 3 } }),
+  profileCells({ positionLabel: "센터", heightCm: 199, weightKg: 118, backNumber: "00", draft: { year: 2015, round: 1, pick: 3 }, birthday: "1994-01-31", country: "미국", school: "Stony brook" }, "2026-09-30"),
   [
     { label: "포지션", value: "센터" },
-    { label: "키", value: "199cm" },
-    { label: "몸무게", value: "118kg" },
     { label: "등번호", value: "#00" },
-    { label: "드래프트", value: "2015 1라운드 3순위", href: "/records/draft?year=2015" },
+    { label: "국적", value: "미국" },
+    { label: "키 · 몸무게", value: "199cm · 118kg", wide: true },
+    { label: "나이", value: "만 32세", sub: "1994년생", wide: true },
+    { label: "2015 드래프트", value: "1라운드 3순위", href: "/records/draft?year=2015", wide: true },
+    { label: "출신교", value: "Stony brook", wide: true },
   ],
 );
-assert.deepEqual(profileFacts({ positionLabel: null, heightCm: null, weightKg: null, backNumber: null, draft: { year: 1998, round: null, pick: null } }), [
-  { label: "드래프트", value: "1998", href: "/records/draft?year=1998" },
+const noInfo = { positionLabel: null, heightCm: null, weightKg: null, backNumber: null, draft: null };
+assert.deepEqual(profileCells(noInfo, "2026-09-30"), []);
+assert.deepEqual(profileCells({ ...noInfo, heightCm: 190, draft: { year: 1998, round: null, pick: null } }, "2026-09-30"), [
+  { label: "키", value: "190cm", wide: true },
+  { label: "드래프트", value: "1998년", href: "/records/draft?year=1998", wide: true },
 ]);
 console.log("player: 프로필 표기 통과");
 

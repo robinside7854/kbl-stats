@@ -8,6 +8,8 @@ import type { TeamColor } from "@/lib/types";
 import { playerHref } from "@/lib/cardview";
 import PlayerAvatar from "./PlayerAvatar";
 import { trackEvent } from "./track";
+import { FitLine } from "./MetaLine";
+import { teamTightWords } from "@/lib/images";
 
 export interface NextPlayer {
   id: string;
@@ -25,18 +27,18 @@ function Row({ title, place, players }: { title: string; place: "teammates" | "s
   return (
     <div className="min-w-0">
       <h3 className="text-body font-bold text-ink">{title}</h3>
-      <ul className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">
+      <ul className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3">
         {players.map((p) => (
           <li key={`${p.id}-${p.seasonCode ?? ""}`} className="min-w-0">
             <Link
               href={playerHref(p.id, p.seasonCode)}
               onClick={() => trackEvent("next_player_click", { player_no: p.id, place })}
-              className="focus-ring surface-card flex min-h-14 min-w-0 items-center gap-2.5 rounded-card px-2.5 py-2 transition-colors duration-200 hover:bg-surface-2"
+              className="focus-ring surface-card flex min-h-14 min-w-0 items-center gap-2 rounded-card px-2 py-2 transition-colors duration-200 hover:bg-surface-2"
             >
               <PlayerAvatar photoUrl={p.photoUrl} nameKo={p.nameKo} color={p.color} size={36} />
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-sub font-bold text-ink">{p.nameKo}</span>
-                <span className="tabular block truncate text-caption text-ink-3">{p.sub}</span>
+                <span className={`block truncate font-bold text-ink ${[...p.nameKo].length >= 8 ? "text-caption tracking-tighter" : "text-sub"}`}>{p.nameKo}</span>
+                <FitLine items={p.sub.split(" · ").map(teamTightWords)} className="tabular text-caption text-ink-3" />
               </span>
             </Link>
           </li>

@@ -8,6 +8,8 @@ import PlayerAvatar from "./PlayerAvatar";
 import TeamLogo from "./TeamLogo";
 import { IconChevronRight, IconTrophy } from "./icons";
 import { trackEvent } from "./track";
+import { FitLine } from "./MetaLine";
+import { nameSize } from "@/lib/images";
 
 export interface LegendRow {
   rank: number;
@@ -76,8 +78,8 @@ function GroupCard({ group, place }: { group: LegendGroup; place: string }) {
                 <span className={`w-4 shrink-0 text-center text-sub ${r.rank === 1 ? "font-black text-ink" : "font-semibold text-ink-3"}`}>{r.rank}</span>
                 <PlayerAvatar photoUrl={r.photoUrl} nameKo={r.nameKo} color={colorOf(r.color)} size={i === 0 ? 40 : 32} />
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-body font-semibold leading-tight text-ink">{r.nameKo}</span>
-                  <span className="block truncate text-caption text-ink-3">{r.sub}</span>
+                  <span className={`block truncate font-semibold leading-tight text-ink ${nameSize(r.nameKo)}`}>{r.nameKo}</span>
+                  <FitLine items={r.sub} className="text-caption text-ink-3" />
                 </span>
                 <span className={`shrink-0 text-right font-bold leading-tight tracking-tight text-ink ${i === 0 ? "text-lg" : "text-body"}`}>
                   {r.value}
@@ -145,7 +147,7 @@ export default function LegendsView({ scope, career, game, awards, hall, hallCou
               >
                 <PlayerAvatar photoUrl={m.photoUrl} nameKo={m.nameKo} color={colorOf(m.color)} size={56} />
                 <span className="mt-1 block w-full truncate text-body font-semibold leading-tight text-ink">{m.nameKo}</span>
-                <span className="block w-full truncate text-caption text-ink-3">{m.sub}</span>
+                <FitLine items={m.sub} className="w-full justify-center text-caption text-ink-3" />
                 <span className="text-sub font-bold text-ink">
                   경기당 {m.value}
                   <span className="ml-0.5 text-caption font-medium text-ink-3">{m.unit}</span>

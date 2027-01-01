@@ -22,6 +22,19 @@ const GAME_KEYS = ["pts", "reb", "ast", "stl", "blk", "tpm"] as const;
 const GAME_LABELS: Record<(typeof GAME_KEYS)[number], string> = { pts: "득점", reb: "리바운드", ast: "어시스트", stl: "스틸", blk: "블록", tpm: "3점 성공" };
 const AWARD_KEYS = ["champion", "mvp", "finalsMvp"];
 
+/** "03-04 · TG삼보 · vs 전자랜드 · 2004.03.07" → 좁은 카드용 "04.03.07 · vs 전자랜드 · TG삼보" (시즌은 날짜로 알 수 있어 뺀다) */
+function shortGameSub(sub: string): string {
+  const [, team, ...rest] = sub.split(" · ");
+  const date = rest.find((x) => /^\d{4}\./.test(x));
+  return [date?.slice(2), rest.find((x) => x.startsWith("vs ")), team].filter(Boolean).join(" · ");
+}
+
+/** 시즌이 셋 이상이면 처음과 마지막만: "06-07 ~ 18-19" — 횟수는 오른쪽 숫자에 있다 */
+function shortSeasons(sub: string): string {
+  const list = sub.split(" · ");
+  return list.length > 2 ? `${list[0]} ~ ${list[list.length - 1]}` : sub;
+}
+
 export default function LegendsPage() {
   const seasons = listSeasonsWithPlayers();
   const latest = seasons[0];
@@ -39,7 +52,7 @@ export default function LegendsPage() {
       color: r.total.lastTeamColor,
       value: formatRecord(r.value, key, "total"),
       unit: def.unit,
-      sub: `${seasonRangeLabel(r.total.firstLabel, r.total.lastLabel)} · ${r.total.lastTeam}`,
+      sub: `${r.total.lastTeam} · ${seasonRangeLabel(r.total.firstLabel, r.total.lastLabel)}`,
     }));
     return { key, label: def.label, href: `/records${key === "points" ? "" : `?cat=${key}`}`, rows };
   });
@@ -50,7 +63,7 @@ export default function LegendsPage() {
     const items = filterRecordList(highs.lists[gameHighListKey("regular", key)] ?? [], "all", false, 1).slice(0, 2);
     const rows: LegendRow[] = items.map((r) => {
       const p = highs.people[r.id];
-      return { rank: r.rank, id: r.id, nameKo: p?.nameKo ?? r.id, photoUrl: p?.photoUrl ?? null, color: p?.color ?? "#6b7280", value: r.value, unit: r.unit, sub: r.sub };
+      return { rank: r.rank, id: r.id, nameKo: p?.nameKo ?? r.id, photoUrl: p?.photoUrl ?? null, color: p?.color ?? "#6b7280", value: r.value, unit: r.unit, sub: shortGameSub(r.sub) };
     });
     return { key, label: GAME_LABELS[key], href: `/records/game${key === "pts" ? "" : `?cat=${key}`}`, rows };
   });
@@ -62,7 +75,7 @@ export default function LegendsPage() {
     if (!def) return [];
     const rows: LegendRow[] = filterRecordList(awardData.lists[key] ?? [], "all", false, 3).slice(0, 3).map((r) => {
       const p = awardData.people[r.id];
-      return { rank: r.rank, id: r.id, nameKo: p?.nameKo ?? r.id, photoUrl: p?.photoUrl ?? null, color: p?.color ?? "#6b7280", value: r.value, unit: r.unit, sub: r.sub };
+      return { rank: r.rank, id: r.id, nameKo: p?.nameKo ?? r.id, photoUrl: p?.photoUrl ?? null, color: p?.color ?? "#6b7280", value: r.value, unit: r.unit, sub: shortSeasons(r.sub) };
     });
     return [{ key, label: def.label, href: `/records/awards${key === "champion" ? "" : `?cat=${key}`}`, rows }];
   });

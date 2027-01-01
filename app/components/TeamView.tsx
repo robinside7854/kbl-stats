@@ -26,6 +26,7 @@ import TeamGameStrip, { type TeamStripData } from "./TeamGameStrip";
 import TeamRosterTable from "./TeamRosterTable";
 import { IconArrowRight, IconChevronDown, IconChevronLeft, IconChevronRight, IconTrophy } from "./icons";
 import { trackEvent, trackFilters } from "./track";
+import { Nb } from "./MetaLine";
 
 const NF = new Intl.NumberFormat("ko-KR");
 
@@ -185,10 +186,12 @@ export default function TeamView({
             <h1 className="mt-1 text-[2rem] font-black leading-[1.1] tracking-tight sm:text-5xl">{brand.name}</h1>
             {data.names.length > 1 && (
               <p className="mt-1 text-sub opacity-85">
-                {data.names
-                  .slice(1)
-                  .map((n) => `${n.name} (${n.span})`)
-                  .join(" · ")}
+                <Nb
+                  text={data.names
+                    .slice(1)
+                    .map((n) => `${n.name} (${n.span.replaceAll(" ~ ", "~")})`)
+                    .join(" · ")}
+                />
               </p>
             )}
             <div className="mt-3 flex flex-wrap gap-2">
@@ -316,10 +319,12 @@ export default function TeamView({
             {champSeasons.length > 0 && (
               <p>
                 <span className="font-semibold text-ink">우승 시즌</span>{" "}
-                {champSeasons
-                  .map((r) => `${r.label}${r.regularFirst ? "(통합)" : ""}`)
-                  .reverse()
-                  .join(" · ")}
+                <Nb
+                  text={champSeasons
+                    .map((r) => `${r.label}${r.regularFirst ? "(통합)" : ""}`)
+                    .reverse()
+                    .join(" · ")}
+                />
               </p>
             )}
             {best && (

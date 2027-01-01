@@ -68,7 +68,7 @@ export default function PlayerRecentGames({
             >
               <span className="text-ink-2">{shortDate(g.date)}</span>
               <span className="flex min-w-0 items-center gap-1.5">
-                <span className="w-3 shrink-0 text-caption text-ink-3" aria-label={g.home ? "홈" : "원정"}>
+                <span className="w-4 shrink-0 whitespace-nowrap text-caption text-ink-3" aria-label={g.home ? "홈" : "원정"}>
                   {g.home ? "vs" : "@"}
                 </span>
                 <TeamLogo logoUrl={g.opp.logoUrl} shortName={g.opp.shortName} color={g.opp.color} size={20} />

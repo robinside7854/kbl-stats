@@ -12,6 +12,7 @@ import { BADGE_DEFS } from "@/lib/badges";
 import { IconExternal } from "@/app/components/icons";
 import SiteNav from "@/app/components/SiteNav";
 import SourceFooter from "@/app/components/SourceFooter";
+import { Nb } from "@/app/components/MetaLine";
 
 export const metadata: Metadata = shareMetadata({
   title: "농구 기록 용어 풀이 · PER·TS%·USG% 뜻",
@@ -86,11 +87,11 @@ export default function GlossaryPage() {
                 {items.map((g) => (
                   <li key={g.key} id={GLOSSARY_ANCHORS[g.key]} className="scroll-mt-4 px-4 py-4 target:bg-surface-2">
                     <h3 className="text-body font-bold text-ink">{g.name}</h3>
-                    <p className="mt-1 max-w-[42rem] text-body leading-relaxed text-ink">{g.short}</p>
-                    {g.note && <p className="mt-1 max-w-[42rem] text-sub leading-relaxed text-ink-2">{g.note}</p>}
+                    <p className="mt-1 max-w-[42rem] text-body leading-relaxed text-ink"><Nb text={g.short} /></p>
+                    {g.note && <p className="mt-1 max-w-[42rem] text-sub leading-relaxed text-ink-2"><Nb text={g.note} /></p>}
                     {(g.formula || g.source) && (
                       <p className="mt-2 max-w-[42rem] text-caption leading-relaxed text-ink-3 [overflow-wrap:anywhere]">
-                        {g.formula && <>계산 · {g.formula}</>}
+                        {g.formula && <>계산 · <Nb text={g.formula} /></>}
                         {g.source && (
                           <>
                             {g.formula && " · "}
@@ -98,7 +99,7 @@ export default function GlossaryPage() {
                               href={g.source}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="focus-ring hit-y rounded-control underline underline-offset-2 transition-colors duration-200 hover:text-ink"
+                              className="focus-ring hit-y whitespace-nowrap rounded-control underline underline-offset-2 transition-colors duration-200 hover:text-ink"
                             >
                               {sourceName(g.source)}
                               <IconExternal size={16} className="ml-0.5 inline align-[-4px]" />
