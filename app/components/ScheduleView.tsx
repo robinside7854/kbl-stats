@@ -57,6 +57,8 @@ interface Props {
   teams: Record<string, GameTeamInfo>;
   /** 서버가 고른 처음 달 (정적 HTML) — 브라우저가 오늘 날짜로 다시 고른다 */
   initialMonth: string | null;
+  /** 탭 아래 첫 문장 (lib/lead scheduleLead) */
+  lead?: string | null;
   /** 정규시즌 진행률 (lib/games seasonProgress) */
   progress: SeasonProgress | null;
   /** 아직 안 한 경기 gmkey → 관전 포인트 (lib/games, 진행 중 시즌만) */
@@ -80,7 +82,7 @@ function loadDay(seasonCode: number, date: string) {
 const DAY_SPAN: Record<number, string> = { 0: "", 1: "xl:col-span-1", 2: "xl:col-span-2", 3: "xl:col-span-3" };
 const DAY_COLS: Record<number, string> = { 0: "", 1: "xl:grid-cols-1", 2: "xl:grid-cols-2", 3: "xl:grid-cols-3" };
 
-export default function ScheduleView({ seasonCode, seasonShort, current = true, games, teams, initialMonth, progress, matchups = {} }: Props) {
+export default function ScheduleView({ seasonCode, seasonShort, current = true, games, teams, initialMonth, lead = null, progress, matchups = {} }: Props) {
   const months = useMemo(() => monthsOf(games), [games]);
   const [month, setMonth] = useState<string | null>(initialMonth);
   const [today, setToday] = useState<string | null>(null);
@@ -171,7 +173,7 @@ export default function ScheduleView({ seasonCode, seasonShort, current = true, 
   return (
     <main className="mx-auto max-w-page px-4 pb-6 pt-5">
       {/* 머리말·탭은 "이번 시즌" 메뉴 공용 (2026-12-07) */}
-      <SeasonHubHeader tab="schedule" seasonCode={seasonCode} seasonShort={seasonShort} current={current} scope={`${seasonShort} KBL 정규시즌 경기 일정`} />
+      <SeasonHubHeader tab="schedule" seasonCode={seasonCode} seasonShort={seasonShort} current={current} scope={`${seasonShort} KBL 정규시즌 경기 일정`} topic="KBL 경기 일정·결과" lead={lead} />
       {progress && <SeasonProgressBar progress={progress} className="mt-3 max-w-md" />}
       {months.length === 0 ? (
         <p className="surface-card mt-4 rounded-container p-4 text-sub text-ink-3">이 시즌 경기 일정이 없습니다</p>

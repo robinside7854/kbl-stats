@@ -1,8 +1,9 @@
 // 홈 "이번 시즌 한눈에" (PLAN.md §2-4, §3 ⑤). 빌드 시점에 lib/ 함수로 전부 계산해 결과만 HomeView 에 넘긴다.
 // 개막 전(코드표 최신 시즌이 선수 0명)이면 직전 시즌으로 만들고 안내를 붙인다 — 시즌 코드는 코드표에서 비교(lib/home pickHomeSeason).
 import type { Metadata } from "next";
-import { shareMetadata } from "@/lib/share";
-import { seasonSearchLabel } from "@/lib/seo";
+import { shareMetadata, SITE_URL } from "@/lib/share";
+import StructuredData from "@/app/components/StructuredData";
+import { seasonSearchLabel, websiteNode } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { findPlayerIndexEntry, loadAwardRace, loadSeasonPredictions, loadRecentFeats, listAllSeasons, listSeasonsWithPlayers, loadSeasonData, loadSeasonGames, gameTeamInfos, seasonQualify, toCardTeams, toLeaderPlayers } from "@/lib/data";
 import { latestGameDay, nextGameDay, seasonProgress, asOfLabel, computeStandings, notableStreak } from "@/lib/games";
@@ -77,6 +78,7 @@ export default function HomePage() {
 
   return (
     <>
+      <StructuredData nodes={[websiteNode(SITE_URL)]} />
       <SiteNav seasons={withPlayers} seasonCode={shown.seasonCode} view="home" wide />
       <HomeView
         season={shown}

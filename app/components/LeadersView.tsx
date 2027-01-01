@@ -102,6 +102,8 @@ interface Props {
   current?: boolean;
   /** 진행 중 시즌의 기준 한 줄 ("10월 7일 경기까지 반영") — 마감 시즌은 null */
   asOf?: string | null;
+  /** 탭 아래 첫 문장 (lib/lead leadersLead) */
+  lead?: string | null;
   /** 순위 변동 재료 — 그 전 경기일까지 합계 (lib/data loadLeaderPrevious, 진행 중 시즌만) */
   previous?: { date: string; lines: Record<string, PrevLine> } | null;
   /** 득점왕 레이스 재료 (lib/data-race, 박스스코어가 있는 시즌만 — 없으면 섹션을 숨긴다) */
@@ -222,7 +224,7 @@ function CoverItem({
   );
 }
 
-export default function LeadersView({ seasonCode, seasonLabel, players, teams, seasonHighs = [], ongoing = false, current = true, asOf = null, previous = null, race = null }: Props) {
+export default function LeadersView({ seasonCode, seasonLabel, players, teams, seasonHighs = [], ongoing = false, current = true, asOf = null, lead = null, previous = null, race = null }: Props) {
   const presets = useMemo(() => qualifyPresetsFor(ongoing, players), [ongoing, players]);
   const [state, setState] = useState<LeadersState>(DEFAULT_LEADERS_STATE);
   // 표 정렬 (null 이면 선택한 부문의 "상위" 방향 — 턴오버는 적은 순)
@@ -415,7 +417,7 @@ export default function LeadersView({ seasonCode, seasonLabel, players, teams, s
 
   return (
     <main className="mx-auto max-w-page px-4 pt-5">
-      <SeasonHubHeader tab="leaders" seasonCode={seasonCode} seasonShort={seasonShortLabel(seasonLabel)} current={current} scope={`${seasonShortLabel(seasonLabel)} KBL 정규시즌`} asOf={asOf} />
+      <SeasonHubHeader tab="leaders" seasonCode={seasonCode} seasonShort={seasonShortLabel(seasonLabel)} current={current} scope={`${seasonShortLabel(seasonLabel)} KBL 정규시즌`} asOf={asOf} topic="KBL 득점·리바운드·어시스트 선수 순위" lead={lead} />
 
       {/* 1차 컨트롤: 많이 보는 부문 칩 한 줄 + "다른 부문" (슈팅·슛 구역·고급·허슬은 펼쳐서). 표 머리글을 눌러도 부문이 바뀐다 */}
       <div className="flex flex-wrap items-center gap-2">

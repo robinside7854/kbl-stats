@@ -146,3 +146,64 @@ export function buildLlmsTxt(input: LlmsInput): string {
     "",
   ].join("\n");
 }
+
+// ── 구조화 데이터 (2027-01-01 검색 노출 2차) ──
+// 검색 엔진에 "이 화면은 이 선수/이 팀" 이라고 알려 주는 표시(schema.org). 글자로만 그리는 마이크로데이터 방식 —
+// JSON-LD 는 dangerouslySetInnerHTML 이 있어야 해서 쓰지 않는다(CLAUDE.md 보안 설정). 화면은 app/components/StructuredData.
+// 화면에 실제로 보이는 사실만 넣는다.
+
+export interface SchemaNode {
+  type: string;
+  props: Record<string, string | number | SchemaNode | SchemaNode[] | null | undefined>;
+}
+
+/** 검색 결과의 경로 줄: 홈 › 선수 › 허훈 */
+export function breadcrumbNode(siteUrl: string, trail: readonly { name: string; path: string }[]): SchemaNode {
+  const base = siteUrl.replace(/\/+$/, "");
+  return {
+    type: "BreadcrumbList",
+    props: {
+      itemListElement: trail.map((t, i) => ({ type: "ListItem", props: { position: i + 1, name: t.name, item: `${base}${t.path}` } })),
+    },
+  };
+}
+
+/** 사이트 이름 (홈에만 — 구글이 검색 결과에 보여 주는 사이트 이름) */
+export function websiteNode(siteUrl: string): SchemaNode {
+  return { type: "WebSite", props: { name: "KBL Stats Reference", alternateName: "KBL 스탯", url: `${siteUrl.replace(/\/+$/, "")}/` } };
+}
+
+export function playerNode(siteUrl: string, p: {
+  id: string; nameKo: string; nameEn: string; birthday?: string | null; country?: string | null; school?: string | null;
+  heightCm?: number | null; weightKg?: number | null; image: string; teamName: string | null; teamCode: string | null;
+}): SchemaNode {
+  const base = siteUrl.replace(/\/+$/, "");
+  return {
+    type: "Person",
+    props: {
+      name: p.nameKo,
+      alternateName: p.nameEn || null,
+      url: `${base}/player/${encodeURIComponent(p.id)}`,
+      image: `${base}${p.image}`,
+      jobTitle: "농구 선수",
+      birthDate: p.birthday,
+      nationality: p.country,
+      height: p.heightCm ? `${p.heightCm} cm` : null,
+      weight: p.weightKg ? `${p.weightKg} kg` : null,
+      alumniOf: p.school ? { type: "EducationalOrganization", props: { name: p.school } } : null,
+      memberOf: p.teamName && p.teamCode ? { type: "SportsTeam", props: { name: p.teamName, sport: "농구", url: `${base}/team/${encodeURIComponent(p.teamCode)}` } } : null,
+    },
+  };
+}
+
+export function teamNode(siteUrl: string, t: { code: string; name: string }): SchemaNode {
+  return {
+    type: "SportsTeam",
+    props: {
+      name: t.name,
+      sport: "농구",
+      url: `${siteUrl.replace(/\/+$/, "")}/team/${encodeURIComponent(t.code)}`,
+      memberOf: { type: "SportsOrganization", props: { name: "KBL", alternateName: "한국농구연맹" } },
+    },
+  };
+}

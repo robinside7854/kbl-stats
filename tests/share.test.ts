@@ -68,3 +68,21 @@ console.log("share: 통과");
   const none = buildLlmsTxt({ siteUrl: "https://example.com", siteName: "x", seasonCode: null, seasonLabel: null, playerCount: 1 });
   assert.ok(!none.includes("이번 시즌 ("));
 }
+
+// ── 첫 문장·구조화 데이터 (2027-01-01 검색 노출 2차) ──
+{
+  const L = await import("../lib/lead");
+  const { breadcrumbNode, playerNode } = await import("../lib/seo");
+  const rows = [{ rank: 1, name: "서장훈", value: "13,231점" }, { rank: 2, name: "가", value: "10점" }, { rank: 2, name: "나", value: "10점" }];
+  assert.equal(L.topThreeLead("KBL 통산 득점", rows), "KBL 통산 득점 1위는 서장훈(13,231점), 2위 가·나(10점)이에요.");
+  assert.equal(L.topThreeLead("x", []), null);
+  assert.equal(L.leadersLead("2026-27", [{ label: "득점", rows }, { label: "리바운드", rows: [{ rank: 1, name: "다", value: "경기당 12.0개" }] }, { label: "없음", rows: [] }]), "2026-27 KBL 득점 1위는 서장훈(13,231점), 리바운드 1위는 다(경기당 12.0개)예요.");
+  assert.equal(L.standingsLead("2026-27", [{ rank: 1, name: "삼성", wins: 2, losses: 1 }]), "2026-27 KBL 팀 순위 1위는 삼성(2승 1패)예요.");
+  const g = { home: "KCC", away: "LG", homeScore: 68, awayScore: 103, ended: true };
+  assert.equal(L.scheduleLead({ date: "2026-10-03", games: [g] }, null), "10월 3일 (토) 결과: KCC 68-103 LG.");
+  assert.equal(L.draftLead(2025, [{ nameKo: "문유현", round: 1, pick: 1 }]), "2025년 KBL 신인 드래프트 1순위는 문유현이에요.");
+  const crumb = breadcrumbNode("https://x.app/", [{ name: "홈", path: "/" }, { name: "선수", path: "/players" }]);
+  assert.deepEqual((crumb.props.itemListElement as { props: object }[])[1].props, { position: 2, name: "선수", item: "https://x.app/players" });
+  const person = playerNode("https://x.app", { id: "1", nameKo: "가", nameEn: "", image: "/og/player/1.png", teamName: null, teamCode: null });
+  assert.equal(person.props.memberOf, null); // 은퇴 선수는 소속 팀 없음
+}

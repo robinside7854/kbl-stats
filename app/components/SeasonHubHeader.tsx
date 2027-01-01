@@ -18,14 +18,17 @@ const TABS: { key: SeasonHubTab; label: string; href: (c: number) => string }[] 
  * seasonCode: 일정·기록 탭이 갈 시즌 (보통 지금 시즌, 지난 시즌 화면이면 그 시즌)
  * seasonShort + current: 제목 — 지금 시즌이면 "이번 시즌", 아니면 "25-26 시즌"
  * scope·asOf: 제목 위 한 줄
+ * topic: 화면 읽기·검색용 제목 꼬리 · lead: 탭 아래 첫 문장 (lib/lead)
  */
-export default function SeasonHubHeader({ tab, seasonCode, seasonShort, current = true, scope, asOf }: {
+export default function SeasonHubHeader({ tab, seasonCode, seasonShort, current = true, scope, asOf, topic, lead }: {
   tab: SeasonHubTab;
   seasonCode: number;
   seasonShort?: string;
   current?: boolean;
   scope?: string;
   asOf?: string | null;
+  topic?: string;
+  lead?: string | null;
 }) {
   return (
     <header className="mb-3">
@@ -36,7 +39,7 @@ export default function SeasonHubHeader({ tab, seasonCode, seasonShort, current 
           {asOf}
         </p>
       )}
-      <h1 className="mt-0.5 text-h1 font-bold">{current || !seasonShort ? "이번 시즌" : `${seasonShort} 시즌`}</h1>
+      <h1 className="mt-0.5 text-h1 font-bold">{current || !seasonShort ? "이번 시즌" : `${seasonShort} 시즌`}{topic && <span className="sr-only"> · {topic}</span>}</h1>
       <nav aria-label="이번 시즌 보기" className="mt-3 border-b border-line">
         <ul className="-mb-px flex overflow-x-auto [scrollbar-width:none]">
           {TABS.map((t) => {
@@ -58,6 +61,7 @@ export default function SeasonHubHeader({ tab, seasonCode, seasonShort, current 
           })}
         </ul>
       </nav>
+      {lead && <p className="mt-3 break-keep text-body text-ink-2">{lead}</p>}
     </header>
   );
 }

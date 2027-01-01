@@ -33,9 +33,11 @@ const HEADER_TERM: Partial<Record<RecordsTab, GlossaryKey | null>> = { teams: nu
 
 /**
  * scope: 제목 위 범위 한 줄(예: "25-26 KBL 정규시즌"). 없으면 안 그린다.
+ * topic: 화면 읽기·검색용 제목 꼬리("KBL 역대 통산 순위") — 눈에 보이는 제목은 메뉴 이름 그대로
+ * lead: 탭 아래 첫 문장 — 묻는 것에 바로 답한다 (lib/lead)
  * asOf: 기준 한 줄("10월 7일 경기까지 반영", lib/games asOfLabel) — 지난 시즌 리더보드처럼 상관없는 화면은 안 넘긴다
  */
-export default function RecordsHeader({ tab, scope, asOf }: { tab: RecordsTab; scope?: string; leadersSeason?: number; asOf?: string | null }) {
+export default function RecordsHeader({ tab, scope, asOf, topic, lead }: { tab: RecordsTab; scope?: string; leadersSeason?: number; asOf?: string | null; topic?: string; lead?: string | null }) {
   const listRef = useRef<HTMLUListElement>(null);
   const [more, setMore] = useState(false);
   const hidden = TABS.filter((t) => t.more && t.key !== tab);
@@ -58,7 +60,8 @@ export default function RecordsHeader({ tab, scope, asOf }: { tab: RecordsTab; s
         </p>
       )}
       <h1 className="mt-0.5 flex items-center gap-1 text-h1 font-bold">
-        레전드 {HEADER_TERM[tab] !== null && <InfoLink term={HEADER_TERM[tab] ?? "records"} className="ml-1" />}
+        레전드 {topic && <span className="sr-only">· {topic}</span>}
+        {HEADER_TERM[tab] !== null && <InfoLink term={HEADER_TERM[tab] ?? "records"} className="ml-1" />}
       </h1>
       <nav aria-label="레전드 종류" className="mt-3 border-b border-line">
         <ul ref={listRef} className="relative -mb-px flex overflow-x-auto [scrollbar-width:none]">
@@ -103,6 +106,7 @@ export default function RecordsHeader({ tab, scope, asOf }: { tab: RecordsTab; s
           )}
         </ul>
       </nav>
+      {lead && <p className="mt-3 break-keep text-body text-ink-2">{lead}</p>}
     </header>
   );
 }

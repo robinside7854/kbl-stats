@@ -177,13 +177,13 @@ export function raceTakeaway(s: RaceSeries, sum: RaceSummary = raceSummary(s)): 
 }
 
 /** 받침 있으면 true (한글 끝 글자 기준, 영문·숫자는 받침 없음으로) */
-function hasBatchim(word: string): boolean {
+export function hasBatchim(word: string): boolean {
   const c = word.charCodeAt(word.length - 1);
   if (c < 0xac00 || c > 0xd7a3) return false;
   return (c - 0xac00) % 28 !== 0;
 }
-const josaIGa = (w: string) => (hasBatchim(w) ? "이" : "가");
-const josaEunNeun = (w: string) => (hasBatchim(w) ? "은" : "는");
+export const josaIGa = (w: string) => (hasBatchim(w) ? "이" : "가");
+export const josaEunNeun = (w: string) => (hasBatchim(w) ? "은" : "는");
 
 /** 가로축 눈금 "10.3" */
 export const raceDateTick = (date: string) => `${Number(date.slice(5, 7))}.${Number(date.slice(8, 10))}`;

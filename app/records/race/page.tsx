@@ -2,12 +2,14 @@
 // 규칙 lib/award-race, 재료 lib/data loadAwardRace(진행 중 시즌만 — 시즌이 끝났거나 개막 전이면 안내 한 줄).
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ogImagePath, shareMetadata } from "@/lib/share";
+import { ogImagePath, shareMetadata, SITE_URL } from "@/lib/share";
 import { dataAsOfLabel, listSeasonsWithPlayers, loadAwardRace, loadSeasonData } from "@/lib/data";
 import AwardRaceView from "@/app/components/AwardRaceView";
 import { IconChevronRight } from "@/app/components/icons";
 import SeasonHubHeader from "@/app/components/SeasonHubHeader";
 import SiteNav from "@/app/components/SiteNav";
+import StructuredData from "@/app/components/StructuredData";
+import { breadcrumbNode } from "@/lib/seo";
 import SourceFooter from "@/app/components/SourceFooter";
 
 export const metadata: Metadata = shareMetadata({
@@ -22,9 +24,10 @@ export default function RecordsRacePage() {
   const race = loadAwardRace();
   return (
     <>
+      <StructuredData nodes={[breadcrumbNode(SITE_URL, [{ name: "홈", path: "/" }, { name: "시상 레이스", path: "/records/race" }])]} />
       <SiteNav seasons={seasons} seasonCode={latest?.seasonCode ?? 0} view="race" wide />
       <main className="mx-auto max-w-page px-4 pt-5">
-        <SeasonHubHeader tab="race" seasonCode={latest?.seasonCode ?? 0} asOf={race ? dataAsOfLabel() : null} />
+        <SeasonHubHeader tab="race" seasonCode={latest?.seasonCode ?? 0} asOf={race ? dataAsOfLabel() : null} topic="KBL MVP 레이스" />
         {race ? (
           <AwardRaceView race={race} />
         ) : (

@@ -2,10 +2,14 @@
 // 합계는 lib/data loadCareerTotals(빌드 때 한 번), 순위·표기는 lib/records — 화면은 RecordsView 가 부문·단위·국적만 고른다.
 import { seasonRangeLabel } from "@/lib/career";
 import type { Metadata } from "next";
-import { ogImagePath, shareMetadata } from "@/lib/share";
+import { ogImagePath, shareMetadata, SITE_URL } from "@/lib/share";
 import { dataAsOfLabel, listSeasonsWithPlayers, loadCareerTotals, loadSeasonData } from "@/lib/data";
 import RecordsView from "@/app/components/RecordsView";
 import SiteNav from "@/app/components/SiteNav";
+import StructuredData from "@/app/components/StructuredData";
+import { breadcrumbNode } from "@/lib/seo";
+import { topThreeLead } from "@/lib/lead";
+import { formatRecord, rankCareerTotals } from "@/lib/records";
 import SourceFooter from "@/app/components/SourceFooter";
 
 export const metadata: Metadata = shareMetadata({
@@ -18,10 +22,12 @@ export default function RecordsPage() {
   const seasons = listSeasonsWithPlayers();
   const latest = seasons[0];
   const oldest = seasons[seasons.length - 1];
+  const lead = topThreeLead("KBL 통산 득점", rankCareerTotals(loadCareerTotals(), "points", "total", "all").slice(0, 5).map((r) => ({ rank: r.rank, name: r.total.nameKo, value: `${formatRecord(r.value, "points", "total")}점` })));
   return (
     <>
+      <StructuredData nodes={[breadcrumbNode(SITE_URL, [{ name: "홈", path: "/" }, { name: "레전드", path: "/legends" }, { name: "통산 순위", path: "/records" }])]} />
       <SiteNav seasons={seasons} seasonCode={latest?.seasonCode ?? 0} view="records" wide />
-      <RecordsView totals={loadCareerTotals()} spanLabel={oldest && latest ? seasonRangeLabel(oldest.seasonLabel, latest.seasonLabel) : ""} latestSeasonCode={latest?.seasonCode ?? 0} asOf={dataAsOfLabel()} />
+      <RecordsView totals={loadCareerTotals()} spanLabel={oldest && latest ? seasonRangeLabel(oldest.seasonLabel, latest.seasonLabel) : ""} latestSeasonCode={latest?.seasonCode ?? 0} asOf={dataAsOfLabel()} lead={lead} />
       <SourceFooter fetchedAt={latest ? loadSeasonData(latest.seasonCode)?.fetchedAt : undefined} wide />
     </>
   );

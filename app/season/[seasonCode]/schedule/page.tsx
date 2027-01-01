@@ -1,13 +1,15 @@
 // 시즌 경기 일정 정적 페이지 (2026-10-03 사용자 요청, 메뉴 "일정"). 경기 목록(games.json)의 정규시즌 경기 전부를 날짜별로.
 // 박스스코어는 HTML 에 넣지 않고(시즌 약 1MB) 수훈 선수만 — 펼칠 때 /games/{시즌}/{날짜}.json 을 받는다(ScheduleView).
 import type { Metadata } from "next";
-import { shareMetadata } from "@/lib/share";
+import { shareMetadata, SITE_URL } from "@/lib/share";
 import { notFound } from "next/navigation";
 import { gameTeamInfos, listSeasonsWithPlayers, loadSeasonData, loadSeasonGames } from "@/lib/data";
-import { latestGameDay, monthsOf, seasonProgress, teamStandouts } from "@/lib/games";
+import { latestGameDay, monthsOf, nextGameDay, seasonProgress, teamStandouts } from "@/lib/games";
 import { seasonShortLabel } from "@/lib/career";
-import { seasonSearchLabel } from "@/lib/seo";
+import { breadcrumbNode, seasonSearchLabel } from "@/lib/seo";
 import SiteNav from "@/app/components/SiteNav";
+import StructuredData from "@/app/components/StructuredData";
+import { scheduleLead } from "@/lib/lead";
 import SourceFooter from "@/app/components/SourceFooter";
 import ScheduleView, { type ScheduleGame } from "@/app/components/ScheduleView";
 import { loadMatchups } from "@/lib/data-predict-extra";
@@ -50,8 +52,20 @@ export default async function SchedulePage({ params }: { params: Params }) {
   const months = monthsOf(all);
   const initialMonth = latest ? latest.date.slice(0, 7) : (months[0] ?? null);
 
+  // 첫 문장: 최근 경기일 결과 + 다음 경기
+  const infos = gameTeamInfos(code);
+  const leadGames = (day: ReturnType<typeof latestGameDay>) => day && {
+    date: day.date,
+    games: day.games.map((g) => ({
+      home: infos[g.home.teamCode]?.shortName ?? g.home.teamCode, away: infos[g.away.teamCode]?.shortName ?? g.away.teamCode,
+      homeScore: g.home.score, awayScore: g.away.score, ended: g.ended,
+    })),
+  };
+  const lead = scheduleLead(leadGames(latest), leadGames(nextGameDay(all, latest?.date ?? null)));
+
   return (
     <>
+      <StructuredData nodes={[breadcrumbNode(SITE_URL, [{ name: "홈", path: "/" }, { name: `${seasonSearchLabel(season.seasonLabel)} 경기 일정`, path: `/season/${code}/schedule` }])]} />
       <SiteNav seasons={listSeasonsWithPlayers()} seasonCode={code} view="schedule" wide />
       <ScheduleView
         seasonCode={code}
@@ -59,7 +73,8 @@ export default async function SchedulePage({ params }: { params: Params }) {
         current={listSeasonsWithPlayers()[0]?.seasonCode === code}
         games={games}
         progress={seasonProgress(all)}
-        teams={gameTeamInfos(code)}
+        teams={infos}
+        lead={lead}
         initialMonth={initialMonth}
         matchups={loadMatchups(code)}
       />

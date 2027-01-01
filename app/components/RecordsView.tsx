@@ -41,7 +41,7 @@ const ORIGIN_OPTIONS: { value: RecordOrigin; label: string }[] = [
   { value: "foreign", label: "외국인" },
 ];
 
-export default function RecordsView({ totals, spanLabel, latestSeasonCode, asOf = null }: { totals: CareerTotal[]; spanLabel: string; latestSeasonCode: number; asOf?: string | null }) {
+export default function RecordsView({ totals, spanLabel, latestSeasonCode, asOf = null, lead = null }: { totals: CareerTotal[]; spanLabel: string; latestSeasonCode: number; asOf?: string | null; lead?: string | null }) {
   const [cat, setCat] = useState<RecordStatKey>("points");
   const [mode, setMode] = useState<RecordMode>("total");
   const [origin, setOrigin] = useState<RecordOrigin>("all");
@@ -85,7 +85,7 @@ export default function RecordsView({ totals, spanLabel, latestSeasonCode, asOf 
 
   return (
     <main className="mx-auto max-w-page px-4 pt-5">
-      <RecordsHeader tab="career" scope={`KBL 정규시즌 · ${spanLabel}`} asOf={asOf} />
+      <RecordsHeader tab="career" scope={`KBL 정규시즌 · ${spanLabel}`} asOf={asOf} topic="KBL 역대 통산 순위" lead={lead} />
 
       <ChipRow label="부문 선택" scroll chips={RECORD_STATS.map((d) => ({ value: d.key, label: d.label }))} value={cat} onChange={(v) => { trackFilters("records", { category: v }); setCat(v); }} />
       {/* 합계/경기당·국적·현역만은 필터 버튼 안 (2026-10-06 사용자: 누르는 단계 최대 2번) */}

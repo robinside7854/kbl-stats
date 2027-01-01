@@ -31,6 +31,20 @@ export const UPDATE_KIND_LABELS: Record<UpdateKind, string> = { update: "업데�
 /** 글 목록 — **새 글은 맨 위에** 더한다(같은 날짜면 위가 더 새 글) */
 export const UPDATE_POSTS: UpdatePost[] = [
   {
+    slug: "2027-01-01-first-answer",
+    date: "2027-01-01",
+    kind: "update",
+    title: "기록 화면 맨 위에 1위부터 알려줘요",
+    summary: "기록 1위를 첫 줄에",
+    blocks: [
+      { kind: "list", items: [
+        "순위와 기록 화면은 지금 1위가 누군지 첫 줄에 나와요",
+        "일정은 최근 경기 결과와 다음 경기가 첫 줄에 나와요",
+      ] },
+      { kind: "list", items: [{ text: "통산 순위 보기", href: "/records" }, { text: "팀 순위 보기", href: "/teams" }] },
+    ],
+  },
+  {
     slug: "2026-12-08-me-tidy",
     date: "2026-12-08",
     kind: "update",

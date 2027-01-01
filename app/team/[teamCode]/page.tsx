@@ -2,9 +2,11 @@
 // 재료 lib/data loadFranchises, 화면 TeamView, 주소 ?season= 으로 그 시즌 로스터.
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { shareMetadata } from "@/lib/share";
+import { shareMetadata, SITE_URL } from "@/lib/share";
 import { listSeasonsWithPlayers, loadFranchises, loadSeasonPredictions, loadTeamHeadToHead, loadTeamStrip } from "@/lib/data";
 import SiteNav from "@/app/components/SiteNav";
+import StructuredData from "@/app/components/StructuredData";
+import { breadcrumbNode, teamNode } from "@/lib/seo";
 import SourceFooter from "@/app/components/SourceFooter";
 import TeamView from "@/app/components/TeamView";
 
@@ -38,6 +40,7 @@ export default async function TeamPage({ params }: { params: Params }) {
   const pred = data.active && strip ? loadSeasonPredictions(strip.seasonCode) : null;
   return (
     <>
+      <StructuredData nodes={[breadcrumbNode(SITE_URL, [{ name: "홈", path: "/" }, { name: "팀", path: "/teams" }, { name: data.brand.name, path: `/team/${teamCode}` }]), teamNode(SITE_URL, { code: teamCode, name: data.brand.name })]} />
       <SiteNav seasons={seasons} seasonCode={seasons[0]?.seasonCode ?? 0} view={data.active ? "team" : "records"} />
       <TeamView
         data={data}

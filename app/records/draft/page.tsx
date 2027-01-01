@@ -1,12 +1,15 @@
 // 레전드 메뉴 · 드래프트 (/records/draft?year=2015, 2026-10-16): 연도별 지명 선수와 KBL 통산 기록, 그 해 선수들의 우승·수상 합계(lib/draft).
 // 재료는 선수 색인 draft(선수 마스터)·수상·우승 + 통산 합계 → lib/data-history loadDraftYear. 처음 연도만 HTML, 나머지는 /records/draft/{연도}.json.
 import type { Metadata } from "next";
-import { ogImagePath, shareMetadata } from "@/lib/share";
+import { ogImagePath, shareMetadata, SITE_URL } from "@/lib/share";
 import { listSeasonsWithPlayers, loadSeasonData } from "@/lib/data";
 import { loadDraftYear, loadDraftYears } from "@/lib/data-history";
 import DraftView from "@/app/components/DraftView";
 import RecordsHeader from "@/app/components/RecordsHeader";
 import SiteNav from "@/app/components/SiteNav";
+import StructuredData from "@/app/components/StructuredData";
+import { breadcrumbNode } from "@/lib/seo";
+import { draftLead } from "@/lib/lead";
 import SourceFooter from "@/app/components/SourceFooter";
 
 export const metadata: Metadata = shareMetadata({
@@ -23,9 +26,10 @@ export default function RecordsDraftPage() {
   const first = years[0] !== undefined ? loadDraftYear(years[0]) : null;
   return (
     <>
+      <StructuredData nodes={[breadcrumbNode(SITE_URL, [{ name: "홈", path: "/" }, { name: "레전드", path: "/legends" }, { name: "드래프트", path: "/records/draft" }])]} />
       <SiteNav seasons={seasons} seasonCode={latest?.seasonCode ?? 0} view="records" wide />
       <main className="mx-auto max-w-page px-4 pt-5">
-        <RecordsHeader tab="draft" />
+        <RecordsHeader tab="draft" topic="KBL 신인 드래프트" lead={first ? draftLead(first.year, first.players) : null} />
         {first ? (
           <DraftView years={years} initial={first} />
         ) : (

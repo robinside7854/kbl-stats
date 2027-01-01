@@ -9,8 +9,8 @@
 // 데이터는 lib/data.ts 가 빌드 시점에 읽어 필요한 필드만 클라이언트 컴포넌트로 넘긴다.
 // 카드: 가장 최근 시즌·전체 범위는 여기서 계산해 정적 HTML에 넣고(lib/cardview), 다른 시즌·범위는 브라우저가 /cards/{코드}.json 으로.
 import type { Metadata } from "next";
-import { ogImagePath, shareMetadata } from "@/lib/share";
-import { playerSeoTitle } from "@/lib/seo";
+import { ogImagePath, shareMetadata, SITE_URL } from "@/lib/share";
+import { breadcrumbNode, playerNode, playerSeoTitle } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import {
   listSeasonsWithPlayers,
@@ -47,6 +47,7 @@ import RecentPlayerMark from "@/app/components/RecentPlayerMark";
 import PlayerSectionNav from "@/app/components/PlayerSectionNav";
 import PlayerSeasonCards from "@/app/components/PlayerSeasonCards";
 import SiteNav from "@/app/components/SiteNav";
+import StructuredData from "@/app/components/StructuredData";
 import PlayerNextLinks, { type NextPlayer } from "@/app/components/PlayerNextLinks";
 import { POSITION_LABELS } from "@/lib/roster";
 import SourceFooter from "@/app/components/SourceFooter";
@@ -140,6 +141,13 @@ export default async function PlayerPage({ params }: { params: Params }) {
 
   return (
     <>
+      <StructuredData nodes={[breadcrumbNode(SITE_URL, [{ name: "홈", path: "/" }, { name: "선수", path: "/players" }, { name: entry.nameKo, path: `/player/${playerNo}` }]), playerNode(SITE_URL, {
+        ...entry,
+        image: ogImagePath.player(playerNo),
+        // 은퇴·미등록 선수는 지금 소속이 아니므로 팀을 넣지 않는다
+        teamName: entry.rosterStatus === "active" ? latest.team?.shortName ?? latest.teamShort : null,
+        teamCode: entry.rosterStatus === "active" ? latest.teamCode : null,
+      })]} />
       <SiteNav seasons={allSeasons} seasonCode={allSeasons[0]?.seasonCode ?? latest.seasonCode} view="player" wide />
       <main className="pb-2">
         <RecentPlayerMark playerId={entry.id} />

@@ -1,14 +1,16 @@
 // 지금 팀 순위 (2026-10-04 모든 팀 화면 → 2026-12-07 "이번 시즌" 메뉴 순위 탭): 이번 시즌 성적 카드 또는 시즌별 순위 표 + 플레이오프 확률. 팀 카드 → /team/코드.
 // 추억의 팀은 /records/teams("레전드" 메뉴).
 import type { Metadata } from "next";
-import { shareMetadata } from "@/lib/share";
-import { seasonSearchLabel } from "@/lib/seo";
+import { shareMetadata, SITE_URL } from "@/lib/share";
+import { breadcrumbNode, seasonSearchLabel } from "@/lib/seo";
 import { computeStandings, headToHeadWins, notableStreak } from "@/lib/games";
 import { seasonShortLabel } from "@/lib/career";
 import { dataAsOfLabel, gameTeamInfos, isSeasonOngoing, loadSeasonPredictions, listSeasonsWithPlayers, loadSeasonData, loadSeasonCards, loadSeasonGames, loadTeamIndex, toCardTeams } from "@/lib/data";
 import { teamScoringLeaders } from "@/lib/cardview";
 import type { StandingsSeason, StandingTeam } from "@/app/components/StandingsTable";
 import SiteNav from "@/app/components/SiteNav";
+import StructuredData from "@/app/components/StructuredData";
+import { standingsLead } from "@/lib/lead";
 import SourceFooter from "@/app/components/SourceFooter";
 import TeamsIndexView from "@/app/components/TeamsIndexView";
 import SeasonHubHeader from "@/app/components/SeasonHubHeader";
@@ -60,10 +62,11 @@ export default function TeamsPage() {
   const leaders = latestCards ? teamScoringLeaders(latestCards) : {};
   return (
     <>
+      <StructuredData nodes={[breadcrumbNode(SITE_URL, [{ name: "홈", path: "/" }, { name: "팀 순위", path: "/teams" }])]} />
       <SiteNav seasons={seasons} seasonCode={latest?.seasonCode ?? 0} view="standings" />
       <TeamsIndexView
         mode="now"
-        header={<SeasonHubHeader tab="standings" seasonCode={latest?.seasonCode ?? 0} />}
+        header={<SeasonHubHeader tab="standings" seasonCode={latest?.seasonCode ?? 0} topic="KBL 팀 순위" lead={standingsLead(META_SEASON, standings.map((r) => ({ ...r, name: latestTeams[r.teamCode]?.shortName ?? r.name })))} />}
         teams={loadTeamIndex()}
         seasonCode={latest?.seasonCode ?? 0}
         seasonShort={latest ? seasonShortLabel(loadSeasonData(latest.seasonCode)?.seasonLabel ?? latest.seasonLabel) : ""}
