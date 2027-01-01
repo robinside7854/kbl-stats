@@ -14,9 +14,10 @@ import {
 } from "./data";
 import { seasonRangeLabel, seasonShortLabel, teamStints } from "./career";
 import { FALLBACK_TEAM_COLOR } from "./teams";
-import { draftClassHonors, draftOrder, draftYears, hasDuplicatePicks, pickShort, type DraftHonorRow } from "./draft";
+import { draftClassGrades, draftClassHonors, draftOrder, draftYears, hasDuplicatePicks, pickShort, type DraftHonorRow } from "./draft";
 import { hallReasons, honorChips, rankForeignSeasons, type HallReason, type HonorChip } from "./hall";
 import { isActiveCareer, seasonBestMinGames, type CareerTotal } from "./records";
+import type { Grade } from "./metrics";
 import type { PlayerAward } from "./types";
 
 // ─────────────────────────────────────────────
@@ -70,6 +71,8 @@ export interface DraftPlayerView {
   ppg: number;
   rpg: number;
   apg: number;
+  /** 드래프트 동기끼리 비교한 등급 (lib/draft draftClassGrades), 동기가 적으면 null */
+  grade: Grade | null;
   chips: HonorChip[];
 }
 
@@ -113,6 +116,7 @@ export function loadDraftYear(year: number): DraftYearData | null {
       blk: t?.blk ?? 0,
     };
   });
+  const grades = draftClassGrades(rows);
   const players: DraftPlayerView[] = draftOrder(rows).map((row) => {
       const { e, t } = row;
       const last = lastStint(e);
@@ -132,6 +136,7 @@ export function loadDraftYear(year: number): DraftYearData | null {
         ppg: per(row.points, row.games),
         rpg: per(row.reb, row.games),
         apg: per(row.ast, row.games),
+        grade: grades.get(e.id) ?? null,
         chips: honorChips(e.awards, e.championships),
       };
     });

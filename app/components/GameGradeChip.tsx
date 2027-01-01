@@ -1,17 +1,32 @@
-// 54-0 종합 등급 글자 칩 (뽑은 뒤 결과 화면·주간 순위에서만 — 고를 때는 등급을 숨긴다)
-import { overallGrade } from "@/lib/metrics";
+// 등급 글자 칩: 54-0 종합 등급(score — 뽑은 뒤 결과 화면에서만, 고를 때는 숨긴다)·드래프트 동기 비교 등급(grade, size lg)
+import { overallGrade, type Grade } from "@/lib/metrics";
 import { gradeTone } from "@/lib/teams";
 import type { TeamColor } from "@/lib/types";
 import type { ThemeColors } from "./useThemeColors";
 
-export default function GradeChip({ score, color, colors }: { score: number; color: TeamColor; colors: ThemeColors }) {
-  const grade = overallGrade(score);
+export default function GradeChip({
+  score,
+  grade: given,
+  label = "종합 등급",
+  size = "sm",
+  color,
+  colors,
+}: {
+  score?: number;
+  grade?: Grade;
+  label?: string;
+  size?: "sm" | "lg";
+  color: TeamColor;
+  colors: ThemeColors;
+}) {
+  const grade = given ?? overallGrade(score);
   const tone = gradeTone(grade, color, colors);
   return (
     <span
-      className="inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-control border px-1 text-caption font-black"
+      className={`inline-flex shrink-0 items-center justify-center rounded-control border font-black ${size === "lg" ? "h-8 min-w-8 px-1.5 text-body" : "h-5 min-w-5 px-1 text-caption"}`}
       style={{ background: tone.bg, color: tone.ink, borderColor: tone.border }}
-      aria-label={`종합 등급 ${grade}`}
+      role="img"
+      aria-label={`${label} ${grade}`}
     >
       {grade}
     </span>

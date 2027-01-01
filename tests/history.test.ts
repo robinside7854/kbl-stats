@@ -1,7 +1,7 @@
 // 기록 메뉴 리그 변화·드래프트·외국 선수 명예의 전당 규칙 검증 (2026-10-16).
 // 실행: npx tsx tests/history.test.ts
 import assert from "node:assert/strict";
-import { draftClassHonors, draftOrder, draftYearFromParam, draftYearHref, draftYears, hasDuplicatePicks, pickLabel, pickShort, type DraftPick } from "../lib/draft";
+import { draftClassGrades, draftClassHonors, draftOrder, draftYearFromParam, draftYearHref, draftYears, hasDuplicatePicks, pickLabel, pickShort, type DraftPick } from "../lib/draft";
 import { hallReasons, honorChips, majorAwardCount, rankForeignSeasons, sortHall, type HallSortable } from "../lib/hall";
 import type { PlayerAward } from "../lib/types";
 
@@ -32,6 +32,15 @@ assert.equal(draftYearFromParam("2015", [2020, 2015]), 2015);
 assert.equal(draftYearFromParam("1990", [2020, 2015]), 2020);
 assert.equal(draftYearFromParam(null, []), null);
 assert.equal(draftYearHref(2015), "/records/draft?year=2015");
+// 동기 비교 등급: 1위는 늘 S, 한 경기 반짝은 위로 못 가고, 점수가 같으면 같은 등급, 동기가 적으면 없음
+const cls = [dp("top", 1, 1, 5000, 300), dp("two", 1, 2, 3000, 300), dp("flash", 3, 1, 25, 1), dp("t1", 2, 1, 600, 100), dp("t2", 2, 2, 600, 100), dp("zero", 3, 2, 0, 1)];
+const gr = draftClassGrades(cls);
+assert.equal(gr.get("top"), "S");
+assert.equal(gr.get("two"), "B");
+assert.equal(gr.get("t1"), gr.get("t2"));
+assert.ok("SABCDF".indexOf(gr.get("flash")!) > "SABCDF".indexOf(gr.get("t1")!));
+assert.equal(draftClassGrades(cls.slice(0, 4)).size, 0);
+assert.equal(draftClassGrades(cls.map((r) => ({ ...r, points: 0 }))).size, 0);
 console.log("history: 드래프트 통과");
 
 // ── 외국 선수 명예의 전당 ──

@@ -3,6 +3,7 @@
 // 2026-10-16 사용자: "다시 뽑는다면" 순서는 없애고 그 해의 우승 횟수·챔프전 MVP 같은 수상 내용을 아이콘과 함께.
 // 한계: 선수 색인은 KBL 정규시즌에 한 경기라도 뛴 선수만 있다 → 지명됐지만 못 뛴 선수는 목록에 없다.
 import { AWARD_LABELS } from "./career";
+import { overallGrade, type Grade } from "./metrics";
 import type { AwardKey, DraftInfo, PlayerAward } from "./types";
 
 export interface DraftPick {
@@ -34,6 +35,37 @@ export function pickShort(round: number | null, pick: number | null): string {
 export function draftOrder<T extends Pick<DraftPick, "round" | "pick">>(rows: readonly T[]): T[] {
   const big = (v: number | null) => v ?? 999;
   return [...rows].sort((a, b) => big(a.round) - big(b.round) || big(a.pick) - big(b.pick));
+}
+
+/** 경기당 값을 낼 때 더하는 경기 수 — 한두 경기 반짝한 선수가 위로 가지 않게 (우리 규칙) */
+export const DRAFT_GRADE_PRIOR_GAMES = 10;
+/** 비교할 동기가 이보다 적으면 등급을 매기지 않는다 */
+export const DRAFT_GRADE_MIN_CLASS = 5;
+
+/**
+ * 드래프트 동기끼리 비교한 등급 (2027-01-01 사용자: "루키간 비교해서 S부터"). KBL 공식 평가가 아니라 우리 규칙.
+ *   기록 합 = 통산 득점 + 리바운드 + 어시스트 + 스틸 + 블록
+ *   점수 = 기록 합 ÷ 동기 최고 × 50 + (기록 합 ÷ (경기 수 + 10)) ÷ 동기 최고 × 50  → 쌓은 기록과 경기당 활약을 반반
+ *   등급 = 동기 안 순위의 백분위에 종합 등급 컷(S 상위 5% … lib/metrics OVERALL_GRADE_CUTS), 1위는 늘 S. 점수가 같으면 같은 순위.
+ * 수상은 넣지 않는다(목록에 따로 보인다).
+ */
+export function draftClassGrades(rows: readonly (Pick<DraftPick, "games" | "points" | "reb" | "ast" | "stl" | "blk"> & { id: string })[]): Map<string, Grade> {
+  const out = new Map<string, Grade>();
+  if (rows.length < DRAFT_GRADE_MIN_CLASS) return out;
+  const base = rows.map((r) => {
+    const total = r.points + r.reb + r.ast + r.stl + r.blk;
+    return { id: r.id, total, rate: total / (r.games + DRAFT_GRADE_PRIOR_GAMES) };
+  });
+  const maxTotal = Math.max(...base.map((b) => b.total));
+  const maxRate = Math.max(...base.map((b) => b.rate));
+  if (maxTotal <= 0) return out;
+  const scored = base.map((b) => ({ id: b.id, score: (b.total / maxTotal) * 50 + (b.rate / maxRate) * 50 }));
+  for (const s of scored) {
+    const above = scored.filter((o) => o.score > s.score).length;
+    const g = above === 0 ? "S" : overallGrade(((rows.length - above - 0.5) / rows.length) * 100);
+    if (g !== "-") out.set(s.id, g);
+  }
+  return out;
 }
 
 export interface DraftHonorRow {

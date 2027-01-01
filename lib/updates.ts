@@ -31,6 +31,21 @@ export const UPDATE_KIND_LABELS: Record<UpdateKind, string> = { update: "업데�
 /** 글 목록 — **새 글은 맨 위에** 더한다(같은 날짜면 위가 더 새 글) */
 export const UPDATE_POSTS: UpdatePost[] = [
   {
+    slug: "2027-01-01-draft-grade",
+    date: "2027-01-01",
+    kind: "update",
+    title: "드래프트 동기 등급이 생겼어요",
+    summary: "드래프트 동기 등급 추가",
+    blocks: [
+      { kind: "list", items: [
+        "같은 해에 뽑힌 선수끼리 비교해서 S부터 F까지 나와요",
+        "통산 기록과 경기당 기록을 반반씩 봐요",
+        "해마다 따로 매겨서 다른 해의 S와는 비교할 수 없어요",
+      ] },
+      { kind: "list", items: [{ text: "드래프트 보기", href: "/records/draft" }] },
+    ],
+  },
+  {
     slug: "2027-01-01-profile-cells",
     date: "2027-01-01",
     kind: "update",

@@ -7,6 +7,8 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { DraftPlayerView, DraftYearData } from "@/lib/data-history";
 import { draftYearFromParam, draftYearUrl } from "@/lib/draft";
+import GradeChip from "./GameGradeChip";
+import { useThemeColors, type ThemeColors } from "./useThemeColors";
 import AwardIcon from "./AwardIcon";
 import NoteInfo from "./NoteInfo";
 import ChipRow from "./ChipRow";
@@ -53,6 +55,7 @@ export default function DraftView({ years, initial }: { years: number[]; initial
   }, [missing, year]);
 
   const data = loaded[year];
+  const colors = useThemeColors();
 
   return (
     <>
@@ -87,12 +90,12 @@ export default function DraftView({ years, initial }: { years: number[]; initial
         <>
           <YearSummary data={data} />
           <h2 className="mt-5 flex items-center text-h2 font-bold">
-            지명 순서
-            <NoteInfo title="지명 순서 목록" text="KBL 정규시즌에 한 경기도 뛰지 않은 지명 선수는 기록이 없어 목록에 없어요." />
+            지명 순서와 등급
+            <NoteInfo title="지명 순서와 등급" text="등급은 같은 해에 뽑힌 선수끼리 비교한 거예요. 통산 득점·리바운드·어시스트·스틸·블록을 더한 값과 그 경기당 값을 반반으로 매기고, 그해 1위와 상위 5%가 S예요. 경기 수가 적으면 낮게 잡고, 상은 넣지 않았어요. 해마다 따로 매겨서 다른 해의 S와는 비교할 수 없어요. KBL 정규시즌에 한 경기도 뛰지 않은 지명 선수는 기록이 없어 목록에 없어요." />
           </h2>
           <ol className="surface-card tabular mt-2 divide-y divide-line rounded-container">
             {data.players.map((p) => (
-              <DraftRow key={p.id} p={p} />
+              <DraftRow key={p.id} p={p} colors={colors} />
             ))}
           </ol>
           {data.duplicate && <p className="mt-2 text-caption leading-snug text-ink-3">이 해는 드래프트가 두 번 열려 같은 순위가 둘씩 있어요.</p>}
@@ -169,7 +172,7 @@ function PlayerName({ p }: { p: DraftPlayerView }) {
   );
 }
 
-function DraftRow({ p }: { p: DraftPlayerView }) {
+function DraftRow({ p, colors }: { p: DraftPlayerView; colors: ThemeColors }) {
   return (
     <li>
       <Link
@@ -204,14 +207,17 @@ function DraftRow({ p }: { p: DraftPlayerView }) {
             </span>
           )}
         </span>
-        {/* 경기당 득점·리바·어시 — 폰은 득점만 크게, 넓으면 셋 */}
-        <span className="shrink-0 text-right">
-          <span className="block text-body font-bold text-ink">
-            {p.games > 0 ? NF1.format(p.ppg) : "–"}
-            <span className="ml-0.5 text-caption font-medium text-ink-3">점</span>
-          </span>
-          <span className="hidden text-caption text-ink-3 sm:block">
-            {p.games > 0 ? `${NF1.format(p.rpg)}리바 ${NF1.format(p.apg)}어시` : ""}
+        {/* 동기 비교 등급 + 경기당 기록 — 폰은 등급 아래 득점, 넓으면 기록 옆에 등급 */}
+        <span className="flex shrink-0 flex-col items-end gap-1 sm:flex-row-reverse sm:items-center sm:gap-4">
+          {p.grade && <GradeChip grade={p.grade} label="드래프트 동기 중 등급" size="lg" color={p.color} colors={colors} />}
+          <span className="text-right">
+            <span className="block text-sub font-semibold text-ink sm:text-body sm:font-bold">
+              {p.games > 0 ? NF1.format(p.ppg) : "–"}
+              <span className="ml-0.5 text-caption font-medium text-ink-3">점</span>
+            </span>
+            <span className="hidden text-caption text-ink-3 sm:block">
+              {p.games > 0 ? `${NF1.format(p.rpg)}리바 ${NF1.format(p.apg)}어시` : ""}
+            </span>
           </span>
         </span>
       </Link>
