@@ -114,6 +114,7 @@ export function loadDraftYear(year: number): DraftYearData | null {
       ast: t?.ast ?? 0,
       stl: t?.stl ?? 0,
       blk: t?.blk ?? 0,
+      awards: e.awards,
     };
   });
   const grades = draftClassGrades(rows);

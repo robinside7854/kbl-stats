@@ -1,7 +1,7 @@
 // 기록 메뉴 리그 변화·드래프트·외국 선수 명예의 전당 규칙 검증 (2026-10-16).
 // 실행: npx tsx tests/history.test.ts
 import assert from "node:assert/strict";
-import { draftClassGrades, draftClassHonors, draftOrder, draftYearFromParam, draftYearHref, draftYears, hasDuplicatePicks, pickLabel, pickShort, type DraftPick } from "../lib/draft";
+import { draftAwardPoints, draftClassGrades, draftClassHonors, draftOrder, draftYearFromParam, draftYearHref, draftYears, hasDuplicatePicks, pickLabel, pickShort, type DraftPick } from "../lib/draft";
 import { hallReasons, honorChips, majorAwardCount, rankForeignSeasons, sortHall, type HallSortable } from "../lib/hall";
 import type { PlayerAward } from "../lib/types";
 
@@ -41,6 +41,14 @@ assert.equal(gr.get("t1"), gr.get("t2"));
 assert.ok("SABCDF".indexOf(gr.get("flash")!) > "SABCDF".indexOf(gr.get("t1")!));
 assert.equal(draftClassGrades(cls.slice(0, 4)).size, 0);
 assert.equal(draftClassGrades(cls.map((r) => ({ ...r, points: 0 }))).size, 0);
+// 상 점수: 받을 때마다 더하고 같은 시즌 중복은 한 번, 올스타전·외국선수 MVP 는 0
+assert.equal(draftAwardPoints([{ key: "mvp", seasonCode: 11 }, { key: "mvp", seasonCode: 11 }, { key: "mvp", seasonCode: 13 }, { key: "defensive", seasonCode: 13 }, { key: "allStarMvp", seasonCode: 13 }, { key: "foreignMvp", seasonCode: 13 }]), 24);
+assert.equal(draftAwardPoints(undefined), 0);
+const close = [dp("top", 1, 1, 5000, 300), dp("two", 1, 2, 4800, 300), ...cls.slice(2)];
+assert.equal(draftClassGrades(close).get("top"), "S");
+const awarded = draftClassGrades(close.map((r) => (r.id === "two" ? { ...r, awards: [{ key: "mvp" as const, seasonCode: 11 }] } : r)));
+assert.equal(awarded.get("two"), "S");
+assert.notEqual(awarded.get("top"), "S");
 console.log("history: 드래프트 통과");
 
 // ── 외국 선수 명예의 전당 ──

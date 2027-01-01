@@ -39,6 +39,27 @@ export function draftOrder<T extends Pick<DraftPick, "round" | "pick">>(rows: re
 
 /** 경기당 값을 낼 때 더하는 경기 수 — 한두 경기 반짝한 선수가 위로 가지 않게 (우리 규칙) */
 export const DRAFT_GRADE_PRIOR_GAMES = 10;
+/**
+ * 상 한 번에 더하는 점수 (기록 점수는 100점 만점, 2027-01-01 사용자: "상도 등급에 더해 주세요"). 우리 규칙.
+ * 여러 번 받으면 시즌마다 더한다. 외국선수 MVP(국내 드래프트와 무관)·올스타전 MVP(이벤트)·우승(팀 성적)은 넣지 않는다.
+ */
+export const DRAFT_AWARD_POINTS: Partial<Record<AwardKey, number>> = {
+  mvp: 10,
+  finalsMvp: 6,
+  best5: 4,
+  defensive: 4,
+  defense5: 3,
+  rookie: 2,
+  sixthMan: 2,
+  mip: 2,
+};
+
+/** 받은 상 점수 합 (같은 시즌 같은 상은 한 번) */
+export function draftAwardPoints(awards: readonly PlayerAward[] | null | undefined): number {
+  const seen = new Set((awards ?? []).map((a) => `${a.key}:${a.seasonCode}`));
+  return [...seen].reduce((s, k) => s + (DRAFT_AWARD_POINTS[k.split(":")[0] as AwardKey] ?? 0), 0);
+}
+
 /** 비교할 동기가 이보다 적으면 등급을 매기지 않는다 */
 export const DRAFT_GRADE_MIN_CLASS = 5;
 
@@ -46,20 +67,20 @@ export const DRAFT_GRADE_MIN_CLASS = 5;
  * 드래프트 동기끼리 비교한 등급 (2027-01-01 사용자: "루키간 비교해서 S부터"). KBL 공식 평가가 아니라 우리 규칙.
  *   기록 합 = 통산 득점 + 리바운드 + 어시스트 + 스틸 + 블록
  *   점수 = 기록 합 ÷ 동기 최고 × 50 + (기록 합 ÷ (경기 수 + 10)) ÷ 동기 최고 × 50  → 쌓은 기록과 경기당 활약을 반반
+ *          + 받은 상 점수(draftAwardPoints)
  *   등급 = 동기 안 순위의 백분위에 종합 등급 컷(S 상위 5% … lib/metrics OVERALL_GRADE_CUTS), 1위는 늘 S. 점수가 같으면 같은 순위.
- * 수상은 넣지 않는다(목록에 따로 보인다).
  */
-export function draftClassGrades(rows: readonly (Pick<DraftPick, "games" | "points" | "reb" | "ast" | "stl" | "blk"> & { id: string })[]): Map<string, Grade> {
+export function draftClassGrades(rows: readonly (Pick<DraftPick, "games" | "points" | "reb" | "ast" | "stl" | "blk"> & { id: string; awards?: readonly PlayerAward[] | null })[]): Map<string, Grade> {
   const out = new Map<string, Grade>();
   if (rows.length < DRAFT_GRADE_MIN_CLASS) return out;
   const base = rows.map((r) => {
     const total = r.points + r.reb + r.ast + r.stl + r.blk;
-    return { id: r.id, total, rate: total / (r.games + DRAFT_GRADE_PRIOR_GAMES) };
+    return { id: r.id, total, rate: total / (r.games + DRAFT_GRADE_PRIOR_GAMES), bonus: draftAwardPoints(r.awards) };
   });
   const maxTotal = Math.max(...base.map((b) => b.total));
   const maxRate = Math.max(...base.map((b) => b.rate));
   if (maxTotal <= 0) return out;
-  const scored = base.map((b) => ({ id: b.id, score: (b.total / maxTotal) * 50 + (b.rate / maxRate) * 50 }));
+  const scored = base.map((b) => ({ id: b.id, score: (b.total / maxTotal) * 50 + (b.rate / maxRate) * 50 + b.bonus }));
   for (const s of scored) {
     const above = scored.filter((o) => o.score > s.score).length;
     const g = above === 0 ? "S" : overallGrade(((rows.length - above - 0.5) / rows.length) * 100);
