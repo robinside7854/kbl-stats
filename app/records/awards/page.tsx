@@ -13,7 +13,7 @@ import SiteNav from "@/app/components/SiteNav";
 import SourceFooter from "@/app/components/SourceFooter";
 
 export const metadata: Metadata = shareMetadata({
-  title: "시즌 어워즈·역대 수상 · KBL - Stats Reference",
+  title: "KBL 역대 MVP·베스트5·신인상 수상자",
   description: "KBL 시즌별 MVP·베스트5·신인상 등 어워즈와 최다 우승·정규리그 MVP·챔프전 MVP·베스트5 등 선수별 수상 횟수 순위. 비영리 팬 프로젝트.",
   path: "/records/awards", image: ogImagePath.records(),
 });

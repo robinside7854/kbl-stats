@@ -11,7 +11,7 @@ import SiteNav from "@/app/components/SiteNav";
 import SourceFooter from "@/app/components/SourceFooter";
 
 export const metadata: Metadata = shareMetadata({
-  title: "역대 한 경기 최다 · KBL - Stats Reference",
+  title: "KBL 한 경기 최다 득점·리바운드·어시스트 역대 기록",
   description: "KBL 역대 한 경기 최다 득점·리바운드·어시스트·스틸·블록·3점 기록. 정규시즌·플레이오프·챔프전 따로. 비영리 팬 프로젝트.",
   path: "/records/game", image: ogImagePath.records(),
 });

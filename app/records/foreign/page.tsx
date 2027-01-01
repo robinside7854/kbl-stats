@@ -10,7 +10,7 @@ import SiteNav from "@/app/components/SiteNav";
 import SourceFooter from "@/app/components/SourceFooter";
 
 export const metadata: Metadata = shareMetadata({
-  title: "외국 선수 명예의 전당 · KBL - Stats Reference",
+  title: "KBL 역대 외국 선수 명예의 전당 · 외국인 선수 기록",
   description: "KBL 을 빛낸 외국 선수들. MVP·베스트5·오래 뛴 선수 기준으로 고른 명예의 전당과 외국 선수 한 시즌 최고 기록. 비영리 팬 프로젝트.",
   path: "/records/foreign", image: ogImagePath.records(),
 });

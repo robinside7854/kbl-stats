@@ -10,6 +10,7 @@
 // 카드: 가장 최근 시즌·전체 범위는 여기서 계산해 정적 HTML에 넣고(lib/cardview), 다른 시즌·범위는 브라우저가 /cards/{코드}.json 으로.
 import type { Metadata } from "next";
 import { ogImagePath, shareMetadata } from "@/lib/share";
+import { playerSeoTitle } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import {
   listSeasonsWithPlayers,
@@ -82,8 +83,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const pg = (v: number) => (total && total.games > 0 ? (v / total.games).toFixed(1) : "–");
   const line = total ? `통산 ${total.games.toLocaleString("ko-KR")}경기 · 경기당 ${pg(total.points)}점 ${pg(total.reb)}리바 ${pg(total.ast)}어시` : "";
   return shareMetadata({
-    title: `${entry.nameKo} · KBL 선수 기록`,
-    description: `${latest.team?.shortName ?? latest.teamShort} · ${span}${line ? ` · ${line}` : ""}. 시즌별 플레이어 카드·기록표·슛 차트. 비영리 팬 프로젝트.`,
+    title: playerSeoTitle(entry.nameKo),
+    description: `${entry.nameKo}${entry.nameEn ? `(${entry.nameEn})` : ""} ${latest.team?.shortName ?? latest.teamShort} · ${span}${line ? ` · ${line}` : ""}. 시즌별 기록·커리어 하이·슛 차트·수상 경력. 비영리 팬 프로젝트.`,
     path: `/player/${playerNo}`,
     image: ogImagePath.player(playerNo),
     imageAlt: `${entry.nameKo}(${entry.nameEn}) 통산 기록 카드`,

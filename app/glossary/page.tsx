@@ -14,7 +14,7 @@ import SiteNav from "@/app/components/SiteNav";
 import SourceFooter from "@/app/components/SourceFooter";
 
 export const metadata: Metadata = shareMetadata({
-  title: "용어 풀이 · KBL - Stats Reference",
+  title: "농구 기록 용어 풀이 · PER·TS%·USG% 뜻",
   description: "PER·TS%·USG% 같은 지표와 등급·라벨이 무슨 뜻인지 짧게 풀었습니다. 비영리 팬 프로젝트.",
   path: "/glossary",
 });

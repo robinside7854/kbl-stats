@@ -12,7 +12,7 @@ import SiteNav from "@/app/components/SiteNav";
 import SourceFooter from "@/app/components/SourceFooter";
 
 export const metadata: Metadata = shareMetadata({
-  title: "프로필 순위 · KBL - Stats Reference",
+  title: "KBL 선수 키·나이·몸무게 순위 · 최장신·최고령",
   description: "KBL 선수 키·몸무게·나이·뛴 시즌·거친 구단 순위와 키 대비 기록(작은 선수 리바운드, 큰 선수 3점슛). 시즌마다, 역대 전체로. 비영리 팬 프로젝트.",
   path: "/records/profile", image: ogImagePath.records(),
 });

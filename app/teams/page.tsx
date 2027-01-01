@@ -2,6 +2,7 @@
 // 추억의 팀은 /records/teams("레전드" 메뉴).
 import type { Metadata } from "next";
 import { shareMetadata } from "@/lib/share";
+import { seasonSearchLabel } from "@/lib/seo";
 import { computeStandings, headToHeadWins, notableStreak } from "@/lib/games";
 import { seasonShortLabel } from "@/lib/career";
 import { dataAsOfLabel, gameTeamInfos, isSeasonOngoing, loadSeasonPredictions, listSeasonsWithPlayers, loadSeasonData, loadSeasonCards, loadSeasonGames, loadTeamIndex, toCardTeams } from "@/lib/data";
@@ -12,9 +13,11 @@ import SourceFooter from "@/app/components/SourceFooter";
 import TeamsIndexView from "@/app/components/TeamsIndexView";
 import SeasonHubHeader from "@/app/components/SeasonHubHeader";
 
+const META_SEASON = seasonSearchLabel(listSeasonsWithPlayers()[0]?.seasonLabel ?? "");
+
 export const metadata: Metadata = shareMetadata({
-  title: "KBL 팀 순위 · 이번 시즌",
-  description: "KBL 이번 시즌 팀 순위·플레이오프 확률·팀별 득점 1위, 시즌별 순위 표와 상대 전적. 비영리 팬 프로젝트.",
+  title: `${META_SEASON} KBL 순위 · 프로농구 팀 순위·플레이오프 확률`,
+  description: `${META_SEASON} KBL 프로농구 팀 순위·플레이오프 확률·팀별 득점 1위, 시즌별 순위 표와 상대 전적. 비영리 팬 프로젝트.`,
   path: "/teams",
 });
 

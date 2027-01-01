@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   if (!t) return {};
   const titles = t.totals.championships > 0 ? ` · 우승 ${t.totals.championships}회` : "";
   return shareMetadata({
-    title: `${t.brand.name} · KBL 팀 기록`,
+    title: `${t.brand.name} 선수 명단·시즌 성적·역대 기록 | KBL`,
     description: `${t.brand.name} ${t.spanLabel} · 통산 ${t.totals.wins}승 ${t.totals.losses}패${titles}. 시즌별 성적·로스터·레전드·팀 통산 기록. 비영리 팬 프로젝트.`,
     path: `/team/${teamCode}`,
   });

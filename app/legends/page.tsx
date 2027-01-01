@@ -12,7 +12,7 @@ import SiteNav from "@/app/components/SiteNav";
 import SourceFooter from "@/app/components/SourceFooter";
 
 export const metadata: Metadata = shareMetadata({
-  title: "레전드 · KBL - Stats Reference",
+  title: "KBL 레전드 · 역대 기록 1위·최다 우승·MVP",
   description: "1997년부터 KBL 통산 기록 1위, 한 경기 최다 기록, 우승·MVP 최다, 외국 선수 명예의 전당, 추억의 팀까지 한눈에. 비영리 팬 프로젝트.",
   path: "/legends", image: ogImagePath.records(),
 });

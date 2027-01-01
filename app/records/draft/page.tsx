@@ -10,7 +10,7 @@ import SiteNav from "@/app/components/SiteNav";
 import SourceFooter from "@/app/components/SourceFooter";
 
 export const metadata: Metadata = shareMetadata({
-  title: "KBL 드래프트 연도별 · KBL - Stats Reference",
+  title: "KBL 신인 드래프트 역대 지명 순위 · 연도별",
   description: "1998년부터 KBL 신인 드래프트 연도별 지명 선수와 통산 기록, 그 해 선수들이 받은 우승·MVP·챔프전 MVP. 비영리 팬 프로젝트.",
   path: "/records/draft", image: ogImagePath.records(),
 });

@@ -53,3 +53,18 @@ assert.deepEqual(verificationMeta({ naver: "abc" }), { other: { "naver-site-veri
 }
 
 console.log("share: 통과");
+
+// ── 검색어에 맞춘 제목·AI 안내 파일 (2027-01-01) ──
+{
+  const { seasonSearchLabel, playerSeoTitle, buildLlmsTxt } = await import("../lib/seo");
+  assert.equal(seasonSearchLabel("2026-2027"), "2026-27");
+  assert.equal(seasonSearchLabel("1997"), "1997");
+  assert.ok(playerSeoTitle("허훈").startsWith("허훈 기록"));
+  const txt = buildLlmsTxt({ siteUrl: "https://example.com/", siteName: "KBL - Stats Reference", seasonCode: 49, seasonLabel: "2026-2027", playerCount: 1338 });
+  assert.ok(txt.startsWith("# KBL - Stats Reference\n"));
+  assert.ok(txt.includes("https://example.com/season/49/leaders"));
+  assert.ok(txt.includes("1,338명"));
+  assert.ok(!txt.includes("example.com//"));
+  const none = buildLlmsTxt({ siteUrl: "https://example.com", siteName: "x", seasonCode: null, seasonLabel: null, playerCount: 1 });
+  assert.ok(!none.includes("이번 시즌 ("));
+}

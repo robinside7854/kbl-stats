@@ -11,7 +11,7 @@ import SiteNav from "@/app/components/SiteNav";
 import SourceFooter from "@/app/components/SourceFooter";
 
 export const metadata: Metadata = shareMetadata({
-  title: "시상 레이스 · KBL - Stats Reference",
+  title: "KBL MVP 레이스 · 이번 시즌 MVP·기량 발전상 후보",
   description: "이번 시즌 KBL MVP·MIP 후보 — 국내 선수·외국 선수 MVP 레이스와 기량 발전 후보, 지표별 순위. 기록이 들어올 때마다 바뀌는 우리 기준. 비영리 팬 프로젝트.",
   path: "/records/race", image: ogImagePath.records(),
 });

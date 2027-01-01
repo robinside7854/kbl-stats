@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { gameTeamInfos, listSeasonsWithPlayers, loadSeasonData, loadSeasonGames } from "@/lib/data";
 import { latestGameDay, monthsOf, seasonProgress, teamStandouts } from "@/lib/games";
 import { seasonShortLabel } from "@/lib/career";
+import { seasonSearchLabel } from "@/lib/seo";
 import SiteNav from "@/app/components/SiteNav";
 import SourceFooter from "@/app/components/SourceFooter";
 import ScheduleView, { type ScheduleGame } from "@/app/components/ScheduleView";
@@ -23,8 +24,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { seasonCode } = await params;
   const season = loadSeasonData(Number(seasonCode));
   return shareMetadata({
-    title: season ? `${seasonShortLabel(season.seasonLabel)} 경기 일정 · KBL` : "KBL 경기 일정",
-    description: "KBL 정규시즌 날짜별 경기 일정·결과와 경기별 선수 기록(박스스코어). 비영리 팬 프로젝트.",
+    title: season ? `${seasonSearchLabel(season.seasonLabel)} KBL 경기 일정·결과 · 박스스코어` : "KBL 경기 일정·결과",
+    description: `${season ? `${seasonSearchLabel(season.seasonLabel)} ` : ""}` + "KBL 프로농구 정규시즌 날짜별 경기 일정·결과와 경기별 선수 기록(박스스코어). 비영리 팬 프로젝트.",
     path: `/season/${seasonCode}/schedule`,
   });
 }

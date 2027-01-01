@@ -2,6 +2,7 @@
 // 개막 전(코드표 최신 시즌이 선수 0명)이면 직전 시즌으로 만들고 안내를 붙인다 — 시즌 코드는 코드표에서 비교(lib/home pickHomeSeason).
 import type { Metadata } from "next";
 import { shareMetadata } from "@/lib/share";
+import { seasonSearchLabel } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { findPlayerIndexEntry, loadAwardRace, loadSeasonPredictions, loadRecentFeats, listAllSeasons, listSeasonsWithPlayers, loadSeasonData, loadSeasonGames, gameTeamInfos, seasonQualify, toCardTeams, toLeaderPlayers } from "@/lib/data";
 import { latestGameDay, nextGameDay, seasonProgress, asOfLabel, computeStandings, notableStreak } from "@/lib/games";
@@ -15,9 +16,12 @@ import HomeView from "./components/HomeView";
 import SiteNav from "./components/SiteNav";
 import SourceFooter, { formatFetchedAt } from "./components/SourceFooter";
 
+// 제목은 검색어 꼴로 (2027-01-01): "KBL 기록", "KBL 순위", "KBL 선수 기록"
+const META_SEASON = seasonSearchLabel(listSeasonsWithPlayers()[0]?.seasonLabel ?? "");
+
 export const metadata: Metadata = shareMetadata({
-  title: "KBL - Stats Reference · 이번 시즌",
-  description: "오늘의 경기·부문별 1~5위·선수 카드·리더보드·역대 기록까지, 1997년부터 모든 KBL 선수 기록을 한눈에. 비영리 팬 프로젝트.",
+  title: "KBL 기록·순위·선수 스탯 | KBL - Stats Reference",
+  description: `KBL 프로농구 ${META_SEASON} 시즌 팀 순위, 경기 일정·결과, 선수 기록과 득점 순위, 1997년부터의 역대 기록까지 한눈에. 비영리 팬 프로젝트.`,
   path: "/",
 });
 

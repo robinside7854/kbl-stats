@@ -10,7 +10,7 @@ import SiteNav from "@/app/components/SiteNav";
 import SourceFooter from "@/app/components/SourceFooter";
 
 export const metadata: Metadata = shareMetadata({
-  title: "54-0 · KBL - Stats Reference",
+  title: "54-0 · KBL 역대 베스트 5 뽑기 게임",
   description: "시대와 팀을 무작위로 뽑아 KBL 역대 주전 5명을 꾸리고 54전 전승에 도전하세요. 비영리 팬 프로젝트.",
   path: "/game", image: ogImagePath.game(),
 });

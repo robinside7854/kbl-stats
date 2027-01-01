@@ -9,7 +9,7 @@ import SourceFooter from "@/app/components/SourceFooter";
 import TeamsIndexView from "@/app/components/TeamsIndexView";
 
 export const metadata: Metadata = shareMetadata({
-  title: "추억의 팀 · KBL - Stats Reference",
+  title: "KBL 추억의 팀 · 기아·SBS·나래·대우·골드뱅크",
   description: "기아·SBS·나래·대우·골드뱅크 같은 KBL 추억의 팀. 그 시절 성적·우승·레전드와 이어진 팀. 비영리 팬 프로젝트.",
   path: "/records/teams", image: ogImagePath.records(),
 });

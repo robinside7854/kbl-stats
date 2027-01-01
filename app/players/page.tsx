@@ -7,8 +7,8 @@ import PlayersView from "@/app/components/PlayersView";
 import SourceFooter from "@/app/components/SourceFooter";
 
 export const metadata: Metadata = shareMetadata({
-  title: "선수 · KBL - Stats Reference",
-  description: "KBL 선수 검색과 시즌별 선수 목록. 포지션·국적·팀으로 거르고 종합 등급 순으로. 비영리 팬 프로젝트.",
+  title: "KBL 선수 명단·선수 검색 · 시즌별 스탯과 등급",
+  description: "KBL 프로농구 선수 검색과 시즌별 선수 명단. 팀·포지션·국적으로 거르고 득점·종합 등급 순으로 봅니다. 비영리 팬 프로젝트.",
   path: "/players",
 });
 

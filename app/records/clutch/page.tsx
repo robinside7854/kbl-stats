@@ -10,7 +10,7 @@ import SiteNav from "@/app/components/SiteNav";
 import SourceFooter from "@/app/components/SourceFooter";
 
 export const metadata: Metadata = shareMetadata({
-  title: "클러치·위닝샷 · KBL - Stats Reference",
+  title: "KBL 위닝샷·버저비터·클러치 득점 순위",
   description: "KBL 위닝샷·버저비터 횟수와 클러치 득점 순위 — 정규시즌·플레이오프, 통산·시즌별. 4쿼터·연장 남은 2분 미만 6점 차 이내 기준. 비영리 팬 프로젝트.",
   path: "/records/clutch", image: ogImagePath.records(),
 });
