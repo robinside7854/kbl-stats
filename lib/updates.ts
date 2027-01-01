@@ -31,6 +31,27 @@ export const UPDATE_KIND_LABELS: Record<UpdateKind, string> = { update: "업데�
 /** 글 목록 — **새 글은 맨 위에** 더한다(같은 날짜면 위가 더 새 글) */
 export const UPDATE_POSTS: UpdatePost[] = [
   {
+    slug: "2027-01-01-undo",
+    date: "2027-01-01",
+    kind: "update",
+    title: "잘못 눌러도 되돌릴 수 있어요",
+    summary: "54-0 선수 취소·이어 하기",
+    blocks: [
+      { kind: "h", text: "54-0" },
+      { kind: "list", items: [
+        "방금 뽑은 선수는 다음 슬롯을 돌리기 전까지 취소할 수 있어요",
+        "다섯 명을 다 뽑으면 결과 보기를 눌러야 결과가 나와요",
+        "하다가 다른 화면에 다녀와도 이어서 할 수 있어요. 탭을 닫으면 사라져요",
+      ] },
+      { kind: "h", text: "그 밖에" },
+      { kind: "list", items: [
+        "내 계정에서 즐겨찾기나 54-0 기록을 지우면 잠깐 되돌리기가 떠요",
+        "선수와 팀 이름을 누르기 쉬워졌어요",
+      ] },
+      { kind: "list", items: [{ text: "54-0 하러 가기", href: "/game" }] },
+    ],
+  },
+  {
     slug: "2027-01-01-first-answer",
     date: "2027-01-01",
     kind: "update",

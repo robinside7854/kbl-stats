@@ -127,7 +127,7 @@ export default function CompareView({ seasons, initialA, initialB }: Props) {
         {slot && (
           <span className="truncate text-ink-2">
             ·{" "}
-            <PlayerLink id={slot.id} season={slot.season} className="hover:underline">
+            <PlayerLink id={slot.id} season={slot.season} className="hit-y hover:underline">
               {slot.nameKo}
             </PlayerLink>
           </span>

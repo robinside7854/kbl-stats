@@ -193,13 +193,13 @@ function CoverItem({
           {entry.rank}위 <RankDelta change={change} />
         </p>
         {/* deslop-ignore-next-line 11 */}
-        <h3 className={`truncate font-bold leading-tight text-ink ${hero ? "text-xl lg:text-4xl" : "text-body lg:text-xl xl:text-2xl"}`} title={p.nameKo}>
-          <Link href={`/player/${p.id}?season=${seasonCode}`} className="focus-ring rounded-control underline-offset-4 hover:underline">
+        <h3 className={`hit-y truncate font-bold leading-tight text-ink ${hero ? "text-xl lg:text-4xl" : "text-body lg:text-xl xl:text-2xl"}`} title={p.nameKo}>
+          <Link href={`/player/${p.id}?season=${seasonCode}`} className="focus-ring hit-y rounded-control underline-offset-4 hover:underline">
             {p.nameKo}
           </Link>
         </h3>
         <p className="mt-0.5 flex min-w-0 items-center gap-1.5 text-caption text-ink-2 lg:mt-1 lg:text-sub">
-          <TeamLink code={p.teamCode} season={seasonCode} place="leaders_cover" className="flex min-w-0 items-center gap-1.5">
+          <TeamLink code={p.teamCode} season={seasonCode} place="leaders_cover" className="hit-y flex min-w-0 items-center gap-1.5">
             <TeamLogo logoUrl={team?.logoUrl} shortName={team?.shortName ?? p.teamShort} color={team?.color} size={16} />
             <span className="truncate">{teamLabel}</span>
           </TeamLink>
@@ -360,13 +360,13 @@ export default function LeadersView({ seasonCode, seasonLabel, players, teams, s
             <span className="min-w-0">
               <Link
                 href={`/player/${p.id}?season=${seasonCode}`}
-                className="focus-ring block max-w-24 truncate rounded-md font-semibold leading-tight text-ink underline-offset-2 hover:underline xl:max-w-36"
+                className="hit-y focus-ring block max-w-24 truncate rounded-md font-semibold leading-tight text-ink underline-offset-2 hover:underline xl:max-w-36"
                 title={`${p.nameKo} 선수 페이지`}
               >
                 {p.nameKo}
               </Link>
-              <span className="flex min-w-0 items-center gap-1 text-caption text-ink-3">
-                <TeamLink code={p.teamCode} season={seasonCode} place="leaders_table" className="flex min-w-0 items-center gap-1">
+              <span className="mt-1.5 flex min-w-0 items-center gap-1 text-caption text-ink-3">
+                <TeamLink code={p.teamCode} season={seasonCode} place="leaders_table" className="hit-y flex min-w-0 items-center gap-1">
                   <TeamLogo logoUrl={team?.logoUrl} shortName={team?.shortName ?? p.teamShort} color={team?.color} size={16} />
                   <span className="max-w-16 truncate">{teamShortLabel(team?.shortName ?? p.teamShort)}</span>
                 </TeamLink>

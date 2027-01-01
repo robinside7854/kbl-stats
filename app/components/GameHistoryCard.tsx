@@ -1,11 +1,12 @@
 "use client";
 // 내 계정 화면의 "54-0 내 기록" (2026-10-04): 판 수·최고 성적·전승 횟수 + 최근 라인업 목록(다시 보기 = 공유 주소, 지우기)
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { GAME_HISTORY_LIMIT, type GameHistory, type GameRecord } from "@/lib/account";
 import { fetchGameHistory, removeGameRecord } from "./account-client";
 import { IconChevronRight, IconClose } from "./icons";
 import Skeleton from "./Skeleton";
+import UndoRow, { UNDO_MS } from "./UndoRow";
 import { trackEvent } from "./track";
 
 const VISIBLE = 5;
@@ -19,7 +20,9 @@ function dateLabel(iso: string): string {
 export default function GameHistoryCard() {
   const [history, setHistory] = useState<GameHistory | null | "error">(null);
   const [showAll, setShowAll] = useState(false);
-  const [busy, setBusy] = useState<string | null>(null);
+  /** × 를 눌렀지만 아직 서버에서 지우지 않은 줄 (라인업 → 타이머). 되돌리면 서버에 아무 일도 없어 기록한 날짜가 그대로다 */
+  const waiting = useRef(new Map<string, { timer: number; record: GameRecord }>());
+  const [hidden, setHidden] = useState<readonly string[]>([]);
 
   useEffect(() => {
     let alive = true;
@@ -29,14 +32,45 @@ export default function GameHistoryCard() {
     };
   }, []);
 
-  async function remove(r: GameRecord) {
-    setBusy(r.lineup);
+  // 화면을 떠나면 기다리던 것을 바로 지운다
+  useEffect(() => {
+    const map = waiting.current;
+    const flush = () => [...map.values()].forEach(({ timer, record }) => {
+      window.clearTimeout(timer);
+      void commit(record);
+    });
+    window.addEventListener("pagehide", flush);
+    return () => {
+      window.removeEventListener("pagehide", flush);
+      flush();
+    };
+    // commit 은 ref 와 set 함수만 쓴다
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  async function commit(r: GameRecord) {
+    waiting.current.delete(r.lineup);
     const h = await removeGameRecord(r.lineup);
-    setBusy(null);
+    // 실패하면(h 없음) 줄이 다시 보인다
     if (h) {
       setHistory(h);
       trackEvent("game_record_delete", { wins: r.wins });
     }
+    setHidden((l) => l.filter((x) => x !== r.lineup));
+  }
+
+  function remove(r: GameRecord) {
+    setHidden((l) => [...l, r.lineup]);
+    waiting.current.set(r.lineup, { record: r, timer: window.setTimeout(() => void commit(r), UNDO_MS) });
+  }
+
+  function undo(r: GameRecord) {
+    const w = waiting.current.get(r.lineup);
+    if (!w) return;
+    window.clearTimeout(w.timer);
+    waiting.current.delete(r.lineup);
+    setHidden((l) => l.filter((x) => x !== r.lineup));
+    trackEvent("game_record_undo", { wins: r.wins });
   }
 
   return (
@@ -79,7 +113,11 @@ export default function GameHistoryCard() {
             ))}
           </dl>
           <ul className="mt-3 divide-y divide-line">
-            {(showAll ? history.records : history.records.slice(0, VISIBLE)).map((r) => (
+            {(showAll ? history.records : history.records.slice(0, VISIBLE)).map((r) => hidden.includes(r.lineup) ? (
+              <li key={r.lineup} className="py-2">
+                <UndoRow text={`${r.wins}-${54 - r.wins} 기록 지웠어요`} label={`${r.wins}-${54 - r.wins} 기록 되돌리기`} onUndo={() => undo(r)} />
+              </li>
+            ) : (
               <li key={r.lineup} className="flex items-center gap-2 py-2">
                 <Link
                   href={`/game?l=${r.lineup}`}
@@ -99,9 +137,8 @@ export default function GameHistoryCard() {
                 <button
                   type="button"
                   onClick={() => remove(r)}
-                  disabled={busy === r.lineup}
                   aria-label={`${r.wins}-${54 - r.wins} 기록 지우기`}
-                  className="focus-ring flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-control text-ink-3 transition-colors duration-200 hover:bg-surface-2 hover:text-ink disabled:cursor-default"
+                  className="focus-ring flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-control text-ink-3 transition-colors duration-200 hover:bg-surface-2 hover:text-ink"
                 >
                   <IconClose size={16} />
                 </button>

@@ -44,7 +44,7 @@ export default function SourceFooter({ fetchedAt, wide = false }: { fetchedAt?: 
       {gaMeasurementId() && <p className="mt-1">{ANALYTICS_LINE}</p>}
       <p className="mt-1">
         {/* 개인정보 처리 안내 (2026-10-03 보안 점검) */}
-        <Link href="/privacy" className="focus-ring rounded-control font-semibold text-ink-2 underline underline-offset-2 hover:text-ink">
+        <Link href="/privacy" className="focus-ring hit-y rounded-control font-semibold text-ink-2 underline underline-offset-2 hover:text-ink">
           개인정보 처리 안내
         </Link>
       </p>

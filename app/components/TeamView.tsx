@@ -433,7 +433,7 @@ export default function TeamView({
                 </button>
                 <span className="hidden truncate text-sub text-ink-2 sm:block">
                   {r.topScorer ? (
-                    <Link href={`/player/${r.topScorer.id}?season=${r.seasonCode}`} className="focus-ring rounded-md underline-offset-2 hover:underline">
+                    <Link href={`/player/${r.topScorer.id}?season=${r.seasonCode}`} className="hit-y focus-ring rounded-md underline-offset-2 hover:underline">
                       {r.topScorer.name} {r.topScorer.ppg.toFixed(1)}
                     </Link>
                   ) : (
@@ -513,7 +513,7 @@ export default function TeamView({
                 <li key={`${a.seasonCode}-${a.key}-${a.playerNo}`} className="flex min-h-11 items-center gap-3 py-1.5 text-sub">
                   <span className="w-12 shrink-0 font-semibold tabular text-ink-3">{a.label}</span>
                   <span className="w-28 shrink-0 whitespace-nowrap text-ink-2">{a.awardLabel}</span>
-                  <Link href={`/player/${a.playerNo}?season=${a.seasonCode}`} className="focus-ring min-w-0 truncate rounded-md font-semibold text-ink underline-offset-2 hover:underline">
+                  <Link href={`/player/${a.playerNo}?season=${a.seasonCode}`} className="hit-y focus-ring min-w-0 truncate rounded-md font-semibold text-ink underline-offset-2 hover:underline">
                     {a.name}
                   </Link>
                 </li>

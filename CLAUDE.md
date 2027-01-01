@@ -239,6 +239,7 @@ kbl-stats/
 │   ├── game.ts          ← 54-0 게임 규칙 (순수: 슬롯 = 시즌 하나 + 팀 3개(GAME_SPIN_TEAMS·teamsOf·spinCandidates), 칸 GAME_SLOTS 가드2·포워드2·센터1(GF·FC 는 두 칸), 외국 선수 GAME_FOREIGN_MAX 2, 슬롯 spin(시즌 반복 가능·고를 선수 있는 팀만)·respinTeam(같은 시즌 새 팀 3개)·respinEra(다른 시즌, 팀 유지), 같은 선수는 시즌이 달라도 한 번만, 전력 teamRating(종합 점수 평균 75% + 6축 최고값 평균 25%)·winProbability(WIN_CURVE 표 보간, 득점 1위만 고르면 전승 약 0.6%·S급 5명 약 22%)·가산점 lineupBonuses(동문 케미 같은 학교 3명+ +1·프라임 타임 프라임 시즌 2명+ +0.5·우승 DNA 정규리그 1위 팀 1명당 +0.25)·simulateSeason(라인업 시드 → 같은 라인업 같은 성적), 공유 ?l=번호:시즌,…)
 │   ├── game-share.ts    ← 54-0 결과 공유 (2026-10-27, 순수: 라인업 ↔ 주소 칸 lineupToSlug·slugToLineup, 결과 주소 /game/r/{칸}·미리보기 그림 /game/og/{칸}, 공유 글 shareText·권유 문구 shareCta) — 서버 lib/server/game-result.ts loadSharedGameResult(풀로 성적 다시 계산), 화면 app/game/r/[lineup](ISR 하루, noindex)·app/game/og/[lineup](1200×630 PNG, next/og, 글꼴 assets/fonts — next.config outputFileTracingIncludes)
 │   ├── game-playoffs.ts · game-projection.ts ← 54-0 플레이오프(1위 39승·4강·챔프전, 선수별 플옵 폼, 상대 75%·85%)·이 팀 예상 기록과 예상 MVP (2026-11-08, 순수)
+│   ├── game-progress.ts ← 54-0 하던 게임 저장·되살리기 (2027-01-01, 순수: encodeProgress·decodeProgress — 나온 슬롯·다시 돌리기 횟수·방금 뽑은 선수까지, 저장은 GameView sessionStorage)
 │   ├── game-pool.ts     ← 54-0 후보 풀 만들기 buildGamePool(시즌 카드 → 시즌 × 팀 × 후보, 표본 충족·포지션 있는 선수, 점수·축·기록 모두 그 시즌) — 빌드 스크립트 전용
 │   ├── shorts.ts        ← 팬 숏폼 규칙 (순수: 득점 출처 4개 scoringBreakdown(공식 2점·3점·자유투 + 2점을 슛 차트 구역 비율로 페인트/미드, 합 = 공식 득점), 선수별 특징 pickCallouts(비중·경기당 1위, MIN_TRAIT_SHARE 20, 균형형 BALANCED_MAX_SHARE 40), 대사 topScorerLine(해요체)·toSpeech·자막 captionChunks·길이 추정·슛 점 솎기)
 │   ├── return-nudge.ts  ← 경기 다음 날 다시 오게 (2026-10-27, 순수: 무엇을 권할지 pickNudgeKind(폰 알림 → 앱 설치 → 아이폰 홈 화면 → 로그인, 할 게 없으면 null)·다시 띄울 때 shouldShowNudge(닫으면 14일, 하면 다시 안 띄움)·문구 NUDGE_TEXT) — 화면 app/components/ReturnNudge(layout, GameCard 박스스코어 닫힘 신호 kbl:boxscore-closed)·install-prompt(beforeinstallprompt 받아 두기, AppInstallTracker)
@@ -339,6 +340,8 @@ kbl-stats/
   | image_save | file_name | 카드·54-0 이미지 저장 |
   | favorite_add / favorite_remove | player_no | 즐겨찾기 |
   | game_spin / game_complete(wins, bonuses: school·prime·champion 쉼표 또는 none) | | 54-0 |
+  | game_start / game_resume / game_undo / game_start_over | (없음) | 54-0 한 판 시작(첫 슬롯) / 하던 게임 이어 하기 / 방금 뽑은 선수 취소 / 도중에 처음부터 (2027-01-01) |
+  | favorite_undo / game_record_undo | player_no / wins | 내 계정에서 뺀 즐겨찾기 / 지운 54-0 기록 되돌리기 (2027-01-01. game_record_delete 는 되돌릴 시간이 지나 실제로 지웠을 때) |
   | game_playoff_start / game_playoff_complete | wins / result(champion·final·semi), wins | 54-0 정규리그 1위 뒤 플레이오프 이어 하기 시작 / 끝 (2026-11-08) |
   | game_share | method(native/native_cancel/copy/copy_link — copy_link = 2026-10-28 옆 "링크 복사" 버튼), wins, place(top/bottom, 친구 결과 페이지면 shared_top·shared_bottom) | 54-0 결과 공유 (2026-10-27 — 결과마다 주소 /game/r/{라인업}, 옛 game_share_link 대신) |
   | game_challenge | (없음) | 친구가 보낸 결과 페이지에서 "나도 해 보기" |
@@ -413,6 +416,7 @@ kbl-stats/
 - 인터랙션: 누르는 것은 높이 40px 이상(칩 h-10, 주요 버튼 h-11, 표 행 48px), 포커스는 `--focus` 링 하나(전역 기본값 + `focus-ring`/`focus-ring-inset`), 호버는 `transition-colors duration-200` 만(`transition-all`·투명도 호버 금지). 글리프(› ▲ ⓘ ↗)는 쓰지 않고 `icons.tsx`
 - 도움말: 설명은 ⓘ 팝오버(`HelpPopover`, 내용 `lib/glossary helpContent`)에만 — 화면에 상시 설명 문구를 늘리지 않는다. 클릭/탭으로 열고 바깥·ESC·닫기로 닫힘, 한 번에 하나, `aria-expanded`·`aria-describedby`, body 포털(z-[60]), "자세히"만 /glossary 로 이동. 메뉴에 용어 탭 없음
 - 불러오는 중은 같은 모양의 `Skeleton`, 결과 0명은 문구 + "필터 초기화". `prefers-reduced-motion` 이면 전환·펄스를 끈다(globals.css)
+- 작은 글자 링크(선수·팀 이름, 푸터)는 `hit-y` 유틸리티로 누르는 영역만 위아래 5px 넓힌다(24px 이상). 부모가 `truncate` 면 부모에도 준다. 목록에서 지우는 버튼은 `UndoRow`(그 자리 "되돌리기" 7초)
 - 점검: `node .claude/skills/kill-ai-slop/scripts/scan.mjs app --skip=15,16,28,30,34` 가 0건이어야 한다. 일부러 남기는 것은 `deslop-ignore-next-line NN`
 
 ## 보안 설정 (2026-10-03 보안 점검 — 세션이 바뀌어도 지킨다)
@@ -431,6 +435,7 @@ kbl-stats/
 - 요청 간격 없이 반복 호출
 
 ## 세션 로그
+- 2027-01-01 (되돌리기·이어 하기 5가지): 사용자 "5가지 모두 반영". ① 54-0 방금 뽑은 선수 취소(`GameView undoPick`, 같은 슬롯으로 돌아감, 다음 슬롯 전까지) — 5번째도 취소되게 다 뽑으면 "54경기 결과 보기" 버튼을 눌러야 결과 ② 이어 하기(`lib/game-progress`, sessionStorage `kbl-stats:game-progress:v1`, 도는 중인 슬롯·다시 돌리기 횟수도 저장) + "처음부터" 버튼 ③ 이름 링크 누르는 영역 `hit-y` ④ 내 계정 즐겨찾기·54-0 기록 되돌리기 `UndoRow`(기록은 7초 뒤에 서버에서 지움, 화면을 떠나면 바로) ⑤ 54-0 "다시 불러오기". GA4 game_start·game_resume·game_undo·game_start_over·favorite_undo·game_record_undo(새 매개변수 없음). 개인정보 안내 시행일 01-01. 업데이트 소식 글. main 배포.
 - 2027-01-01 (UX 스킬 7종·화면 점검): 사용자가 지정한 wondelai/skills @ b42b7c3(MIT) 7개를 `.claude/skills/` 에 저장(ux-heuristics·design-everyday-things·web-typography·microinteractions·hooked-ux·lean-ux·design-sprint), `.claude/design-rules.md` 선택표에 추가. 폰 18화면 점검 → `docs/ux-skills-review-2027-01-01.md`: 반영 권함 ① 54-0 잘못 뽑은 선수 취소 ② 54-0 도중 나갔다 와도 이어 하기 ③ 이름 링크 누르는 영역 24px+ ④ 즐겨찾기 해제 되돌리기 ⑤ 54-0 다시 불러오기 버튼. 사용자 결정 대기. 화면 변경 없음.
 - 2027-01-01 (네이버 사이트맵 등록): 사용자가 네이버 서치어드바이저에 /sitemap.xml 제출했다고 확인(그 전엔 제출 기록 없음 — 10-27 은 소유 확인 태그만). 기준값: 12/2~1/1 네이버 47세션·구글 1,152. 2~3주 뒤 `npm run ga4` 로 비교. 구글 서치 콘솔 Sitemaps 상태("가져올 수 없음" 뒤 미확인)는 사용자 확인 대기. 코드 변경 없음(main 은 다음 배포에 같이).
 - 2027-01-01 (검색 노출 2차 — 첫 문장·구조화 데이터): 사용자 "검색 2차도 이어서". ① 탭 아래 **첫 문장**(`lib/lead.ts` 순수, `RecordsHeader·SeasonHubHeader` lead): 통산·한 경기·한 시즌·수상·드래프트·팀 순위·리더보드(전 시즌)·일정(최근 결과 + 다음 경기) — 값은 아래 표 기본 상태와 같은 재료, 조사는 `lib/race hasBatchim`. 제목에 화면 읽기용 꼬리(topic, sr-only "레전드 · KBL 역대 통산 순위") ② **구조화 데이터**: `app/components/StructuredData`(schema.org 마이크로데이터 — JSON-LD 는 dangerouslySetInnerHTML 금지 규칙 때문에 안 씀), 재료 `lib/seo breadcrumbNode·websiteNode·playerNode·teamNode`: 홈 사이트 이름·경로(선수·팀·기록·시즌 화면)·선수 Person(소속 팀은 현역만)·팀 SportsTeam. 새 화면을 만들면 경로도 넣는다. 새 GA 이벤트 없음. 구글 리치 결과 테스트는 운영 주소로 사용자가 확인. 업데이트 소식 글. main 배포.

@@ -3,7 +3,7 @@
 // 저장소를 못 쓰는 환경(사생활 보호 모드 등)에서는 이번 방문 동안만 기억한다 — 화면은 그대로 동작.
 // 로그인한 브라우저는 바꿀 때마다 계정에도 저장한다(account-client pushFavorites, 2026-10-04).
 import { useCallback, useEffect, useState } from "react";
-import { FAVORITES_KEY, parseFavorites, toggleFavorite } from "@/lib/favorites";
+import { FAVORITES_KEY, parseFavorites, restoreFavorite, toggleFavorite, type RemovedFavorite } from "@/lib/favorites";
 import { pushFavorites } from "./account-client";
 
 const EVENT = "kbl-favorites-change";
@@ -58,5 +58,11 @@ export function useFavorites() {
     write(next);
     void pushFavorites(next);
   }, []);
-  return { list, ready, toggle, has: (id: string) => list.includes(id) };
+  /** 방금 뺀 선수를 원래 자리로 (계정에도) */
+  const restore = useCallback((r: RemovedFavorite) => {
+    const next = restoreFavorite(read(), r);
+    write(next);
+    void pushFavorites(next);
+  }, []);
+  return { list, ready, toggle, restore, has: (id: string) => list.includes(id) };
 }

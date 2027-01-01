@@ -80,23 +80,23 @@ export default function SeasonHighStrip({ cards, teamByCode, activeKey, seasonCo
                 <span className="min-w-0">
                   <Link
                     href={`/player/${c.playerNo}?season=${seasonCode}`}
-                    className="focus-ring block truncate rounded-md text-body font-semibold leading-tight text-ink underline-offset-2 hover:underline"
+                    className="hit-y focus-ring block truncate rounded-md text-body font-semibold leading-tight text-ink underline-offset-2 hover:underline"
                     title={`${c.nameKo} 선수 페이지`}
                   >
                     {c.nameKo}
                   </Link>
-                  <TeamLink code={c.teamCode} season={seasonCode} place="season_high" className="flex min-w-0 items-center gap-1 text-caption text-ink-3">
+                  <TeamLink code={c.teamCode} season={seasonCode} place="season_high" className="hit-y flex min-w-0 items-center gap-1 text-caption text-ink-3">
                     <TeamLogo logoUrl={team?.logoUrl} shortName={team?.shortName ?? c.teamCode} color={team?.color} size={14} />
                     <span className="truncate">{teamShortLabel(team?.shortName ?? c.teamCode)}</span>
                   </TeamLink>
                 </span>
               </div>
-              <p className="mt-2 truncate text-caption text-ink-3">
+              <p className="-mb-[5px] mt-[3px] truncate py-[5px] text-caption text-ink-3">
                 {c.date}
                 {c.opponent && (
                   <>
                     {" · vs "}
-                    <TeamLink code={c.opponentCode} season={seasonCode} place="season_high">
+                    <TeamLink code={c.opponentCode} season={seasonCode} place="season_high" className="hit-y">
                       {teamShortLabel(c.opponent)}
                     </TeamLink>
                   </>

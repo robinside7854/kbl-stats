@@ -98,7 +98,7 @@ export default function GlossaryPage() {
                               href={g.source}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="focus-ring rounded-control underline underline-offset-2 transition-colors duration-200 hover:text-ink"
+                              className="focus-ring hit-y rounded-control underline underline-offset-2 transition-colors duration-200 hover:text-ink"
                             >
                               {sourceName(g.source)}
                               <IconExternal size={16} className="ml-0.5 inline align-[-4px]" />

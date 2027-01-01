@@ -117,7 +117,7 @@ function Side({ v, label, color, align }: { v: SeasonCardView; label: string; co
         </span>
       </PlayerLink>
       <span className="min-w-0">
-        <PlayerLink id={p.id} season={v.seasonCode} className="block truncate text-body font-bold leading-tight text-ink hover:underline">
+        <PlayerLink id={p.id} season={v.seasonCode} className="hit-y block truncate text-body font-bold leading-tight text-ink hover:underline">
           {p.nameKo}
         </PlayerLink>
         <span className="block truncate text-caption text-ink-3">{label}</span>

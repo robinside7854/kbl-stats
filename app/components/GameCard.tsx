@@ -113,7 +113,7 @@ export default function GameCard({ game: g, seasonCode, teams, stars = null, loa
         <p className="mt-1.5 flex min-w-0 items-center justify-center gap-1.5 text-caption text-ink-2">
           <WinningTag shot={g.winning} />
           {g.winning.id ? (
-            <Link href={`/player/${g.winning.id}?season=${seasonCode}`} className="focus-ring shrink-0 rounded-md font-semibold text-ink underline-offset-2 hover:underline">
+            <Link href={`/player/${g.winning.id}?season=${seasonCode}`} className="hit-y focus-ring shrink-0 rounded-md font-semibold text-ink underline-offset-2 hover:underline">
               {g.winning.nameKo}
             </Link>
           ) : (
@@ -129,7 +129,7 @@ export default function GameCard({ game: g, seasonCode, teams, stars = null, loa
             const list = starsOf(s.key);
             return list.length > 0 ? (
               <li key={s.key} className="flex min-w-0 gap-1.5">
-                <TeamLink code={s.code} season={seasonCode} place={`${place}_card`} className="w-14 shrink-0 truncate pt-0.5 text-caption text-ink-3">
+                <TeamLink code={s.code} season={seasonCode} place={`${place}_card`} className="-my-[5px] w-14 shrink-0 truncate pt-[7px] pb-[5px] text-caption text-ink-3">
                   {teamShortLabel(s.info.shortName)}
                 </TeamLink>
                 <ul className="min-w-0 flex-1 space-y-0.5">
@@ -138,7 +138,7 @@ export default function GameCard({ game: g, seasonCode, teams, stars = null, loa
                       <span className="w-8 shrink-0 rounded-sm bg-surface-2 text-center text-caption font-semibold text-ink-2">{STANDOUT_LABELS[st.kind]}</span>
                       <Link
                         href={`/player/${st.row.id}?season=${seasonCode}`}
-                        className="focus-ring min-w-0 truncate rounded-md font-semibold text-ink underline-offset-2 hover:underline"
+                        className="hit-y focus-ring min-w-0 truncate rounded-md font-semibold text-ink underline-offset-2 hover:underline"
                       >
                         {st.row.nameKo}
                       </Link>

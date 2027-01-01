@@ -53,7 +53,7 @@ export default function CareerTimeline({ rows }: { rows: TimelineSeason[] }) {
                 <div className="min-w-0">
                   <p className="flex flex-wrap items-baseline gap-x-2">
                     <span className="tabular text-body font-bold text-ink">{s.season}</span>
-                    <TeamLink code={s.teamCode} season={s.seasonCode} place="career_timeline" className="text-sub text-ink-2">
+                    <TeamLink code={s.teamCode} season={s.seasonCode} place="career_timeline" className="hit-y text-sub text-ink-2">
                       {s.teamName}
                     </TeamLink>
                   </p>

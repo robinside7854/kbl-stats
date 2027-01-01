@@ -76,7 +76,7 @@ export default function HomeStandings({ rows, teams, seasonCode, asOf, embedded 
                   <TeamLogo logoUrl={t?.logoUrl ?? null} shortName={t?.shortName ?? r.teamCode} color={color} size={24} />
                   {/* 폰은 연승·연패를 이름 아래로 (이름이 잘리지 않게) */}
                   <span className="flex min-w-0 flex-col sm:flex-row sm:items-center sm:gap-2">
-                    <TeamLink code={r.teamCode} season={seasonCode} place="home_standings" className="min-w-0 truncate text-body font-semibold leading-tight text-ink">
+                    <TeamLink code={r.teamCode} season={seasonCode} place="home_standings" className="hit-y min-w-0 truncate text-body font-semibold leading-tight text-ink">
                       {t?.shortName ?? r.teamCode}
                     </TeamLink>
                     <StreakText streak={r.streak ?? undefined} />

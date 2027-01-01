@@ -19,6 +19,25 @@ export function parseFavorites(raw: string | null | undefined): string[] {
   }
 }
 
+/** 방금 뺀 선수 (되돌리기용). index = 빼기 직전 목록에서의 자리 */
+export interface RemovedFavorite {
+  id: string;
+  index: number;
+}
+
+/** 뺀 선수를 원래 자리에 다시 넣는다 (이미 있으면 그대로) */
+export function restoreFavorite(list: readonly string[], r: RemovedFavorite): string[] {
+  if (list.includes(r.id)) return [...list];
+  const next = [...list];
+  next.splice(Math.min(r.index, next.length), 0, r.id);
+  return next;
+}
+
+/** 화면 줄 순서: 지금 목록 + 방금 뺀 선수들의 자리 (removed 는 뺀 순서 — 나중에 뺀 것부터 되짚어 넣는다) */
+export function withRemoved(list: readonly string[], removed: readonly RemovedFavorite[]): string[] {
+  return [...removed].reverse().reduce<string[]>(restoreFavorite, [...list]);
+}
+
 /** 있으면 빼고, 없으면 맨 앞에 넣는다 */
 export function toggleFavorite(list: readonly string[], id: string): string[] {
   return list.includes(id) ? list.filter((x) => x !== id) : [id, ...list];

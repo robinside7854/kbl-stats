@@ -151,7 +151,7 @@ export default function ScoringRace({ data, category, teams, seasonCode, ongoing
               <span aria-hidden className="inline-block h-1 w-4 shrink-0 rounded-sm" style={{ background: lineColor(i) }} />
               <span className="w-4 shrink-0 text-center font-semibold text-ink-3">{i + 1}</span>
               <TeamLogo logoUrl={team?.logoUrl} shortName={team?.shortName ?? l.teamCode} color={team?.color} size={18} />
-              <PlayerLink id={l.id} season={seasonCode} className="min-w-0 truncate font-semibold text-ink">
+              <PlayerLink id={l.id} season={seasonCode} className="hit-y min-w-0 truncate font-semibold text-ink">
                 {l.nameKo}
               </PlayerLink>
               <span className="sr-only">{teamShortLabel(team?.shortName ?? "")}</span>

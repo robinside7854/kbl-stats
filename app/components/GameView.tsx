@@ -35,6 +35,7 @@ import { trackEvent, trackFilters } from "./track";
 import { enabledLoginProviders, weekTopPercent, type GamePlayStats } from "@/lib/account";
 import { simulatePlayoffs, type PlayoffResult } from "@/lib/game-playoffs";
 import { deltaText, projectLineup } from "@/lib/game-projection";
+import { decodeProgress, encodeProgress, GAME_PROGRESS_KEY, type LastPick } from "@/lib/game-progress";
 import GamePlayoffs, { type PlayoffPhase } from "./GamePlayoffs";
 import { GameRankLine, GameStatsStrip } from "./GameStatsStrip";
 import { fetchGameStats, postGamePlay } from "./game-stats-client";
@@ -58,6 +59,23 @@ const STAT_COLS = [
   { key: "bpg", label: "블록" },
 ] as const;
 
+/** 하던 게임 저장 칸 (이 탭을 닫기 전까지만). 저장소를 못 쓰는 브라우저에서는 예전처럼 기억하지 않는다 */
+function readProgress(): string | null {
+  try {
+    return window.sessionStorage.getItem(GAME_PROGRESS_KEY);
+  } catch {
+    return null;
+  }
+}
+function writeProgress(v: string | null) {
+  try {
+    if (v) window.sessionStorage.setItem(GAME_PROGRESS_KEY, v);
+    else window.sessionStorage.removeItem(GAME_PROGRESS_KEY);
+  } catch {
+    // 저장 못 해도 게임은 그대로
+  }
+}
+
 /** 뽑은 선수 + 그 팀 (칸·결과 그림용) */
 interface Picked {
   c: GameCandidate;
@@ -70,10 +88,19 @@ export default function GameView({ sharedLineup }: { sharedLineup?: string } = {
   const colors = useThemeColors();
   const [pool, setPool] = useState<GamePool | null>(null);
   const [loadError, setLoadError] = useState(false);
+  /** "다시 불러오기"를 누른 횟수 */
+  const [loadTry, setLoadTry] = useState(0);
   const [lineup, setLineup] = useState<Lineup>(emptyLineup);
   const [teams, setTeams] = useState<(GameTeam | null)[]>(() => GAME_SLOTS.map(() => null));
   /** 정해진 슬롯 (릴이 다 멈춘 뒤) */
   const [current, setCurrent] = useState<Spin | null>(null);
+  /** 이미 정해졌지만 아직 안 고른 슬롯 — 릴이 도는 동안에도 저장해 새로고침으로 다시 뽑지 못하게 */
+  const [pending, setPending] = useState<Spin | null>(null);
+  /** 방금 뽑은 선수 (다음 슬롯을 돌리기 전까지 취소할 수 있다) */
+  const [last, setLast] = useState<LastPick | null>(null);
+  /** 다섯 명을 다 뽑고 "결과 보기"를 눌렀는가 — 마지막 선수도 취소할 수 있게 바로 넘어가지 않는다 */
+  const [finished, setFinished] = useState(false);
+  const [resumed, setResumed] = useState(false);
   /** 릴에 지금 보이는 값 — 왼쪽 시즌, 오른쪽 팀 3개 */
   const [reelEra, setReelEra] = useState<number | null>(null);
   const [reelTeam, setReelTeam] = useState<Spin | null>(null);
@@ -111,6 +138,7 @@ export default function GameView({ sharedLineup }: { sharedLineup?: string } = {
         // 공유 주소로 들어오면 그 라인업 결과를 바로
         const players = decodeLineupParam(p, sharedLineup ?? new URLSearchParams(window.location.search).get("l"));
         if (players) setShared(players.map((c) => ({ c, team: findTeam(p, c) })));
+        else if (!sharedLineup) resume(p);
       })
       .catch(() => alive && setLoadError(true));
     return () => {
@@ -119,14 +147,39 @@ export default function GameView({ sharedLineup }: { sharedLineup?: string } = {
     };
     // sharedLineup 은 페이지가 정한 값이라 바뀌지 않는다
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [loadTry]);
+
+  /** 하던 게임이 있으면 그대로 되살린다 */
+  function resume(p: GamePool): boolean {
+    const g = decodeProgress(p, readProgress());
+    if (!g) return false;
+    const shown = g.spin ?? g.last?.spin ?? null;
+    setLineup(g.lineup);
+    setTeams(g.lineup.map((c) => (c ? findTeam(p, c) : null)));
+    setCurrent(g.spin);
+    setPending(g.spin);
+    setLast(g.last);
+    setReelEra(shown?.era ?? null);
+    setReelTeam(shown);
+    setTeamSkip(g.teamSkip);
+    setEraSkip(g.eraSkip);
+    setResumed(true);
+    trackEvent("game_resume");
+    return true;
+  }
+
+  // 하던 게임 저장. 결과까지 봤으면 지우고, 남의 결과를 보는 동안에는 건드리지 않는다
+  useEffect(() => {
+    if (!pool || shared || sharedLineup) return;
+    writeProgress(finished ? null : encodeProgress({ lineup, spin: pending, teamSkip, eraSkip, last }));
+  }, [pool, shared, sharedLineup, finished, lineup, pending, teamSkip, eraSkip, last]);
 
   const full = isLineupFull(lineup);
   const picked: Picked[] | null = useMemo(() => {
     if (shared) return shared;
-    if (!full) return null;
+    if (!full || !finished) return null;
     return lineup.map((c, i) => ({ c: c!, team: teams[i]! }));
-  }, [shared, full, lineup, teams]);
+  }, [shared, full, finished, lineup, teams]);
   const result = useMemo(() => (picked ? simulateSeason(picked.map((p) => p.c)) : null), [picked]);
   const playoff = useMemo(() => (picked && result ? simulatePlayoffs(picked.map((p) => p.c), result.wins) : null), [picked, result]);
   useEffect(() => {
@@ -169,8 +222,8 @@ export default function GameView({ sharedLineup }: { sharedLineup?: string } = {
 
   // 결과가 나오면 주소에 라인업을 남긴다 (링크 공유)
   useEffect(() => {
-    if (full && !shared) window.history.replaceState(null, "", `${window.location.pathname}?l=${encodeLineupParam(lineup)}`);
-  }, [full, shared, lineup]);
+    if (full && finished && !shared) window.history.replaceState(null, "", `${window.location.pathname}?l=${encodeLineupParam(lineup)}`);
+  }, [full, finished, shared, lineup]);
 
   const spinning = eraSpinning || teamSpinning;
 
@@ -180,6 +233,9 @@ export default function GameView({ sharedLineup }: { sharedLineup?: string } = {
    */
   function animateTo(next: Spin | null, reels: { era: boolean; team: boolean }) {
     if (!pool || !next) return;
+    setPending(next);
+    setLast(null);
+    setResumed(false);
     setChoosing(null);
     setShowAll(false);
     setCurrent(null);
@@ -232,6 +288,7 @@ export default function GameView({ sharedLineup }: { sharedLineup?: string } = {
   }
 
   function doSpin() {
+    if (round === 0) trackEvent("game_start");
     trackEvent("game_spin");
     if (pool) animateTo(spin(pool, lineup, Math.random), { era: true, team: true });
   }
@@ -260,8 +317,31 @@ export default function GameView({ sharedLineup }: { sharedLineup?: string } = {
     if (!team) return;
     setLineup((l) => placePick(l, slot, c));
     setTeams((t) => t.map((x, i) => (i === slot ? team : x)));
+    setLast({ slot, spin: current });
     setCurrent(null);
+    setPending(null);
+    setResumed(false);
     setChoosing(null);
+  }
+
+  /** 방금 뽑은 선수 취소 — 같은 슬롯으로 돌아가 다시 고른다(새로 돌리는 것이 아니다) */
+  function undoPick() {
+    if (!last) return;
+    trackEvent("game_undo");
+    setLineup((l) => l.map((x, i) => (i === last.slot ? null : x)));
+    setTeams((t) => t.map((x, i) => (i === last.slot ? null : x)));
+    setReelEra(last.spin.era);
+    setReelTeam(last.spin);
+    setCurrent(last.spin);
+    setPending(last.spin);
+    setLast(null);
+  }
+
+  /** 게임 도중 처음부터 (뽑은 선수가 있으면 한 번 묻는다) */
+  function startOver() {
+    if (round > 0 && !window.confirm(`뽑은 선수 ${round}명이 사라져요. 처음부터 할까요?`)) return;
+    trackEvent("game_start_over");
+    restart();
   }
 
   function choose(c: GameCandidate) {
@@ -284,6 +364,10 @@ export default function GameView({ sharedLineup }: { sharedLineup?: string } = {
     setTeamSkip(true);
     setEraSkip(true);
     setChoosing(null);
+    setPending(null);
+    setLast(null);
+    setFinished(false);
+    setResumed(false);
     setShared(null);
     setCopied(false);
     // 공유 결과 페이지(/game/r/…)에서 "나도 해 보기"면 빈 54-0 화면으로
@@ -293,6 +377,8 @@ export default function GameView({ sharedLineup }: { sharedLineup?: string } = {
       return;
     }
     window.history.replaceState(null, "", window.location.pathname);
+    // 지난 기록을 보다가 돌아온 경우: 하던 게임이 있으면 이어서
+    if (shared && pool) resume(pool);
   }
 
   /** 결과 공유. share = 폰 기기 공유 창(카톡 등, 없으면 복사), copy = 글 + 주소 복사(2026-10-28 — 공유 창을 그냥 닫는 경우가 많아 옆에 둠).
@@ -346,7 +432,19 @@ export default function GameView({ sharedLineup }: { sharedLineup?: string } = {
       </header>
 
       {loadError ? (
-        <p className="surface-card rounded-container px-4 py-8 text-center text-body text-ink-2">선수 목록을 불러오지 못했습니다. 새로고침해 주세요.</p>
+        <div role="alert" className="surface-card rounded-container px-4 py-8 text-center text-body text-ink-2">
+          <p>선수 목록을 불러오지 못했어요.</p>
+          <button
+            type="button"
+            onClick={() => {
+              setLoadError(false);
+              setLoadTry((n) => n + 1);
+            }}
+            className="focus-ring mt-3 inline-flex h-10 cursor-pointer items-center rounded-control border border-line px-4 text-sub font-semibold text-ink transition-colors duration-200 hover:bg-surface-2"
+          >
+            다시 불러오기
+          </button>
+        </div>
       ) : !pool ? (
         <div className="space-y-3" aria-busy="true" aria-label="불러오는 중">
           <Skeleton className="h-28 rounded-container" />
@@ -379,11 +477,23 @@ export default function GameView({ sharedLineup }: { sharedLineup?: string } = {
         <>
           {/* 2026-12-07 사용자 "54-0 첫 화면 정리": 바로 시작하게 다섯 칸·슬롯머신을 맨 위로, 게임 방법·전체 기록은 아래로 (주간 순위는 그 아래 GameRankingFold) */}
           <LineupBoard lineup={lineup} teams={teams} />
-          <p className="tabular mt-2 text-sub text-ink-2">
-            라운드 {Math.min(round + 1, GAME_ROUNDS)}/{GAME_ROUNDS} · 외국 선수 {foreignCount(lineup)}/{GAME_FOREIGN_MAX}
-          </p>
+          <div className="mt-2 flex min-h-10 items-center justify-between gap-2">
+            <p className="tabular text-sub text-ink-2">
+              {resumed && <span className="font-semibold text-ink">하던 게임을 이어서 해요 · </span>}
+              라운드 {Math.min(round + 1, GAME_ROUNDS)}/{GAME_ROUNDS} · 외국 선수 {foreignCount(lineup)}/{GAME_FOREIGN_MAX}
+            </p>
+            {(round > 0 || current) && !spinning && (
+              <button
+                type="button"
+                onClick={startOver}
+                className="focus-ring h-10 shrink-0 cursor-pointer rounded-control px-2 text-sub font-semibold text-ink-2 transition-colors duration-200 hover:bg-surface-2 hover:text-ink"
+              >
+                처음부터
+              </button>
+            )}
+          </div>
 
-          <section aria-label="슬롯머신" className="surface-card mt-4 rounded-container p-3 sm:p-4">
+          <section aria-label="슬롯머신" className="surface-card mt-2 rounded-container p-3 sm:p-4">
             <div className="grid grid-cols-2 gap-2 sm:gap-3" aria-live="polite" aria-busy={spinning}>
               <SlotReel title="시즌" spinning={eraSpinning} tick={tick}>
                 {eraLabel ? (
@@ -411,10 +521,20 @@ export default function GameView({ sharedLineup }: { sharedLineup?: string } = {
             {!current && !spinning && (
               <button
                 type="button"
-                onClick={doSpin}
+                onClick={full ? () => setFinished(true) : doSpin}
                 className="focus-ring mt-3 h-12 w-full cursor-pointer rounded-control bg-ink text-body font-bold text-surface transition-colors duration-200 hover:bg-ink-2"
               >
-                슬롯 돌리기
+                {full ? "54경기 결과 보기" : "슬롯 돌리기"}
+              </button>
+            )}
+            {!current && !spinning && last && lineup[last.slot] && (
+              <button
+                type="button"
+                onClick={undoPick}
+                className="focus-ring mt-2 flex h-11 w-full min-w-0 cursor-pointer items-center justify-center rounded-control border border-line bg-surface px-3 text-body font-semibold text-ink transition-colors duration-200 hover:bg-surface-2"
+              >
+                <span className="truncate">방금 뽑은 {lineup[last.slot]!.nameKo}</span>
+                <span className="shrink-0">&nbsp;취소</span>
               </button>
             )}
             {(current || spinning) && (
@@ -949,7 +1069,7 @@ function ResultCard({ picked, result, playoff, colors, official }: { picked: Pic
               </PlayerLink>
               <span className="surface-card mt-1 flex max-w-full flex-col rounded-control px-1.5 py-0.5 sm:px-2 sm:py-1">
                 <span className="flex min-w-0 items-center justify-center gap-1">
-                  <PlayerLink id={official ? p.c.id : null} season={p.c.seasonCode} className="truncate text-sub font-bold text-ink hover:underline">
+                  <PlayerLink id={official ? p.c.id : null} season={p.c.seasonCode} className="hit-y truncate text-sub font-bold text-ink hover:underline">
                     {p.c.nameKo}
                   </PlayerLink>
                   <GradeChip score={p.c.score} color={p.team.color} colors={colors} />
@@ -959,7 +1079,7 @@ function ResultCard({ picked, result, playoff, colors, official }: { picked: Pic
                   {p === mvp ? " · 예상 MVP" : ""}
                 </span>
                 <span className="tabular truncate text-caption text-ink-3">
-                  <TeamLink code={official ? p.team.teamCode : null} season={p.c.seasonCode} place="game_result">
+                  <TeamLink code={official ? p.team.teamCode : null} season={p.c.seasonCode} place="game_result" className="hit-y">
                     {teamShortLabel(p.team.name)}
                   </TeamLink>{" "}
                   {p.c.span}
@@ -1152,7 +1272,7 @@ function BonusList({ bonuses, picked, official }: { bonuses: LineupBonus[]; pick
                   return (
                     <span key={id}>
                       {i > 0 && " · "}
-                      <PlayerLink id={official ? id : null} season={c?.seasonCode} className="hover:underline">
+                      <PlayerLink id={official ? id : null} season={c?.seasonCode} className="hit-y hover:underline">
                         {nameOf.get(id) ?? id}
                       </PlayerLink>
                     </span>

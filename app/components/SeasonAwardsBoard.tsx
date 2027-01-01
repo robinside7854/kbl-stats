@@ -15,14 +15,14 @@ const GOLD = { background: "var(--grade-s)", color: "var(--grade-s-ink)" };
 /** 이름 + 팀 — 이름은 선수 상세 그 시즌, 팀은 팀 페이지 그 시즌 (2026-10-14: 따로 누른다) */
 function WinnerName({ w, season, className = "", stacked = false }: { w: AwardWinnerView; season: number; className?: string; stacked?: boolean }) {
   const name = w.href ? (
-    <Link href={w.href} className="focus-ring rounded-md font-bold text-ink underline-offset-2 hover:underline">
+    <Link href={w.href} className="hit-y focus-ring rounded-md font-bold text-ink underline-offset-2 hover:underline">
       {w.name}
     </Link>
   ) : (
     <span className="font-bold text-ink">{w.name}</span>
   );
   const team = (
-    <TeamLink code={w.team?.teamCode} season={season} place="awards" className="text-ink-3">
+    <TeamLink code={w.team?.teamCode} season={season} place="awards" className="hit-y text-ink-3">
       {w.teamLabel}
     </TeamLink>
   );
@@ -103,7 +103,7 @@ function PhotoRow({ title, cells, season }: { title: string; cells: { caption: s
               ) : (
                 <span className="flex w-full flex-col items-center">{inner}</span>
               )}
-              <TeamLink code={w.team?.teamCode} season={season} place="awards" className="max-w-full truncate text-caption text-ink-3 lg:text-sub">
+              <TeamLink code={w.team?.teamCode} season={season} place="awards" className="hit-y max-w-full truncate text-caption text-ink-3 lg:text-sub">
                 {w.teamLabel}
               </TeamLink>
             </li>
@@ -154,13 +154,13 @@ export default function SeasonAwardsBoard({ view, seasonShort }: { view: SeasonA
             <div className="rounded-card p-3" style={GOLD}>
               <p className="text-caption font-bold">챔피언</p>
               <p className="mt-0.5 text-h2 font-black">
-                <TeamLink code={view.teamCodes[view.finals.champion]} season={view.seasonCode} place="awards">
+                <TeamLink code={view.teamCodes[view.finals.champion]} season={view.seasonCode} place="awards" className="hit-y">
                   {view.finals.champion}
                 </TeamLink>
               </p>
               <p className="text-sub">
                 {view.finals.championRecord} · 준우승{" "}
-                <TeamLink code={view.teamCodes[view.finals.runnerUp]} season={view.seasonCode} place="awards">
+                <TeamLink code={view.teamCodes[view.finals.runnerUp]} season={view.seasonCode} place="awards" className="hit-y">
                   {view.finals.runnerUp}
                 </TeamLink>
               </p>
@@ -170,13 +170,13 @@ export default function SeasonAwardsBoard({ view, seasonShort }: { view: SeasonA
             <div className="surface-card rounded-card p-3">
               <p className="text-caption font-bold text-ink-2">정규리그 1위</p>
               <p className="mt-0.5 text-h2 font-black text-ink">
-                <TeamLink code={view.teamCodes[view.regular.first]} season={view.seasonCode} place="awards">
+                <TeamLink code={view.teamCodes[view.regular.first]} season={view.seasonCode} place="awards" className="hit-y">
                   {view.regular.first}
                 </TeamLink>
               </p>
               <p className="text-sub text-ink-2">
                 {view.regular.firstRecord} · 2위{" "}
-                <TeamLink code={view.teamCodes[view.regular.second]} season={view.seasonCode} place="awards">
+                <TeamLink code={view.teamCodes[view.regular.second]} season={view.seasonCode} place="awards" className="hit-y">
                   {view.regular.second}
                 </TeamLink>
               </p>

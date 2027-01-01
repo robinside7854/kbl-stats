@@ -69,7 +69,7 @@ export default function CareerHighs({ items, teamPrimary }: Props) {
                     {a.opponent && (
                       <>
                         vs{" "}
-                        <TeamLink code={a.opponentCode} season={a.opponentSeason} place="career_high" className="font-medium text-ink-2">
+                        <TeamLink code={a.opponentCode} season={a.opponentSeason} place="career_high" className="hit-y font-medium text-ink-2">
                           {a.opponent}
                         </TeamLink>
                         {" · "}

@@ -136,7 +136,7 @@ function SignedOut({ providers }: { providers: LoginProvider[] }) {
       </div>
       <p className="mt-3 text-sub text-ink-3">
         로그인 회사가 주는 고유 번호만 저장하고 이메일·이름·사진은 받지 않아요.{providers.includes("naver") ? " 네이버 별명은 처음 닉네임 칸에 미리 채우는 데만 써요." : ""}{" "}
-        <Link href="/privacy" className="focus-ring rounded-md underline underline-offset-2">
+        <Link href="/privacy" className="hit-y focus-ring rounded-md underline underline-offset-2">
           개인정보 처리 안내
         </Link>
       </p>

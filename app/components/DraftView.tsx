@@ -141,7 +141,7 @@ function YearSummary({ data }: { data: DraftYearData }) {
                     {names.map((p, i) => (
                       <span key={p.id}>
                         {i > 0 && " · "}
-                        <Link href={`/player/${p.id}`} className="focus-ring rounded-sm underline decoration-line underline-offset-4 hover:decoration-ink">
+                        <Link href={`/player/${p.id}`} className="hit-y focus-ring rounded-sm underline decoration-line underline-offset-4 hover:decoration-ink">
                           {p.nameKo}
                         </Link>
                         {h.players.length > 1 && p.times > 1 && <span className="tabular"> {p.times}</span>}
@@ -161,7 +161,7 @@ function YearSummary({ data }: { data: DraftYearData }) {
 
 function PlayerName({ p }: { p: DraftPlayerView }) {
   return (
-    <Link href={`/player/${p.id}`} className="focus-ring rounded-control underline decoration-line underline-offset-4 hover:decoration-ink">
+    <Link href={`/player/${p.id}`} className="focus-ring hit-y rounded-control underline decoration-line underline-offset-4 hover:decoration-ink">
       {p.nameKo}
     </Link>
   );

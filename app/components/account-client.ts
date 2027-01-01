@@ -124,6 +124,8 @@ async function requestMe(): Promise<MeResult> {
 async function send(method: "PATCH" | "PUT" | "DELETE" | "POST", url: string, body?: unknown) {
   const res = await fetch(url, {
     method,
+    // 화면을 닫는 중에 보내도 끝까지 가게 (지우기 대기 중에 탭을 닫는 경우)
+    keepalive: method === "DELETE",
     headers: body === undefined ? undefined : { "Content-Type": "application/json" },
     body: body === undefined ? undefined : JSON.stringify(body),
   });

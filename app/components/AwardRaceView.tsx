@@ -98,7 +98,7 @@ function PlayerHead({ id, nameKo, photoUrl, team, seasonCode, kind, children }: 
         <PlayerAvatar photoUrl={photoUrl} nameKo={nameKo} color={team.color} size={56} />
       </Link>
       <div className="min-w-0">
-        <Link href={href} onClick={click} className="focus-ring rounded-md text-body font-bold text-ink underline-offset-2 hover:underline">
+        <Link href={href} onClick={click} className="hit-y focus-ring rounded-md text-body font-bold text-ink underline-offset-2 hover:underline">
           {nameKo}
         </Link>
         {children}
@@ -109,7 +109,7 @@ function PlayerHead({ id, nameKo, photoUrl, team, seasonCode, kind, children }: 
 
 function TeamBadge({ code, team, seasonCode, rank, wins, losses }: { code: string; team: TeamBrand; seasonCode: number; rank?: number; wins?: number; losses?: number }) {
   return (
-    <TeamLink code={code} season={seasonCode} place="award_race" className="inline-flex items-center gap-1 text-sub text-ink-2">
+    <TeamLink code={code} season={seasonCode} place="award_race" className="hit-y inline-flex items-center gap-1 text-sub text-ink-2">
       <TeamLogo logoUrl={team.logoUrl} shortName={team.shortName} color={team.color} size={18} />
       <span className="whitespace-nowrap">{team.shortName}</span>
       {rank !== undefined && (

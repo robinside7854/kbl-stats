@@ -7,6 +7,8 @@ import {
   winProbability, lineupBonuses, schoolChemistryComment, CHEM_SCHOOL_BONUS, CHEM_PRIME_BONUS, CHEM_CHAMP_PER, type GameCandidate, type GamePool, type Lineup, type Spin,
 } from "../lib/game";
 import type { Position } from "../lib/types";
+import { decodeProgress, encodeProgress } from "../lib/game-progress";
+import { restoreFavorite, withRemoved } from "../lib/favorites";
 
 const c = (id: string, position: Position, foreign = false, score = 50, axes = [50, 50, 50, 50, 50, 50], seasonCode = 47): GameCandidate => ({
   id, nameKo: `선수${id}`, seasonCode, season: "25-26", position, foreign, photoUrl: null, score, axes, ppg: 10, rpg: 5, apg: 3, spg: 1, bpg: 0.5, tpPct: 30,
@@ -396,3 +398,31 @@ if (existsSync(POOL)) {
   console.log("game: 결과 공유 통과");
 }
 console.log("game: 전부 통과");
+
+// 하던 게임 이어 하기 (lib/game-progress): 그대로 되살아나고, 깨진 값·규칙에 안 맞는 값은 버린다
+{
+  const pick = (era: number, t: number) => pool5.eras[era].teams[t].candidates[0];
+  const s0: Spin = { era: 0, teamCodes: ["10", "30", "40"] };
+  const s1: Spin = { era: 1, teamCodes: ["30", "60"] };
+  const one = placePick(emptyLineup(), 0, pick(0, 0));
+  assert.equal(encodeProgress({ lineup: emptyLineup(), spin: null, teamSkip: true, eraSkip: true, last: null }), null);
+  // 슬롯이 나온 상태: 같은 슬롯·남은 횟수 그대로 (새로고침으로 다시 뽑기 불가)
+  const mid = { lineup: one, spin: s1, teamSkip: false, eraSkip: true, last: null };
+  assert.deepEqual(decodeProgress(pool5, encodeProgress(mid)), mid);
+  // 방금 뽑은 직후: 취소할 수 있는 정보까지
+  const picked1 = { lineup: one, spin: null, teamSkip: true, eraSkip: false, last: { slot: 0, spin: s0 } };
+  assert.deepEqual(decodeProgress(pool5, encodeProgress(picked1)), picked1);
+  // 취소 정보가 그 선수와 안 맞으면 취소만 못 한다
+  assert.equal(decodeProgress(pool5, encodeProgress({ ...picked1, last: { slot: 0, spin: s1 } }))!.last, null);
+  assert.equal(decodeProgress(pool5, null), null);
+  assert.equal(decodeProgress(pool5, "{"), null);
+  assert.equal(decodeProgress(pool5, "null"), null);
+  assert.equal(decodeProgress(pool5, JSON.stringify({ picks: "zzz:1,,,,", spin: null })), null);
+  assert.equal(decodeProgress(pool5, JSON.stringify({ picks: encodeLineupParam(placePick(emptyLineup(), 4, pick(0, 0))), spin: null })), null); // 가드가 센터 칸
+  assert.equal(decodeProgress(pool5, JSON.stringify({ picks: encodeLineupParam(one), spin: { era: 9, teamCodes: ["10"] } })), null);
+}
+// 즐겨찾기 되돌리기: 원래 자리로, 여러 명을 이어서 빼도 줄 순서 유지
+assert.deepEqual(restoreFavorite(["1", "3"], { id: "2", index: 1 }), ["1", "2", "3"]);
+assert.deepEqual(restoreFavorite(["1", "2"], { id: "2", index: 0 }), ["1", "2"]);
+assert.deepEqual(withRemoved(["3"], [{ id: "1", index: 0 }, { id: "2", index: 0 }]), ["1", "2", "3"]);
+console.log("game: 이어 하기·즐겨찾기 되돌리기 통과");

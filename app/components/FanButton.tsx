@@ -74,7 +74,7 @@ export default function FanButton({ teamCode, label }: { teamCode: string; label
           {notice ?? (
             <>
               로그인하면 응원팀으로 정할 수 있어요.{" "}
-              <Link href="/me" className="focus-ring rounded-md font-semibold underline underline-offset-2">
+              <Link href="/me" className="hit-y focus-ring rounded-md font-semibold underline underline-offset-2">
                 로그인하기
               </Link>
             </>

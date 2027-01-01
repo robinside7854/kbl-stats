@@ -590,16 +590,16 @@ export default function PlayerCard({ view, colors, size = "sm", seriesColor, exp
         </div>
         <h2 className="font-black tracking-tight [overflow-wrap:anywhere]" style={{ fontSize: d.name, lineHeight: 1.1 }}>
           {nameHref && !exportMode ? (
-            <Link href={nameHref} className="focus-ring pointer-events-auto rounded-control underline-offset-4 hover:underline" title={`${p.nameKo} 선수 페이지`}>
+            <Link href={nameHref} className="focus-ring hit-y pointer-events-auto rounded-control underline-offset-4 hover:underline" title={`${p.nameKo} 선수 페이지`}>
               {p.nameKo}
             </Link>
           ) : (
             p.nameKo
           )}
         </h2>
-        <p className="mt-0.5 truncate font-medium" style={{ opacity: 0.85, fontSize: d.nameEn }}>
+        <p className="-mb-[5px] -mt-[3px] truncate py-[5px] font-medium" style={{ opacity: 0.85, fontSize: d.nameEn }}>
           {p.nameEn} ·{" "}
-          <TeamLink code={exportMode ? null : teamPageCode} season={view.seasonCode || null} place="player_card" className="pointer-events-auto">
+          <TeamLink code={exportMode ? null : teamPageCode} season={view.seasonCode || null} place="player_card" className="hit-y pointer-events-auto">
             {p.teamName}
           </TeamLink>
         </p>
