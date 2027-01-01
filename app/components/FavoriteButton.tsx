@@ -32,7 +32,7 @@ export default function FavoriteButton({
         aria-pressed={on}
         aria-label={on ? `${nameKo} 즐겨찾기 해제` : `${nameKo} 즐겨찾기`}
         className={`focus-ring inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-control transition-colors duration-200 hover:bg-surface-2 ${
-          on ? "text-[var(--series-1)]" : "text-ink-3 hover:text-ink"
+          on ? "text-accent-ink" : "text-ink-3 hover:text-ink"
         } ${className}`}
       >
         <IconStar size={20} filled={on} />

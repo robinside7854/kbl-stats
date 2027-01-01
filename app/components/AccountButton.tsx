@@ -54,7 +54,7 @@ export default function AccountButton({ active = false }: { active?: boolean }) 
       aria-current={active ? "page" : undefined}
       className={`focus-ring inline-flex h-10 min-w-10 max-w-[10rem] shrink-0 items-center justify-center gap-1.5 rounded-control border px-2.5 text-sub font-semibold transition-colors duration-200 ${
         active
-          ? "border-series-1 bg-series-1/15 text-series-1"
+          ? "border-series-1 bg-series-1/15 text-accent-ink"
           : "border-line bg-surface text-ink-2 hover:bg-surface-2 hover:text-ink"
       }`}
     >

@@ -16,7 +16,7 @@ export default function NotificationBell({ active = false }: { active?: boolean 
       title="내 소식"
       aria-current={active ? "page" : undefined}
       className={`focus-ring relative inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-control border transition-colors duration-200 ${
-        active ? "border-series-1 bg-series-1/15 text-series-1" : "border-line bg-surface text-ink-2 hover:bg-surface-2 hover:text-ink"
+        active ? "border-series-1 bg-series-1/15 text-accent-ink" : "border-line bg-surface text-ink-2 hover:bg-surface-2 hover:text-ink"
       }`}
     >
       <IconBell size={20} />
@@ -25,7 +25,7 @@ export default function NotificationBell({ active = false }: { active?: boolean 
         <span
           aria-hidden
           // deslop-ignore-next-line 19
-          className="tabular absolute -right-1.5 -top-1.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-series-1 px-1 text-caption font-bold leading-none text-white"
+          className="tabular absolute -right-1.5 -top-1.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-accent-solid px-1 text-caption font-bold leading-none text-white"
         >
           {unread > 99 ? "99+" : unread}
         </span>

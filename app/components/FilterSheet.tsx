@@ -8,6 +8,7 @@
 // 요약 칩(chips)의 ✕ 는 그 항목만 기본값으로 — 칩 목록과 되돌리기는 lib/ 함수(leaderFilterChips 등)가 만든다.
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { IconClose, IconFilter } from "./icons";
+import { useDialogFocus } from "./useDialogFocus";
 import { useMedia } from "./useMedia";
 
 export interface ActiveFilterChip {
@@ -38,8 +39,6 @@ export function FilterGroup({ label, children, hint }: { label: string; children
   );
 }
 
-const FOCUSABLE = 'a[href], button:not([disabled]), select:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])';
-
 export default function FilterSheet({ chips, onReset, resultText, children, trailing }: Props) {
   const [open, setOpen] = useState(false);
   const isDesktop = useMedia("(min-width: 1024px)");
@@ -55,38 +54,7 @@ export default function FilterSheet({ chips, onReset, resultText, children, trai
   }
 
   // 모바일 시트: 스크롤 잠금 · 첫 요소 포커스 · ESC · Tab 가두기
-  useEffect(() => {
-    if (!sheet) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const panel = sheetRef.current;
-    panel?.querySelector<HTMLElement>(FOCUSABLE)?.focus();
-    function onKey(e: KeyboardEvent) {
-      if (e.key === "Escape") {
-        e.preventDefault();
-        close();
-        return;
-      }
-      if (e.key !== "Tab" || !panel) return;
-      const items = [...panel.querySelectorAll<HTMLElement>(FOCUSABLE)].filter((el) => el.offsetParent !== null);
-      if (items.length === 0) return;
-      const first = items[0];
-      const last = items[items.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
-      }
-    }
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      document.removeEventListener("keydown", onKey);
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [sheet]);
+  useDialogFocus(sheet, sheetRef, close, triggerRef);
 
   // PC 인라인 패널: ESC 로 접기
   useEffect(() => {

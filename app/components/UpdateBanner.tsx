@@ -47,7 +47,7 @@ export default function UpdateBanner() {
           onClick={() => trackEvent("update_banner_click", { post_slug: slug })}
           className="focus-ring-inset flex min-h-10 min-w-0 flex-1 items-center gap-2 rounded-control py-1.5 text-sub"
         >
-          <span className="shrink-0 rounded-control bg-series-1 px-1.5 py-0.5 text-caption font-bold text-white">새 소식</span>
+          <span className="shrink-0 rounded-control bg-accent-solid px-1.5 py-0.5 text-caption font-bold text-white">새 소식</span>
           <span className="min-w-0 truncate font-semibold text-ink">{post.summary}</span>
           <IconChevronRight size={16} className="shrink-0 text-ink-3" />
         </Link>

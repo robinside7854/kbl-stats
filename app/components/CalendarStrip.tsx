@@ -38,7 +38,7 @@ export default function CalendarStrip({ days, teams, today, mine, onPick, classN
       <ol aria-label="날짜 고르기" className="flex gap-1 lg:gap-0.5">
         {days.map((d) => {
           const isToday = d.date === today;
-          const weekendTone = d.weekdayIndex === 0 ? "text-[var(--div-hot)]" : d.weekdayIndex === 6 ? "text-[var(--series-1)]" : "text-ink-3";
+          const weekendTone = d.weekdayIndex === 0 ? "text-hot-ink" : d.weekdayIndex === 6 ? "text-accent-ink" : "text-ink-3";
           const label = (
             <>
               <span className={`text-caption leading-none ${isToday ? "" : weekendTone}`}>{d.weekday}</span>

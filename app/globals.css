@@ -13,6 +13,11 @@
   --line: #e3e2de;
   --grid: #dcdbd6;
   --series-1: #2a78d6;
+  /* 파랑·빨강을 글자로 쓸 때 / 파랑 위에 흰 글자를 얹을 때 (2027-01-01 — 시리즈 색 그대로는 글자 대비 4.5:1 에 못 미친다).
+     막대·선·점은 위 시리즈 색 그대로. 옅게 깐 꼬리표(15%) 위에서도 읽히게 고른 값 */
+  --accent-ink: #1a5aab;
+  --accent-solid: #2169c2;
+  --hot-ink: #b92b2b;
   --series-2: #eb6834;
   --warn: #fab219;
   --focus: #2a78d6;
@@ -62,6 +67,9 @@
     --line: #2e2e2b;
     --grid: #3a3a37;
     --series-1: #3987e5;
+    --accent-ink: #6ba8f5;
+    --accent-solid: #2169c2;
+    --hot-ink: #f08a8a;
     --series-2: #d95926;
     --warn: #fab219;
     --focus: #3987e5;
@@ -101,6 +109,9 @@
   --color-line: var(--line);
   --color-series-1: var(--series-1);
   --color-series-2: var(--series-2);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-solid: var(--accent-solid);
+  --color-hot-ink: var(--hot-ink);
   --color-warn: var(--warn);
   --color-focus: var(--focus);
 }
@@ -156,6 +167,18 @@ body {
   body {
     padding-bottom: var(--bottom-nav-h);
   }
+}
+
+/* 키보드로 옮겨 갈 때 고른 것이 고정된 줄에 가리지 않게 (2027-01-01). 아래 = 하단 탭 바 + 선수 상세의 떠 있는 시즌 바,
+   위 = 선수 상세 압축 머리말. 둘 다 보일 때만(aria-hidden="false") 그만큼 더 띄운다 */
+html {
+  scroll-padding-bottom: calc(var(--bottom-nav-h) + 0.75rem);
+}
+html:has(#player-season-bar[aria-hidden="false"]) {
+  scroll-padding-bottom: calc(var(--bottom-nav-h) + 5rem);
+}
+html:has(#player-fixed-bar[aria-hidden="false"]) {
+  scroll-padding-top: 6.5rem;
 }
 
 /* 숫자 고정폭 (B1) — 스탯 타일·표·행 카드·카드 격자·순위에 붙인다. 차트 축·툴팁(Recharts)은 아래 규칙으로 전부 */
@@ -300,9 +323,9 @@ body {
   min-height: 2.5rem;
   border-radius: var(--radius-control, 8px);
   font-weight: 600;
-  color: var(--series-1);
+  color: var(--accent-ink);
   text-decoration-line: underline;
-  text-decoration-color: color-mix(in oklab, var(--series-1) 40%, transparent);
+  text-decoration-color: color-mix(in oklab, var(--accent-ink) 40%, transparent);
   text-underline-offset: 4px;
   cursor: pointer;
   transition-property: color, text-decoration-color;

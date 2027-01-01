@@ -116,14 +116,14 @@ function RankDelta({ change }: { change?: RankChange }) {
   if (!change) return null;
   if (change.kind === "new")
     return (
-      <span className={`whitespace-nowrap text-caption font-bold text-[var(--div-hot)]`} aria-label="새로 10위 안에 들어옴">
+      <span className={`whitespace-nowrap text-caption font-bold text-hot-ink`} aria-label="새로 10위 안에 들어옴">
         새로
       </span>
     );
   const up = change.kind === "up";
   return (
     <span
-      className={`inline-flex items-center whitespace-nowrap text-caption font-bold ${up ? "text-[var(--div-hot)]" : "text-[var(--div-cold)]"}`}
+      className={`inline-flex items-center whitespace-nowrap text-caption font-bold ${up ? "text-hot-ink" : "text-accent-ink"}`}
       aria-label={`${change.delta}계단 ${up ? "오름" : "내림"}`}
     >
       <IconArrowUp size={16} className={`h-3 w-3 ${up ? "" : "rotate-180"}`} aria-hidden />

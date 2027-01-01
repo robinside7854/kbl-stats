@@ -116,7 +116,7 @@ export function PlayerTabButtons({ compact = false, focusable = true }: { compac
               }}
               className={`focus-ring-inset relative flex w-full cursor-pointer items-center justify-center whitespace-nowrap px-2 font-semibold transition-colors duration-200 ${
                 compact ? "h-10 text-sub lg:px-3" : "h-12 text-body"
-              } ${on ? "text-[var(--series-1)]" : "text-ink-3 hover:text-ink"}`}
+              } ${on ? "text-accent-ink" : "text-ink-3 hover:text-ink"}`}
             >
               {t.label}
               {on && <span aria-hidden className="absolute inset-x-2 bottom-0 h-0.5 bg-[var(--series-1)]" />}

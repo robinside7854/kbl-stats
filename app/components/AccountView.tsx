@@ -6,7 +6,7 @@
 //   → 닉네임·응원팀 → 로그인 연결 → 관리자 → 로그아웃·탈퇴. 닉네임을 아직 안 정했으면 닉네임·응원팀 칸이 요약 바로 아래. 로그인 전·로그인 꺼진 빌드도 이 브라우저 즐겨찾기를 보여 준다.
 // GA4: login_success{provider}(돌아온 직후) · profile_save{team_code} · favorites_sync{count} · logout · account_delete · login_error{reason}
 //      account_link_start{provider} · account_link{provider, result}(돌아온 직후) · account_unlink{provider}
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { signOut } from "next-auth/react";
 import {
@@ -156,11 +156,20 @@ function SignedIn({ member, suggested, teams, onChange }: { member: MemberView; 
   const [editing, setEditing] = useState(!member.nickname);
   const first = useMemo(() => teams.find((t) => t.teamCode === teamCodes[0]) ?? null, [teams, teamCodes]);
   const check = validateNickname(nickname);
+  // 오류는 칸을 떠나거나 저장을 누른 뒤에만 보이고, 맞게 고치면 바로 사라진다 (쓰는 중에는 재촉하지 않는다)
+  const [checked, setChecked] = useState(false);
+  const nicknameError = checked && !check.ok ? check.error : null;
+  const nicknameRef = useRef<HTMLInputElement>(null);
   const changed = nickname.trim() !== (member.nickname ?? "") || teamCodes.join(",") !== member.teamCodes.join(",");
   const toggleTeam = (code: string) => setTeamCodes((cur) => (cur.includes(code) ? cur.filter((c) => c !== code) : [...cur, code].slice(0, MAX_TEAMS)));
 
   async function save() {
-    if (!check.ok) return setMessage({ ok: false, text: check.error });
+    if (!check.ok) {
+      setMessage(null);
+      setChecked(true);
+      nicknameRef.current?.focus();
+      return;
+    }
     setSaving(true);
     setMessage(null);
     const r = await saveProfile({ nickname: check.value, teamCodes });
@@ -197,17 +206,22 @@ function SignedIn({ member, suggested, teams, onChange }: { member: MemberView; 
         닉네임 <span className="font-normal text-ink-3">({NICKNAME_MIN}~{NICKNAME_MAX}자, 한글·영문·숫자·_)</span>
       </label>
       <input
+        ref={nicknameRef}
         id="nickname"
         value={nickname}
-        onChange={(e) => setNickname(e.target.value)}
+        onChange={(e) => {
+          setNickname(e.target.value);
+          if (validateNickname(e.target.value).ok) setChecked(false);
+        }}
+        onBlur={() => nickname !== "" && setChecked(true)}
         maxLength={NICKNAME_MAX + 4}
         autoComplete="off"
         className="focus-ring mt-1 h-11 w-full rounded-control border border-line bg-surface px-3 text-base text-ink"
-        aria-invalid={nickname !== "" && !check.ok}
+        aria-invalid={nicknameError !== null}
         aria-describedby="nickname-help"
       />
-      <p id="nickname-help" className="mt-1 min-h-5 text-sub text-ink-3">
-        {nickname !== "" && !check.ok ? check.error : fromNaver && nickname === suggested ? "네이버 별명을 미리 넣어 두었어요. 바꿔서 저장해도 돼요." : ""}
+      <p id="nickname-help" aria-live="polite" className={`mt-1 min-h-5 text-sub ${nicknameError ? "font-semibold text-hot-ink" : "text-ink-3"}`}>
+        {nicknameError ? nicknameError : fromNaver && nickname === suggested ? "네이버 별명을 미리 넣어 두었어요. 바꿔서 저장해도 돼요." : ""}
       </p>
 
       <p className="mt-3 text-sub font-semibold text-ink-2">

@@ -4,13 +4,14 @@
 //  - A = 이 선수의 지금 보고 있는 시즌(주소 ?season=, 없으면 최근 시즌)
 //  - B = 고른 선수가 같은 시즌에 뛰었으면 그 시즌, 아니면 그 선수의 마지막 시즌
 // GA4: compare_open {player_no} (검색에서 고르는 것은 PlayerSearch 의 search_select mode=compare).
-import { useEffect, useState } from "react";
+import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { SearchEntry } from "@/lib/types";
 import { compareHref } from "@/lib/cardview";
 import { IconClose, IconCompare } from "./icons";
 import PlayerSearch from "./PlayerSearch";
 import { trackEvent } from "./track";
+import { useDialogFocus } from "./useDialogFocus";
 
 interface Props {
   playerId: string;
@@ -24,14 +25,11 @@ interface Props {
 
 export default function CompareButton({ playerId, nameKo, seasonCodes, className = "", compact = false }: Props) {
   const [open, setOpen] = useState(false);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
 
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
+  useDialogFocus(open, panelRef, () => setOpen(false), triggerRef);
 
   function pick(e: SearchEntry) {
     const s = Number(new URLSearchParams(window.location.search).get("season"));
@@ -44,6 +42,7 @@ export default function CompareButton({ playerId, nameKo, seasonCodes, className
   return (
     <>
       <button
+        ref={triggerRef}
         type="button"
         onClick={() => {
           trackEvent("compare_open", { player_no: playerId });
@@ -57,7 +56,7 @@ export default function CompareButton({ playerId, nameKo, seasonCodes, className
         <span className={compact ? "sr-only sm:not-sr-only" : undefined}>비교</span>
       </button>
       {open && (
-        <div className="fixed inset-0 z-50 text-ink" role="dialog" aria-modal="true" aria-label={`${nameKo}와 비교할 선수 검색`}>
+        <div ref={panelRef} className="fixed inset-0 z-50 text-ink" role="dialog" aria-modal="true" aria-label={`${nameKo}와 비교할 선수 검색`}>
           <div aria-hidden className="absolute inset-0 bg-black/45" onClick={() => setOpen(false)} />
           <div className="surface-card relative mx-auto mt-16 w-[calc(100%-2rem)] max-w-lg rounded-container p-4">
             <div className="flex items-center justify-between gap-2">

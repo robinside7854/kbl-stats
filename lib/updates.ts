@@ -31,6 +31,20 @@ export const UPDATE_KIND_LABELS: Record<UpdateKind, string> = { update: "업데�
 /** 글 목록 — **새 글은 맨 위에** 더한다(같은 날짜면 위가 더 새 글) */
 export const UPDATE_POSTS: UpdatePost[] = [
   {
+    slug: "2027-01-01-easier-to-read",
+    date: "2027-01-01",
+    kind: "update",
+    title: "파란 글자가 더 또렷해졌어요",
+    summary: "파란 글자가 더 또렷하게",
+    blocks: [
+      { kind: "list", items: [
+        "버튼과 링크, 연승·연패에 쓰는 파랑과 빨강 글자를 조금 진하게 바꿨어요.",
+        "닉네임을 정할 때 다 쓰기도 전에 안내 문구가 뜨던 걸 고쳤어요.",
+        "키보드로 쓸 때 고른 곳이 메뉴에 가리지 않고, 열어 둔 창 안에서만 움직여요.",
+      ] },
+    ],
+  },
+  {
     slug: "2027-01-01-draft-grade",
     date: "2027-01-01",
     kind: "update",

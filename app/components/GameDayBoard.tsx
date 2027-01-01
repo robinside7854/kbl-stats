@@ -85,7 +85,7 @@ export default function GameDayBoard({ day, next, seasonCode, teams, streaks = {
                     <span className="shrink-0 font-semibold text-ink-2">{g.start ?? "시간 미정"}</span>
                     {g.stadium && <span className="min-w-0 truncate">{g.stadium}</span>}
                     {isMine(g) && (
-                      <span className="ml-auto shrink-0 rounded-control bg-[color-mix(in_oklab,var(--series-1)_12%,transparent)] px-1.5 py-0.5 font-bold leading-none text-series-1">
+                      <span className="ml-auto shrink-0 rounded-control bg-[color-mix(in_oklab,var(--series-1)_12%,transparent)] px-1.5 py-0.5 font-bold leading-none text-accent-ink">
                         내 응원팀
                       </span>
                     )}

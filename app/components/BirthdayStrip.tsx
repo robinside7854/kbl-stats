@@ -33,7 +33,7 @@ export default function BirthdayStrip({ players, seasonCode }: { players: Birthd
   return (
     <section aria-labelledby="birthday-title" className="mx-auto mt-8 max-w-page px-4">
       <h2 id="birthday-title" className="flex items-center gap-1.5 text-h2 font-bold">
-        <IconCake size={20} className="text-series-1" />
+        <IconCake size={20} className="text-accent-ink" />
         오늘 생일
         <span className="text-sub font-medium text-ink-3">
           {Number(m)}월 {Number(d)}일
@@ -55,7 +55,7 @@ export default function BirthdayStrip({ players, seasonCode }: { players: Birthd
                 </span>
                 {/* 케이크 배지: 오른쪽 아래 (둥근 아바타에 붙는 둥근 배지) */}
                 {/* deslop-ignore-next-line 19 */}
-                <span className="absolute -bottom-1 -right-1 flex h-7 w-7 items-center justify-center rounded-full border border-line bg-surface text-series-1">
+                <span className="absolute -bottom-1 -right-1 flex h-7 w-7 items-center justify-center rounded-full border border-line bg-surface text-accent-ink">
                   <IconCake size={16} />
                 </span>
               </span>
@@ -65,7 +65,7 @@ export default function BirthdayStrip({ players, seasonCode }: { players: Birthd
                   {teamShortLabel(p.teamName)} · 만 {age}세 생일
                 </span>
               </span>
-              <span className="flex shrink-0 items-center gap-0.5 text-sub font-semibold text-series-1">
+              <span className="flex shrink-0 items-center gap-0.5 text-sub font-semibold text-accent-ink">
                 선수 카드 <IconChevronRight size={16} />
               </span>
             </Link>

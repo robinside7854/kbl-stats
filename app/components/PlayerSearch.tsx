@@ -226,6 +226,8 @@ export default function PlayerSearch({
         <ul
           id={listId}
           role="listbox"
+          // 목록은 검색창에서 화살표 키로 고른다 — Tab 은 목록에 멈추지 않는다(검색창을 떠나면 목록이 닫혀 초점을 잃던 것)
+          tabIndex={-1}
           aria-label={empty ? "최근 본 선수와 경기 활약" : "검색 결과"}
           className="absolute right-0 z-40 mt-1 max-h-[70vh] w-full min-w-[17rem] overflow-y-auto surface-card rounded-control py-1"
         >
@@ -267,6 +269,7 @@ export default function PlayerSearch({
                       type="button"
                       id={`${id}-opt-${e.id}`}
                       role="option"
+                      tabIndex={-1}
                       aria-selected={i === active}
                       onMouseDown={(ev) => ev.preventDefault()}
                       onClick={() => go(e, item.kind)}
@@ -279,6 +282,7 @@ export default function PlayerSearch({
                     <Link
                       id={`${id}-opt-${e.id}`}
                       role="option"
+                      tabIndex={-1}
                       aria-selected={i === active}
                       href={`/player/${e.id}`}
                       onMouseDown={(ev) => ev.preventDefault()}

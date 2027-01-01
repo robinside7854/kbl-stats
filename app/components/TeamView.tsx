@@ -293,7 +293,7 @@ export default function TeamView({
                         {o.wins}-{o.losses}
                       </span>
                       <span className="hidden text-right text-ink-2 sm:block">{pctText(games ? o.wins / games : 0)}</span>
-                      <span className={`text-right ${diff > 0 ? "text-[var(--div-hot)]" : diff < 0 ? "text-[var(--div-cold)]" : "text-ink-2"}`}>
+                      <span className={`text-right ${diff > 0 ? "text-hot-ink" : diff < 0 ? "text-accent-ink" : "text-ink-2"}`}>
                         {diff > 0 ? "+" : ""}
                         {diff.toFixed(1)}
                       </span>

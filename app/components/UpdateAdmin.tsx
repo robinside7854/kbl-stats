@@ -98,7 +98,7 @@ export function UpdateListView({ posts, page }: { posts: UpdatePost[]; page: num
             >
               <span className="min-w-0 flex-1">
                 <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-caption text-ink-3">
-                  <span className={`rounded-control px-1.5 py-0.5 font-semibold ${p.kind === "guide" ? "bg-surface-2 text-ink-2" : "bg-series-1/15 text-series-1"}`}>
+                  <span className={`rounded-control px-1.5 py-0.5 font-semibold ${p.kind === "guide" ? "bg-surface-2 text-ink-2" : "bg-series-1/15 text-accent-ink"}`}>
                     {UPDATE_KIND_LABELS[p.kind]}
                   </span>
                   <span className="tabular">{formatPostDate(p.date)}</span>

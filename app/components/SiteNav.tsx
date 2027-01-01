@@ -147,7 +147,7 @@ export default function SiteNav({ seasons, seasonCode, view, onSeasonChange, wid
               aria-current={active ? "page" : undefined}
               aria-label={m.label}
               className={`focus-ring-inset relative flex h-14 flex-col items-center justify-center gap-0.5 text-caption transition-colors duration-200 ${
-                active ? "font-bold text-series-1" : "font-medium text-ink-3 hover:text-ink"
+                active ? "font-bold text-accent-ink" : "font-medium text-ink-3 hover:text-ink"
               }`}
             >
               {/* 지금 있는 화면 (2026-10-05 사용자: 어느 탭인지 또렷하게) — 위쪽 파란 막대 + 아이콘 뒤 옅은 파란 바탕 + 파란 글자 */}

@@ -194,7 +194,7 @@ export default function CareerTrend({ seasons, allSeasons, fill = false }: Props
 
       <div aria-hidden className={`mt-3 h-60 w-full sm:h-72 ${fill ? "lg:h-auto lg:min-h-72 lg:flex-1" : ""}`}>
         <ResponsiveContainer width="100%" height="100%" initialDimension={{ width: 340, height: 240 }}>
-          <LineChart data={data} margin={{ top: 30, right: 34, bottom: 4, left: 4 }}>
+          <LineChart accessibilityLayer={false} data={data} margin={{ top: 30, right: 34, bottom: 4, left: 4 }}>
             <CartesianGrid vertical={false} stroke={colors.grid} strokeWidth={1} />
             <XAxis
               dataKey="tick"

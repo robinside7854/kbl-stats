@@ -86,7 +86,7 @@ function OverlayRadar({ a, b, ca, cb, colors }: { a: SeasonCardView; b: SeasonCa
   const data = RADAR_AXES.map((axis) => ({ axis, label: RADAR_AXIS_LABELS[axis], a: a.entry.pct[axis] ?? 0, b: b.entry.pct[axis] ?? 0 }));
   return (
     <div ref={ref} aria-hidden style={{ height: RADAR_H }}>
-      <RadarChart width={w} height={RADAR_H} data={data} outerRadius={outer} cx={w / 2} cy={cy} margin={{ top: 0, right: 0, bottom: 0, left: 0 }}>
+      <RadarChart accessibilityLayer={false} width={w} height={RADAR_H} data={data} outerRadius={outer} cx={w / 2} cy={cy} margin={{ top: 0, right: 0, bottom: 0, left: 0 }}>
         <PolarGrid stroke={colors.grid} />
         <PolarAngleAxis dataKey="label" tick={(tp: object) => <Tick {...tp} a={a} b={b} ca={ca} cb={cb} colors={colors} />} />
         <PolarRadiusAxis domain={[0, 100]} tick={false} axisLine={false} />

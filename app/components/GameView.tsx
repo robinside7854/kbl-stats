@@ -878,7 +878,7 @@ function RecordNotice({ status }: { status: ResultProps["recordStatus"] }) {
 function ShareCta({ wins, shared, copied, canShare, stats, onShare, onRestart }: { wins: number; shared: boolean; copied: boolean; canShare: boolean; stats: GamePlayStats | null; onShare: (how: "share" | "copy") => void; onRestart: () => void }) {
   const cta = shareCta(wins, shared);
   const primary =
-    "focus-ring inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-control bg-series-1 px-5 text-body font-bold text-white transition-colors duration-200 hover:bg-ink";
+    "focus-ring inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-control bg-accent-solid px-5 text-body font-bold text-white transition-colors duration-200 hover:bg-ink";
   const secondary =
     "focus-ring inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-control border border-line bg-surface px-5 text-body font-semibold text-ink transition-colors duration-200 hover:bg-surface-2";
   const copyLabel = copied ? "복사했어요" : "링크 복사";
@@ -992,7 +992,7 @@ function ResultView({ picked, result, colors, shared, copied, canShare, recordSt
 function DeltaLine({ now, before }: { now: number; before: number }) {
   const d = now - before;
   const text = deltaText(d);
-  const tone = text === "0" ? "text-ink-3" : d > 0 ? "text-[var(--div-hot)]" : "text-[var(--div-cold)]";
+  const tone = text === "0" ? "text-ink-3" : d > 0 ? "text-hot-ink" : "text-accent-ink";
   return <span className={`block text-caption font-bold ${tone}`}>{text}</span>;
 }
 

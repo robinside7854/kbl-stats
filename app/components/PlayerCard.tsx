@@ -449,7 +449,7 @@ function CardRadar({
   const radarData = RADAR_AXES.map((axis) => ({ axis, label: RADAR_AXIS_LABELS[axis], v: entry.pct[axis] ?? 0 }));
   return (
     <div ref={ref} aria-hidden style={{ height: d.radarH }}>
-      <RadarChart width={width} height={d.radarH} data={radarData} outerRadius={outer} cx={width / 2} cy={cy} margin={{ top: 0, right: 0, bottom: 0, left: 0 }}>
+      <RadarChart accessibilityLayer={false} width={width} height={d.radarH} data={radarData} outerRadius={outer} cx={width / 2} cy={cy} margin={{ top: 0, right: 0, bottom: 0, left: 0 }}>
         <PolarGrid stroke={colors.grid} />
         <PolarAngleAxis
           dataKey="label"

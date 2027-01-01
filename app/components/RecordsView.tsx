@@ -162,7 +162,7 @@ export default function RecordsView({ totals, spanLabel, latestSeasonCode, asOf 
                       <span className="flex min-w-0 items-center gap-1.5">
                         <span className="truncate text-body font-semibold leading-tight text-ink">{t.nameKo}</span>
                         {isActiveCareer(t, latestSeasonCode) && (
-                          <span className="shrink-0 rounded-control border border-series-1 px-1.5 py-0.5 text-caption font-bold leading-none text-series-1">현역</span>
+                          <span className="shrink-0 rounded-control border border-series-1 px-1.5 py-0.5 text-caption font-bold leading-none text-accent-ink">현역</span>
                         )}
                       </span>
                       <FitLine

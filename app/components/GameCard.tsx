@@ -8,7 +8,7 @@
 // 위닝샷·버저비터가 있는 경기는 경기장 아래 한 줄 (lib/clutch, 2026-10-28) — 박스스코어가 없는 옛 시즌도 보인다.
 // GA4: boxscore_open {game_key, season_code, place}, highlight_open {game_key, season_code, place}.
 import Link from "next/link";
-import { useEffect, useId, useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import type { ClutchLine, GameBoxRow, SeasonGame, TeamColor } from "@/lib/types";
 import { winningLine } from "@/lib/clutch";
@@ -21,6 +21,7 @@ import Skeleton from "./Skeleton";
 import TeamLogo from "./TeamLogo";
 import { TeamLink } from "./EntityLinks";
 import { trackEvent } from "./track";
+import { useDialogFocus } from "./useDialogFocus";
 import { officialGameUrl } from "@/lib/official";
 
 export interface GameTeamInfo {
@@ -90,7 +91,7 @@ export default function GameCard({ game: g, seasonCode, teams, stars = null, loa
 
   return (
     <article className="surface-card tabular rounded-container p-3">
-      {mine && <p className="mb-1 text-caption font-semibold text-series-1">내 응원팀 경기</p>}
+      {mine && <p className="mb-1 text-caption font-semibold text-accent-ink">내 응원팀 경기</p>}
       {/* 스코어보드: 홈(왼쪽) | 점수 | 원정(오른쪽) */}
       <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2">
         <TeamSide side={homeSide} seasonCode={seasonCode} place={place} />
@@ -267,7 +268,7 @@ function KeyPoints({ game, names }: { game: SeasonGame; names: { home: string; a
       <ul className="mt-1 space-y-0.5">
         {points.map((p) => (
           <li key={p} className="flex gap-2 text-body text-ink break-keep">
-            <span aria-hidden className="text-[var(--series-1)]">·</span>
+            <span aria-hidden className="text-accent-ink">·</span>
             <span className="tabular">{p}</span>
           </li>
         ))}
@@ -278,28 +279,14 @@ function KeyPoints({ game, names }: { game: SeasonGame; names: { home: string; a
 
 function BoxScoreDialog({ title, sub, onClose, children }: { title: string; sub: string; onClose: () => void; children: React.ReactNode }) {
   const titleId = useId();
-  const closeRef = useRef<HTMLButtonElement>(null);
-  // 부모가 다시 그려도(박스스코어를 받아 오는 중) 열 때 한 번만 준비하도록 닫기 함수는 ref 로
-  const onCloseRef = useRef(onClose);
-  onCloseRef.current = onClose;
-  useEffect(() => {
-    const opener = document.activeElement as HTMLElement | null;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    closeRef.current?.focus();
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onCloseRef.current();
-    window.addEventListener("keydown", onKey);
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = prevOverflow;
-      opener?.focus();
-    };
-  }, []);
+  const panelRef = useRef<HTMLDivElement>(null);
+  useDialogFocus(true, panelRef, onClose);
 
   return createPortal(
     <div className="fixed inset-0 z-[60] flex items-end justify-center md:items-center md:p-6">
       <div aria-hidden className="absolute inset-0 bg-black/45" onClick={onClose} />
       <div
+        ref={panelRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
@@ -313,7 +300,6 @@ function BoxScoreDialog({ title, sub, onClose, children }: { title: string; sub:
             <p className="text-sub text-ink-3">{sub}</p>
           </div>
           <button
-            ref={closeRef}
             type="button"
             onClick={onClose}
             aria-label="박스스코어 닫기"

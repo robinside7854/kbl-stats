@@ -61,7 +61,7 @@ export default function ScoringRace({ data, category, teams, seasonCode, ongoing
 
       <div aria-hidden className="mt-2 h-60 w-full sm:h-72">
         <ResponsiveContainer width="100%" height="100%" initialDimension={{ width: 340, height: 240 }}>
-          <LineChart data={rows} margin={{ top: 16, right: 36, bottom: 4, left: 0 }}>
+          <LineChart accessibilityLayer={false} data={rows} margin={{ top: 16, right: 36, bottom: 4, left: 0 }}>
             <CartesianGrid vertical={false} stroke={colors.grid} strokeWidth={1} />
             <XAxis
               dataKey="tick"

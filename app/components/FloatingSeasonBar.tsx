@@ -50,6 +50,7 @@ export default function FloatingSeasonBar({ codes, season, labelOf, primeSeason,
 
   return (
     <div
+      id="player-season-bar"
       role="region"
       aria-label="시즌 바꾸기"
       aria-hidden={!show}
