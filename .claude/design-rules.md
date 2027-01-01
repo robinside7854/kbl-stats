@@ -42,6 +42,12 @@
 | 시안·이미지 → 코드 | `mengto ui/image-to-code` |
 | 대외 랜딩·소개·공유카드 | 아래 「안티 슬롭」 B묶음 + `taste-skill`(설치 시 `design-taste-frontend`) |
 | 기존 화면 AI 티 점검 | 아래 「안티 슬롭」 C — `kill-ai-slop` 스캐너 |
+| 쓰기 쉬운지 점검·문제 순위 | `ux-heuristics` (2027-01-01 추가, wondelai/skills @ b42b7c3) |
+| 버튼·칸 하나가 헷갈림 | `design-everyday-things` |
+| 누른 뒤 반응·되돌리기·불러오는 중 | `microinteractions` |
+| 글자 크기·줄 간격·글꼴 속도 | `web-typography` |
+| 다시 오게 하기(억지 장치인지 판단 포함) | `hooked-ux` |
+| 만들기 전 가설·성공 기준 | `lean-ux` · 큰 결정은 `design-sprint` |
 
 ### 4단계 — 충돌 시 우선순위
 
